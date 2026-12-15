@@ -1,0 +1,57 @@
+{
+  "language": "English",
+  "segments": [
+    {
+      "start": 0,
+      "end": 4.14,
+      "text": "This is how your captions look in every video",
+      "words": [
+        {
+          "word": "This",
+          "start": 0,
+          "end": 0.46
+        },
+        {
+          "word": "is",
+          "start": 0.46,
+          "end": 0.92
+        },
+        {
+          "word": "how",
+          "start": 0.92,
+          "end": 1.38
+        },
+        {
+          "word": "your",
+          "start": 1.38,
+          "end": 1.84
+        },
+        {
+          "word": "captions",
+          "start": 1.84,
+          "end": 2.3
+        },
+        {
+          "word": "look",
+          "start": 2.3,
+          "end": 2.76
+        },
+        {
+          "word": "in",
+          "start": 2.76,
+          "end": 3.22
+        },
+        {
+          "word": "every",
+          "start": 3.22,
+          "end": 3.68
+        },
+        {
+          "word": "video",
+          "start": 3.68,
+          "end": 4.14
+        }
+      ]
+    }
+  ]
+}

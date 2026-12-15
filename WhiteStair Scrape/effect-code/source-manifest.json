@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-15T11:53:42.021Z",
+  "files": [
+    {
+      "file": "main.9b3c493f.js",
+      "url": "https://whitestair.com/static/js/main.9b3c493f.js",
+      "bytes": 1679534,
+      "sha256": "c800376533c2159728c2461abd3427e8d770af5175d46fb4fea26d2c18f2cadb"
+    },
+    {
+      "file": "main.03a852f3.css",
+      "url": "https://whitestair.com/static/css/main.03a852f3.css",
+      "bytes": 32522,
+      "sha256": "b73627f8e873f0f0a712b35dbc798e31e1f6cf40f8e083153c18b95199228423"
+    },
+    {
+      "file": "mfx.b1a6e13f.chunk.js",
+      "url": "https://whitestair.com/static/js/mfx.b1a6e13f.chunk.js",
+      "bytes": 2227268,
+      "sha256": "df867ed7164165ce64d18a8bcdb203496c75237a98343ef9a940fe6d071e6489"
+    },
+    {
+      "file": "493.8da3a4a7.chunk.js",
+      "url": "https://whitestair.com/static/js/493.8da3a4a7.chunk.js",
+      "bytes": 220408,
+      "sha256": "e10ea72b541a951b38b435d919e1de9ed0d8f65273af2d6571eb2c3d0faa27ff"
+    },
+    {
+      "file": "app.69c28a9a.chunk.js",
+      "url": "https://whitestair.com/static/js/app.69c28a9a.chunk.js",
+      "bytes": 2429666,
+      "sha256": "0e9f63a8576445e3e0e3faeb890f099852341f003099fc7c9050e3e55e30670d"
+    },
+    {
+      "file": "app.fafabc5d.chunk.css",
+      "url": "https://whitestair.com/static/css/app.fafabc5d.chunk.css",
+      "bytes": 7470,
+      "sha256": "bcee843c3860ce32b725dd88d67e36d6ee69a79847240b4b5a09723aa7fbb752"
+    },
+    {
+      "file": "183.113e6177.chunk.js",
+      "url": "https://whitestair.com/static/js/183.113e6177.chunk.js",
+      "bytes": 18823,
+      "sha256": "4b1508d5a91d8fb0c1a15ca299ce49f9f03662d4b9f3ff90ea5796cc2bc87390"
+    },
+    {
+      "file": "206.40763402.chunk.js",
+      "url": "https://whitestair.com/static/js/206.40763402.chunk.js",
+      "bytes": 4420,
+      "sha256": "2de7842496e6592514fe7f880f108f2f4936fa0412a3eac83dbc76eb0e2a8143"
+    },
+    {
+      "file": "main.9b3c493f.js.LICENSE.txt",
+      "url": "https://whitestair.com/static/js/main.9b3c493f.js.LICENSE.txt",
+      "bytes": 11152,
+      "sha256": "c614fc56cb63f6c84aef47b50b7aa5042193bceb2c7de57a4f8391b6bb74862c"
+    }
+  ]
+}

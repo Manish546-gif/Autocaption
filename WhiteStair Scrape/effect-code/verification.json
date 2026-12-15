@@ -1,0 +1,18 @@
+{
+  "generatedAt": "2026-12-15T11:53:49.284Z",
+  "passed": true,
+  "checks": {
+    "sourceTemplates": 73,
+    "mappedTemplates": 73,
+    "themeFilesOnDisk": 73,
+    "generatedJavaScriptFilesParsed": 215,
+    "generatedJavaScriptFilesTotal": 215,
+    "missingImplementationFiles": 0,
+    "auditedJavaScriptBundles": 6,
+    "bundleParseErrors": 0,
+    "previewTransitionCssBytes": 23465,
+    "productionTransitionCssBytes": 10729
+  },
+  "parseErrors": [],
+  "missingImplementationFiles": []
+}

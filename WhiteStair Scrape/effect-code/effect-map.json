@@ -1,0 +1,4836 @@
+{
+  "generatedAt": "2026-12-15T11:53:48.669Z",
+  "source": {
+    "main": "https://whitestair.com/static/js/main.9b3c493f.js",
+    "app": "https://whitestair.com/static/js/app.69c28a9a.chunk.js",
+    "originalBundles": "../source/",
+    "manifest": "source-manifest.json"
+  },
+  "counts": {
+    "templates": 73,
+    "productionBranches": 62,
+    "previewBranches": 71,
+    "transitions": 22,
+    "previewTransitionCssBytes": 23465,
+    "productionTransitionCssBytes": 10729
+  },
+  "legacyGenericThemeIds": [
+    "mrbeast-classic",
+    "classic-2",
+    "hormozi-viral",
+    "mint-punch",
+    "mashup",
+    "oneword-green",
+    "shine-1",
+    "shine-2",
+    "fusion-1",
+    "fusion-2",
+    "glowly-1",
+    "glowly-2",
+    "bubble-pop",
+    "torn-paper",
+    "gradient-blue-shine",
+    "handwritten"
+  ],
+  "readableModules": [
+    {
+      "file": "readable/main-template-preview-module-6030.js",
+      "moduleId": "6030",
+      "sourceStart": 1574,
+      "sourceEnd": 76631,
+      "bytes": 75057
+    },
+    {
+      "file": "readable/main-template-definitions-module-5034.js",
+      "moduleId": "5034",
+      "sourceStart": 435629,
+      "sourceEnd": 494512,
+      "bytes": 58883
+    },
+    {
+      "file": "readable/main-shared-effects-module-9050.js",
+      "moduleId": "9050",
+      "sourceStart": 494513,
+      "sourceEnd": 529350,
+      "bytes": 34837
+    },
+    {
+      "file": "readable/main-ransom-effects-module-4153.js",
+      "moduleId": "4153",
+      "sourceStart": 386754,
+      "sourceEnd": 390940,
+      "bytes": 4186
+    },
+    {
+      "file": "readable/app-editor-module-7038.js",
+      "moduleId": "7038",
+      "sourceStart": 84,
+      "sourceEnd": 2420170,
+      "bytes": 2420086
+    }
+  ],
+  "bundleAudit": [
+    {
+      "file": "main.9b3c493f.js",
+      "bytes": 1679534,
+      "webpackModuleCount": 100,
+      "webpackModuleIds": [
+        "119",
+        "196",
+        "306",
+        "498",
+        "626",
+        "1007",
+        "1085",
+        "1352",
+        "1418",
+        "1541",
+        "1543",
+        "1573",
+        "1662",
+        "1741",
+        "1863",
+        "1868",
+        "1983",
+        "2172",
+        "2226",
+        "2301",
+        "2312",
+        "2402",
+        "2541",
+        "2599",
+        "2646",
+        "2773",
+        "2903",
+        "2955",
+        "3121",
+        "3145",
+        "3275",
+        "3364",
+        "3494",
+        "3532",
+        "3548",
+        "3652",
+        "3916",
+        "3986",
+        "4052",
+        "4058",
+        "4153",
+        "4229",
+        "4347",
+        "4414",
+        "4437",
+        "4485",
+        "4622",
+        "4654",
+        "4823",
+        "4942",
+        "4982",
+        "5030",
+        "5034",
+        "5060",
+        "5287",
+        "5293",
+        "5299",
+        "5340",
+        "5486",
+        "5544",
+        "5578",
+        "5763",
+        "6030",
+        "6049",
+        "6368",
+        "6369",
+        "6541",
+        "6562",
+        "6567",
+        "6578",
+        "6644",
+        "6709",
+        "6863",
+        "6873",
+        "6892",
+        "6933",
+        "7051",
+        "7090",
+        "7119",
+        "7148",
+        "7532",
+        "7800",
+        "7901",
+        "8181",
+        "8214",
+        "8356",
+        "8367",
+        "8501",
+        "9004",
+        "9020",
+        "9050",
+        "9487",
+        "9526",
+        "9780",
+        "9858",
+        "9892",
+        "9920",
+        "9941",
+        "9950",
+        "9980"
+      ],
+      "templateIdHits": [
+        "mrbeast-classic",
+        "crazy",
+        "discipline",
+        "red-wipe",
+        "spark",
+        "creator-3",
+        "creator-4",
+        "crazy-2",
+        "perfect",
+        "editor",
+        "hind",
+        "boxed",
+        "dynamic-sliding-highlight",
+        "handwritten",
+        "solo",
+        "no-caption",
+        "master",
+        "typo-simple",
+        "podcast",
+        "kinetic",
+        "impact-glow",
+        "impact-2",
+        "clean",
+        "hook",
+        "headline",
+        "headline-2",
+        "vogue",
+        "clean-2",
+        "clean-plain",
+        "punch",
+        "slam",
+        "scatter",
+        "creator",
+        "creator-2",
+        "story",
+        "gamer",
+        "cursive-highlight",
+        "popular",
+        "word-highlight",
+        "focus",
+        "open",
+        "karaoke-classic",
+        "notification",
+        "mint-punch",
+        "popup-chat-bubble",
+        "popup-chat-bubble-left",
+        "glowly-1",
+        "shine-1",
+        "fusion-1",
+        "triple",
+        "smooth",
+        "smooth-fusion",
+        "girly-sparkle",
+        "girly-serif",
+        "girly-pop",
+        "girly-combo",
+        "editor-duo",
+        "bubble-pop",
+        "spotlight",
+        "sticker",
+        "ransom",
+        "ransom-animate",
+        "torn-paper",
+        "glow-word",
+        "shadow-3d",
+        "gilded",
+        "oneword-pill",
+        "cook",
+        "estate-1",
+        "estate",
+        "estate-2",
+        "estate-3",
+        "estate-flash"
+      ],
+      "templateIdHitCount": 73,
+      "effectMarkerHits": {
+        "crazy2-caption": 1,
+        "captionAppearIn": 2,
+        "estateFlash": 11,
+        "ransom": 24,
+        "popupChat": 20,
+        "headlineFire": 2,
+        "notificationBanner": 8,
+        "tornPaper": 11,
+        "slidingHighlight": 26
+      },
+      "parseError": null
+    },
+    {
+      "file": "mfx.b1a6e13f.chunk.js",
+      "bytes": 2227268,
+      "webpackModuleCount": 21,
+      "webpackModuleIds": [
+        "201",
+        "572",
+        "735",
+        "1012",
+        "1137",
+        "1739",
+        "2962",
+        "3160",
+        "3250",
+        "3716",
+        "3894",
+        "4615",
+        "4997",
+        "5249",
+        "5507",
+        "6683",
+        "6964",
+        "8394",
+        "8893",
+        "8999",
+        "9582"
+      ],
+      "templateIdHits": [
+        "headline",
+        "punch",
+        "scatter",
+        "focus",
+        "notification",
+        "smooth",
+        "spotlight"
+      ],
+      "templateIdHitCount": 7,
+      "effectMarkerHits": {
+        "crazy2-caption": 0,
+        "captionAppearIn": 0,
+        "estateFlash": 0,
+        "ransom": 0,
+        "popupChat": 0,
+        "headlineFire": 0,
+        "notificationBanner": 0,
+        "tornPaper": 0,
+        "slidingHighlight": 0
+      },
+      "parseError": null
+    },
+    {
+      "file": "493.8da3a4a7.chunk.js",
+      "bytes": 220408,
+      "webpackModuleCount": 72,
+      "webpackModuleIds": [
+        "130",
+        "305",
+        "719",
+        "772",
+        "861",
+        "869",
+        "878",
+        "901",
+        "950",
+        "1127",
+        "1213",
+        "1232",
+        "1284",
+        "1299",
+        "1468",
+        "2041",
+        "2068",
+        "2074",
+        "2138",
+        "2307",
+        "2703",
+        "2770",
+        "2904",
+        "3022",
+        "3115",
+        "3136",
+        "3272",
+        "3370",
+        "3565",
+        "3607",
+        "3999",
+        "4070",
+        "4136",
+        "4298",
+        "4746",
+        "4849",
+        "5416",
+        "5619",
+        "5646",
+        "5681",
+        "5889",
+        "5894",
+        "5948",
+        "6038",
+        "6055",
+        "6263",
+        "6307",
+        "6336",
+        "6344",
+        "6347",
+        "6497",
+        "6635",
+        "6638",
+        "6750",
+        "6794",
+        "6807",
+        "7058",
+        "7467",
+        "7582",
+        "7637",
+        "7751",
+        "7919",
+        "8152",
+        "8195",
+        "8319",
+        "8524",
+        "8589",
+        "8593",
+        "8676",
+        "9188",
+        "9604",
+        "9655"
+      ],
+      "templateIdHits": [
+        "open"
+      ],
+      "templateIdHitCount": 1,
+      "effectMarkerHits": {
+        "crazy2-caption": 0,
+        "captionAppearIn": 0,
+        "estateFlash": 0,
+        "ransom": 0,
+        "popupChat": 0,
+        "headlineFire": 0,
+        "notificationBanner": 0,
+        "tornPaper": 0,
+        "slidingHighlight": 0
+      },
+      "parseError": null
+    },
+    {
+      "file": "app.69c28a9a.chunk.js",
+      "bytes": 2429666,
+      "webpackModuleCount": 4,
+      "webpackModuleIds": [
+        "4555",
+        "5055",
+        "7038",
+        "9330"
+      ],
+      "templateIdHits": [
+        "mrbeast-classic",
+        "crazy",
+        "discipline",
+        "creator-3",
+        "perfect",
+        "editor",
+        "hind",
+        "boxed",
+        "dynamic-sliding-highlight",
+        "handwritten",
+        "solo",
+        "no-caption",
+        "master",
+        "typo-simple",
+        "podcast",
+        "hook",
+        "headline",
+        "clean-plain",
+        "punch",
+        "slam",
+        "creator",
+        "creator-2",
+        "gamer",
+        "popular",
+        "word-highlight",
+        "focus",
+        "open",
+        "karaoke-classic",
+        "notification",
+        "mint-punch",
+        "popup-chat-bubble",
+        "popup-chat-bubble-left",
+        "glowly-1",
+        "shine-1",
+        "fusion-1",
+        "triple",
+        "smooth",
+        "smooth-fusion",
+        "girly-sparkle",
+        "girly-serif",
+        "girly-pop",
+        "girly-combo",
+        "editor-duo",
+        "bubble-pop",
+        "spotlight",
+        "sticker",
+        "ransom",
+        "ransom-animate",
+        "torn-paper",
+        "glow-word",
+        "oneword-pill",
+        "cook",
+        "estate"
+      ],
+      "templateIdHitCount": 53,
+      "effectMarkerHits": {
+        "crazy2-caption": 1,
+        "captionAppearIn": 0,
+        "estateFlash": 29,
+        "ransom": 53,
+        "popupChat": 59,
+        "headlineFire": 7,
+        "notificationBanner": 37,
+        "tornPaper": 46,
+        "slidingHighlight": 156
+      },
+      "parseError": null
+    },
+    {
+      "file": "183.113e6177.chunk.js",
+      "bytes": 18823,
+      "webpackModuleCount": 1,
+      "webpackModuleIds": [
+        "1183"
+      ],
+      "templateIdHits": [],
+      "templateIdHitCount": 0,
+      "effectMarkerHits": {
+        "crazy2-caption": 0,
+        "captionAppearIn": 0,
+        "estateFlash": 0,
+        "ransom": 0,
+        "popupChat": 0,
+        "headlineFire": 0,
+        "notificationBanner": 0,
+        "tornPaper": 0,
+        "slidingHighlight": 0
+      },
+      "parseError": null
+    },
+    {
+      "file": "206.40763402.chunk.js",
+      "bytes": 4420,
+      "webpackModuleCount": 1,
+      "webpackModuleIds": [
+        "8206"
+      ],
+      "templateIdHits": [],
+      "templateIdHitCount": 0,
+      "effectMarkerHits": {
+        "crazy2-caption": 0,
+        "captionAppearIn": 0,
+        "estateFlash": 0,
+        "ransom": 0,
+        "popupChat": 0,
+        "headlineFire": 0,
+        "notificationBanner": 0,
+        "tornPaper": 0,
+        "slidingHighlight": 0
+      },
+      "parseError": null
+    }
+  ],
+  "productionBranches": [
+    {
+      "kind": "noCaption",
+      "name": "noCaption",
+      "flag": "noCaption",
+      "condition": "b.noCaption||\"no-caption\"===C.id||\"no-caption\"===(null===s||void 0===s?void 0:s.themeId)",
+      "file": "branches/01-no-caption.js",
+      "sourceStart": 1002906,
+      "sourceEnd": 1003189,
+      "bytes": 283
+    },
+    {
+      "kind": "blockTransition",
+      "name": "blockTransition",
+      "flag": null,
+      "condition": "!u&&(0,Te.Q9)(null===d||void 0===d?void 0:d.id)&&Cs(b)&&Array.isArray(S)&&S.length>1",
+      "file": "branches/02-block-transition.js",
+      "sourceStart": 1003360,
+      "sourceEnd": 1006046,
+      "bytes": 2686
+    },
+    {
+      "kind": "genericStyled",
+      "name": "genericStyled",
+      "flag": null,
+      "condition": "!f&&null!==s&&void 0!==s&&s.blockId&&yc(b)&&!b.disableTransitions",
+      "file": "branches/03-generic-styled.js",
+      "sourceStart": 1008650,
+      "sourceEnd": 1019236,
+      "bytes": 10586
+    },
+    {
+      "kind": "direct",
+      "name": "cursive",
+      "flag": "cursive",
+      "condition": "b.cursive",
+      "file": "branches/04-cursive.js",
+      "sourceStart": 1019236,
+      "sourceEnd": 1023952,
+      "bytes": 4716
+    },
+    {
+      "kind": "direct",
+      "name": "smoothFusion",
+      "flag": "smoothFusion",
+      "condition": "b.smoothFusion",
+      "file": "branches/05-smooth-fusion.js",
+      "sourceStart": 1023952,
+      "sourceEnd": 1030485,
+      "bytes": 6533
+    },
+    {
+      "kind": "direct",
+      "name": "shineColors",
+      "flag": "shineColors",
+      "condition": "b.shineColors",
+      "file": "branches/06-shine-colors.js",
+      "sourceStart": 1030485,
+      "sourceEnd": 1031897,
+      "bytes": 1412
+    },
+    {
+      "kind": "direct",
+      "name": "fusionColors",
+      "flag": "fusionColors",
+      "condition": "b.fusionColors",
+      "file": "branches/07-fusion-colors.js",
+      "sourceStart": 1032764,
+      "sourceEnd": 1034381,
+      "bytes": 1617
+    },
+    {
+      "kind": "direct",
+      "name": "smooth",
+      "flag": "smooth",
+      "condition": "b.smooth",
+      "file": "branches/08-smooth.js",
+      "sourceStart": 1034381,
+      "sourceEnd": 1041516,
+      "bytes": 7135
+    },
+    {
+      "kind": "direct",
+      "name": "tripleColors",
+      "flag": "tripleColors",
+      "condition": "b.tripleColors",
+      "file": "branches/09-triple-colors.js",
+      "sourceStart": 1041516,
+      "sourceEnd": 1042834,
+      "bytes": 1318
+    },
+    {
+      "kind": "direct",
+      "name": "pillBg",
+      "flag": "pillBg",
+      "condition": "b.pillBg",
+      "file": "branches/10-pill-bg.js",
+      "sourceStart": 1042834,
+      "sourceEnd": 1043179,
+      "bytes": 345
+    },
+    {
+      "kind": "direct",
+      "name": "slidingHighlight",
+      "flag": "slidingHighlight",
+      "condition": "b.slidingHighlight",
+      "file": "branches/11-sliding-highlight.js",
+      "sourceStart": 1043179,
+      "sourceEnd": 1043598,
+      "bytes": 419
+    },
+    {
+      "kind": "direct",
+      "name": "karaoke",
+      "flag": "karaoke",
+      "condition": "b.karaoke",
+      "file": "branches/12-karaoke.js",
+      "sourceStart": 1043598,
+      "sourceEnd": 1044763,
+      "bytes": 1165
+    },
+    {
+      "kind": "direct",
+      "name": "popular",
+      "flag": "popular",
+      "condition": "b.popular",
+      "file": "branches/13-popular.js",
+      "sourceStart": 1044763,
+      "sourceEnd": 1045989,
+      "bytes": 1226
+    },
+    {
+      "kind": "direct",
+      "name": "open",
+      "flag": "open",
+      "condition": "b.open",
+      "file": "branches/14-open.js",
+      "sourceStart": 1045989,
+      "sourceEnd": 1047006,
+      "bytes": 1017
+    },
+    {
+      "kind": "direct",
+      "name": "hind",
+      "flag": "hind",
+      "condition": "b.hind",
+      "file": "branches/15-hind.js",
+      "sourceStart": 1047006,
+      "sourceEnd": 1048526,
+      "bytes": 1520
+    },
+    {
+      "kind": "direct",
+      "name": "gamer",
+      "flag": "gamer",
+      "condition": "b.gamer",
+      "file": "branches/16-gamer.js",
+      "sourceStart": 1048526,
+      "sourceEnd": 1049069,
+      "bytes": 543
+    },
+    {
+      "kind": "direct",
+      "name": "spark",
+      "flag": "spark",
+      "condition": "b.spark",
+      "file": "branches/17-spark.js",
+      "sourceStart": 1049069,
+      "sourceEnd": 1053439,
+      "bytes": 4370
+    },
+    {
+      "kind": "direct",
+      "name": "crazy2",
+      "flag": "crazy2",
+      "condition": "b.crazy2",
+      "file": "branches/18-crazy2.js",
+      "sourceStart": 1053439,
+      "sourceEnd": 1057407,
+      "bytes": 3968
+    },
+    {
+      "kind": "direct",
+      "name": "crazy",
+      "flag": "crazy",
+      "condition": "b.crazy",
+      "file": "branches/19-crazy.js",
+      "sourceStart": 1057407,
+      "sourceEnd": 1061954,
+      "bytes": 4547
+    },
+    {
+      "kind": "direct",
+      "name": "punch",
+      "flag": "punch",
+      "condition": "b.punch",
+      "file": "branches/20-punch.js",
+      "sourceStart": 1061954,
+      "sourceEnd": 1066659,
+      "bytes": 4705
+    },
+    {
+      "kind": "direct",
+      "name": "redWipe",
+      "flag": "redWipe",
+      "condition": "b.redWipe",
+      "file": "branches/21-red-wipe.js",
+      "sourceStart": 1066659,
+      "sourceEnd": 1072201,
+      "bytes": 5542
+    },
+    {
+      "kind": "direct",
+      "name": "slam",
+      "flag": "slam",
+      "condition": "b.slam",
+      "file": "branches/22-slam.js",
+      "sourceStart": 1072201,
+      "sourceEnd": 1075754,
+      "bytes": 3553
+    },
+    {
+      "kind": "direct",
+      "name": "impactGlow",
+      "flag": "impactGlow",
+      "condition": "b.impactGlow",
+      "file": "branches/23-impact-glow.js",
+      "sourceStart": 1075754,
+      "sourceEnd": 1080959,
+      "bytes": 5205
+    },
+    {
+      "kind": "direct",
+      "name": "kinetic",
+      "flag": "kinetic",
+      "condition": "b.kinetic",
+      "file": "branches/24-kinetic.js",
+      "sourceStart": 1080959,
+      "sourceEnd": 1085588,
+      "bytes": 4629
+    },
+    {
+      "kind": "direct",
+      "name": "discipline",
+      "flag": "discipline",
+      "condition": "b.discipline",
+      "file": "branches/25-discipline.js",
+      "sourceStart": 1085588,
+      "sourceEnd": 1092377,
+      "bytes": 6789
+    },
+    {
+      "kind": "direct",
+      "name": "creator4",
+      "flag": "creator4",
+      "condition": "b.creator4",
+      "file": "branches/26-creator4.js",
+      "sourceStart": 1092377,
+      "sourceEnd": 1099194,
+      "bytes": 6817
+    },
+    {
+      "kind": "direct",
+      "name": "creator3",
+      "flag": "creator3",
+      "condition": "b.creator3",
+      "file": "branches/27-creator3.js",
+      "sourceStart": 1099194,
+      "sourceEnd": 1102035,
+      "bytes": 2841
+    },
+    {
+      "kind": "direct",
+      "name": "editor",
+      "flag": "editor",
+      "condition": "b.editor",
+      "file": "branches/28-editor.js",
+      "sourceStart": 1102035,
+      "sourceEnd": 1115657,
+      "bytes": 13622
+    },
+    {
+      "kind": "direct",
+      "name": "cyber",
+      "flag": "cyber",
+      "condition": "b.cyber",
+      "file": "branches/29-cyber.js",
+      "sourceStart": 1115657,
+      "sourceEnd": 1121012,
+      "bytes": 5355
+    },
+    {
+      "kind": "direct",
+      "name": "scriptMix",
+      "flag": "scriptMix",
+      "condition": "b.scriptMix",
+      "file": "branches/30-script-mix.js",
+      "sourceStart": 1121012,
+      "sourceEnd": 1128197,
+      "bytes": 7185
+    },
+    {
+      "kind": "direct",
+      "name": "gilded",
+      "flag": "gilded",
+      "condition": "b.gilded",
+      "file": "branches/31-gilded.js",
+      "sourceStart": 1128197,
+      "sourceEnd": 1131742,
+      "bytes": 3545
+    },
+    {
+      "kind": "direct",
+      "name": "dynLuxe",
+      "flag": "dynLuxe",
+      "condition": "b.dynLuxe",
+      "file": "branches/32-dyn-luxe.js",
+      "sourceStart": 1131742,
+      "sourceEnd": 1147124,
+      "bytes": 15382
+    },
+    {
+      "kind": "direct",
+      "name": "dynDoctor",
+      "flag": "dynDoctor",
+      "condition": "b.dynDoctor",
+      "file": "branches/33-dyn-doctor.js",
+      "sourceStart": 1147124,
+      "sourceEnd": 1153992,
+      "bytes": 6868
+    },
+    {
+      "kind": "direct",
+      "name": "dynCreator",
+      "flag": "dynCreator",
+      "condition": "b.dynCreator",
+      "file": "branches/34-dyn-creator.js",
+      "sourceStart": 1153992,
+      "sourceEnd": 1160555,
+      "bytes": 6563
+    },
+    {
+      "kind": "direct",
+      "name": "dynPoster",
+      "flag": "dynPoster",
+      "condition": "b.dynPoster",
+      "file": "branches/35-dyn-poster.js",
+      "sourceStart": 1160555,
+      "sourceEnd": 1166635,
+      "bytes": 6080
+    },
+    {
+      "kind": "direct",
+      "name": "dynSimple",
+      "flag": "dynSimple",
+      "condition": "b.dynSimple",
+      "file": "branches/36-dyn-simple.js",
+      "sourceStart": 1166635,
+      "sourceEnd": 1173887,
+      "bytes": 7252
+    },
+    {
+      "kind": "direct",
+      "name": "dynClassic",
+      "flag": "dynClassic",
+      "condition": "b.dynClassic",
+      "file": "branches/37-dyn-classic.js",
+      "sourceStart": 1173887,
+      "sourceEnd": 1180524,
+      "bytes": 6637
+    },
+    {
+      "kind": "direct",
+      "name": "dynEstate",
+      "flag": "dynEstate",
+      "condition": "b.dynEstate",
+      "file": "branches/38-dyn-estate.js",
+      "sourceStart": 1180524,
+      "sourceEnd": 1192650,
+      "bytes": 12126
+    },
+    {
+      "kind": "direct",
+      "name": "estateTri",
+      "flag": "estateTri",
+      "condition": "b.estateTri",
+      "file": "branches/39-estate-tri.js",
+      "sourceStart": 1192650,
+      "sourceEnd": 1204066,
+      "bytes": 11416
+    },
+    {
+      "kind": "direct",
+      "name": "estate",
+      "flag": "estate",
+      "condition": "b.estate",
+      "file": "branches/40-estate.js",
+      "sourceStart": 1204066,
+      "sourceEnd": 1204932,
+      "bytes": 866
+    },
+    {
+      "kind": "direct",
+      "name": "story",
+      "flag": "story",
+      "condition": "b.story",
+      "file": "branches/41-story.js",
+      "sourceStart": 1204932,
+      "sourceEnd": 1209351,
+      "bytes": 4419
+    },
+    {
+      "kind": "direct",
+      "name": "clean",
+      "flag": "clean",
+      "condition": "b.clean",
+      "file": "branches/42-clean.js",
+      "sourceStart": 1209351,
+      "sourceEnd": 1240088,
+      "bytes": 30737
+    },
+    {
+      "kind": "direct",
+      "name": "vogue",
+      "flag": "vogue",
+      "condition": "b.vogue",
+      "file": "branches/43-vogue.js",
+      "sourceStart": 1240088,
+      "sourceEnd": 1245285,
+      "bytes": 5197
+    },
+    {
+      "kind": "direct",
+      "name": "creator2",
+      "flag": "creator2",
+      "condition": "b.creator2",
+      "file": "branches/44-creator2.js",
+      "sourceStart": 1245292,
+      "sourceEnd": 1251003,
+      "bytes": 5711
+    },
+    {
+      "kind": "direct",
+      "name": "creator",
+      "flag": "creator",
+      "condition": "b.creator",
+      "file": "branches/45-creator.js",
+      "sourceStart": 1251003,
+      "sourceEnd": 1257366,
+      "bytes": 6363
+    },
+    {
+      "kind": "direct",
+      "name": "cook",
+      "flag": "cook",
+      "condition": "b.cook",
+      "file": "branches/46-cook.js",
+      "sourceStart": 1257366,
+      "sourceEnd": 1258498,
+      "bytes": 1132
+    },
+    {
+      "kind": "direct",
+      "name": "podcast",
+      "flag": "podcast",
+      "condition": "b.podcast",
+      "file": "branches/47-podcast.js",
+      "sourceStart": 1258498,
+      "sourceEnd": 1261846,
+      "bytes": 3348
+    },
+    {
+      "kind": "direct",
+      "name": "typographyDynamic",
+      "flag": "typographyDynamic",
+      "condition": "b.typographyDynamic",
+      "file": "branches/48-typography-dynamic.js",
+      "sourceStart": 1261846,
+      "sourceEnd": 1266379,
+      "bytes": 4533
+    },
+    {
+      "kind": "direct",
+      "name": "solo",
+      "flag": "solo",
+      "condition": "b.solo",
+      "file": "branches/49-solo.js",
+      "sourceStart": 1266379,
+      "sourceEnd": 1271701,
+      "bytes": 5322
+    },
+    {
+      "kind": "direct",
+      "name": "focus",
+      "flag": "focus",
+      "condition": "b.focus",
+      "file": "branches/50-focus.js",
+      "sourceStart": 1271701,
+      "sourceEnd": 1272890,
+      "bytes": 1189
+    },
+    {
+      "kind": "direct",
+      "name": "perfect",
+      "flag": "perfect",
+      "condition": "b.perfect",
+      "file": "branches/51-perfect.js",
+      "sourceStart": 1272890,
+      "sourceEnd": 1277559,
+      "bytes": 4669
+    },
+    {
+      "kind": "direct",
+      "name": "boxed",
+      "flag": "boxed",
+      "condition": "b.boxed",
+      "file": "branches/52-boxed.js",
+      "sourceStart": 1277559,
+      "sourceEnd": 1281238,
+      "bytes": 3679
+    },
+    {
+      "kind": "direct",
+      "name": "master",
+      "flag": "master",
+      "condition": "b.master",
+      "file": "branches/53-master.js",
+      "sourceStart": 1281238,
+      "sourceEnd": 1281374,
+      "bytes": 136
+    },
+    {
+      "kind": "direct",
+      "name": "scatter",
+      "flag": "scatter",
+      "condition": "b.scatter",
+      "file": "branches/54-scatter.js",
+      "sourceStart": 1281374,
+      "sourceEnd": 1284893,
+      "bytes": 3519
+    },
+    {
+      "kind": "direct",
+      "name": "spotlight",
+      "flag": "spotlight",
+      "condition": "b.spotlight",
+      "file": "branches/55-spotlight.js",
+      "sourceStart": 1284893,
+      "sourceEnd": 1287123,
+      "bytes": 2230
+    },
+    {
+      "kind": "direct",
+      "name": "sticker",
+      "flag": "sticker",
+      "condition": "b.sticker",
+      "file": "branches/56-sticker.js",
+      "sourceStart": 1287123,
+      "sourceEnd": 1289378,
+      "bytes": 2255
+    },
+    {
+      "kind": "direct",
+      "name": "ransom",
+      "flag": "ransom",
+      "condition": "b.ransom",
+      "file": "branches/57-ransom.js",
+      "sourceStart": 1289378,
+      "sourceEnd": 1289528,
+      "bytes": 150
+    },
+    {
+      "kind": "direct",
+      "name": "tornPaper",
+      "flag": "tornPaper",
+      "condition": "b.tornPaper",
+      "file": "branches/58-torn-paper.js",
+      "sourceStart": 1289528,
+      "sourceEnd": 1290887,
+      "bytes": 1359
+    },
+    {
+      "kind": "direct",
+      "name": "girly",
+      "flag": "girly",
+      "condition": "b.girly",
+      "file": "branches/59-girly.js",
+      "sourceStart": 1290887,
+      "sourceEnd": 1291510,
+      "bytes": 623
+    },
+    {
+      "kind": "direct",
+      "name": "bubble",
+      "flag": "bubble",
+      "condition": "b.bubble",
+      "file": "branches/60-bubble.js",
+      "sourceStart": 1291510,
+      "sourceEnd": 1293489,
+      "bytes": 1979
+    },
+    {
+      "kind": "direct",
+      "name": "popupChat",
+      "flag": "popupChat",
+      "condition": "b.popupChat",
+      "file": "branches/61-popup-chat.js",
+      "sourceStart": 1293489,
+      "sourceEnd": 1293767,
+      "bytes": 278
+    },
+    {
+      "kind": "direct",
+      "name": "notificationBanner",
+      "flag": "notificationBanner",
+      "condition": "b.notificationBanner",
+      "file": "branches/62-notification-banner.js",
+      "sourceStart": 1293767,
+      "sourceEnd": 1294749,
+      "bytes": 982
+    }
+  ],
+  "previewBranches": [
+    {
+      "kind": "direct",
+      "name": "dynDoctor",
+      "flag": "dynDoctor",
+      "condition": "e.dynDoctor",
+      "file": "preview-branches/01-dyn-doctor.js",
+      "sourceStart": 26913,
+      "sourceEnd": 26980,
+      "bytes": 67
+    },
+    {
+      "kind": "compound",
+      "name": "dynLuxeVilla",
+      "flag": null,
+      "condition": "e.dynLuxe&&\"villa\"===e.luxeVariant",
+      "file": "preview-branches/02-dyn-luxe-villa.js",
+      "sourceStart": 26980,
+      "sourceEnd": 27070,
+      "bytes": 90
+    },
+    {
+      "kind": "direct",
+      "name": "dynLuxe",
+      "flag": "dynLuxe",
+      "condition": "e.dynLuxe",
+      "file": "preview-branches/03-dyn-luxe.js",
+      "sourceStart": 27070,
+      "sourceEnd": 27135,
+      "bytes": 65
+    },
+    {
+      "kind": "direct",
+      "name": "gilded",
+      "flag": "gilded",
+      "condition": "e.gilded",
+      "file": "preview-branches/04-gilded.js",
+      "sourceStart": 27135,
+      "sourceEnd": 27176,
+      "bytes": 41
+    },
+    {
+      "kind": "direct",
+      "name": "scriptMix",
+      "flag": "scriptMix",
+      "condition": "e.scriptMix",
+      "file": "preview-branches/05-script-mix.js",
+      "sourceStart": 27176,
+      "sourceEnd": 27221,
+      "bytes": 45
+    },
+    {
+      "kind": "direct",
+      "name": "dynCreator",
+      "flag": "dynCreator",
+      "condition": "e.dynCreator",
+      "file": "preview-branches/06-dyn-creator.js",
+      "sourceStart": 27221,
+      "sourceEnd": 27289,
+      "bytes": 68
+    },
+    {
+      "kind": "direct",
+      "name": "dynPoster",
+      "flag": "dynPoster",
+      "condition": "e.dynPoster",
+      "file": "preview-branches/07-dyn-poster.js",
+      "sourceStart": 27289,
+      "sourceEnd": 27356,
+      "bytes": 67
+    },
+    {
+      "kind": "direct",
+      "name": "dynSimple",
+      "flag": "dynSimple",
+      "condition": "e.dynSimple",
+      "file": "preview-branches/08-dyn-simple.js",
+      "sourceStart": 27356,
+      "sourceEnd": 27423,
+      "bytes": 67
+    },
+    {
+      "kind": "direct",
+      "name": "dynClassic",
+      "flag": "dynClassic",
+      "condition": "e.dynClassic",
+      "file": "preview-branches/09-dyn-classic.js",
+      "sourceStart": 27423,
+      "sourceEnd": 27491,
+      "bytes": 68
+    },
+    {
+      "kind": "direct",
+      "name": "dynEstate",
+      "flag": "dynEstate",
+      "condition": "e.dynEstate",
+      "file": "preview-branches/10-dyn-estate.js",
+      "sourceStart": 27491,
+      "sourceEnd": 27558,
+      "bytes": 67
+    },
+    {
+      "kind": "direct",
+      "name": "estateFlash",
+      "flag": "estateFlash",
+      "condition": "e.estateFlash",
+      "file": "preview-branches/11-estate-flash.js",
+      "sourceStart": 27558,
+      "sourceEnd": 27604,
+      "bytes": 46
+    },
+    {
+      "kind": "direct",
+      "name": "estateTri",
+      "flag": "estateTri",
+      "condition": "e.estateTri",
+      "file": "preview-branches/12-estate-tri.js",
+      "sourceStart": 27604,
+      "sourceEnd": 27648,
+      "bytes": 44
+    },
+    {
+      "kind": "direct",
+      "name": "estate",
+      "flag": "estate",
+      "condition": "e.estate",
+      "file": "preview-branches/13-estate.js",
+      "sourceStart": 27648,
+      "sourceEnd": 27689,
+      "bytes": 41
+    },
+    {
+      "kind": "direct",
+      "name": "gamer",
+      "flag": "gamer",
+      "condition": "e.gamer",
+      "file": "preview-branches/14-gamer.js",
+      "sourceStart": 27689,
+      "sourceEnd": 27889,
+      "bytes": 200
+    },
+    {
+      "kind": "direct",
+      "name": "spark",
+      "flag": "spark",
+      "condition": "e.spark",
+      "file": "preview-branches/15-spark.js",
+      "sourceStart": 27889,
+      "sourceEnd": 28879,
+      "bytes": 990
+    },
+    {
+      "kind": "direct",
+      "name": "crazy2",
+      "flag": "crazy2",
+      "condition": "e.crazy2",
+      "file": "preview-branches/16-crazy2.js",
+      "sourceStart": 28879,
+      "sourceEnd": 29793,
+      "bytes": 914
+    },
+    {
+      "kind": "direct",
+      "name": "crazy",
+      "flag": "crazy",
+      "condition": "e.crazy",
+      "file": "preview-branches/17-crazy.js",
+      "sourceStart": 29793,
+      "sourceEnd": 31185,
+      "bytes": 1392
+    },
+    {
+      "kind": "direct",
+      "name": "creator4",
+      "flag": "creator4",
+      "condition": "e.creator4",
+      "file": "preview-branches/18-creator4.js",
+      "sourceStart": 31185,
+      "sourceEnd": 32125,
+      "bytes": 940
+    },
+    {
+      "kind": "direct",
+      "name": "creator3",
+      "flag": "creator3",
+      "condition": "e.creator3",
+      "file": "preview-branches/19-creator3.js",
+      "sourceStart": 32125,
+      "sourceEnd": 33025,
+      "bytes": 900
+    },
+    {
+      "kind": "direct",
+      "name": "discipline",
+      "flag": "discipline",
+      "condition": "e.discipline",
+      "file": "preview-branches/20-discipline.js",
+      "sourceStart": 33025,
+      "sourceEnd": 34124,
+      "bytes": 1099
+    },
+    {
+      "kind": "direct",
+      "name": "slam",
+      "flag": "slam",
+      "condition": "e.slam",
+      "file": "preview-branches/21-slam.js",
+      "sourceStart": 34124,
+      "sourceEnd": 34660,
+      "bytes": 536
+    },
+    {
+      "kind": "direct",
+      "name": "punch",
+      "flag": "punch",
+      "condition": "e.punch",
+      "file": "preview-branches/22-punch.js",
+      "sourceStart": 34660,
+      "sourceEnd": 35579,
+      "bytes": 919
+    },
+    {
+      "kind": "compound",
+      "name": "impactGlowClean",
+      "flag": null,
+      "condition": "e.impactGlow&&\"clean\"===e.impactVariant",
+      "file": "preview-branches/23-impact-glow-clean.js",
+      "sourceStart": 35579,
+      "sourceEnd": 36525,
+      "bytes": 946
+    },
+    {
+      "kind": "direct",
+      "name": "impactGlow",
+      "flag": "impactGlow",
+      "condition": "e.impactGlow",
+      "file": "preview-branches/24-impact-glow.js",
+      "sourceStart": 36525,
+      "sourceEnd": 37398,
+      "bytes": 873
+    },
+    {
+      "kind": "direct",
+      "name": "redWipe",
+      "flag": "redWipe",
+      "condition": "e.redWipe",
+      "file": "preview-branches/25-red-wipe.js",
+      "sourceStart": 37398,
+      "sourceEnd": 38314,
+      "bytes": 916
+    },
+    {
+      "kind": "direct",
+      "name": "kinetic",
+      "flag": "kinetic",
+      "condition": "e.kinetic",
+      "file": "preview-branches/26-kinetic.js",
+      "sourceStart": 38314,
+      "sourceEnd": 39906,
+      "bytes": 1592
+    },
+    {
+      "kind": "direct",
+      "name": "editor",
+      "flag": "editor",
+      "condition": "e.editor",
+      "file": "preview-branches/27-editor.js",
+      "sourceStart": 39906,
+      "sourceEnd": 40664,
+      "bytes": 758
+    },
+    {
+      "kind": "direct",
+      "name": "cyber",
+      "flag": "cyber",
+      "condition": "e.cyber",
+      "file": "preview-branches/28-cyber.js",
+      "sourceStart": 40664,
+      "sourceEnd": 41444,
+      "bytes": 780
+    },
+    {
+      "kind": "direct",
+      "name": "headlineFire",
+      "flag": "headlineFire",
+      "condition": "e.headlineFire",
+      "file": "preview-branches/29-headline-fire.js",
+      "sourceStart": 41444,
+      "sourceEnd": 42221,
+      "bytes": 777
+    },
+    {
+      "kind": "compound",
+      "name": "headline",
+      "flag": null,
+      "condition": "\"headline\"===e.id",
+      "file": "preview-branches/30-headline.js",
+      "sourceStart": 42221,
+      "sourceEnd": 43152,
+      "bytes": 931
+    },
+    {
+      "kind": "compound",
+      "name": "cleanPlain",
+      "flag": null,
+      "condition": "e.clean&&e.cleanPlain",
+      "file": "preview-branches/31-clean-plain.js",
+      "sourceStart": 43152,
+      "sourceEnd": 44611,
+      "bytes": 1459
+    },
+    {
+      "kind": "direct",
+      "name": "clean",
+      "flag": "clean",
+      "condition": "e.clean",
+      "file": "preview-branches/32-clean.js",
+      "sourceStart": 44611,
+      "sourceEnd": 46003,
+      "bytes": 1392
+    },
+    {
+      "kind": "direct",
+      "name": "vogue",
+      "flag": "vogue",
+      "condition": "e.vogue",
+      "file": "preview-branches/33-vogue.js",
+      "sourceStart": 46003,
+      "sourceEnd": 46893,
+      "bytes": 890
+    },
+    {
+      "kind": "direct",
+      "name": "story",
+      "flag": "story",
+      "condition": "e.story",
+      "file": "preview-branches/34-story.js",
+      "sourceStart": 46893,
+      "sourceEnd": 48037,
+      "bytes": 1144
+    },
+    {
+      "kind": "direct",
+      "name": "creator2",
+      "flag": "creator2",
+      "condition": "e.creator2",
+      "file": "preview-branches/35-creator2.js",
+      "sourceStart": 48037,
+      "sourceEnd": 48852,
+      "bytes": 815
+    },
+    {
+      "kind": "direct",
+      "name": "creator",
+      "flag": "creator",
+      "condition": "e.creator",
+      "file": "preview-branches/36-creator.js",
+      "sourceStart": 48852,
+      "sourceEnd": 49620,
+      "bytes": 768
+    },
+    {
+      "kind": "direct",
+      "name": "podcast",
+      "flag": "podcast",
+      "condition": "e.podcast",
+      "file": "preview-branches/37-podcast.js",
+      "sourceStart": 49620,
+      "sourceEnd": 50306,
+      "bytes": 686
+    },
+    {
+      "kind": "direct",
+      "name": "typographyDynamic",
+      "flag": "typographyDynamic",
+      "condition": "e.typographyDynamic",
+      "file": "preview-branches/38-typography-dynamic.js",
+      "sourceStart": 50306,
+      "sourceEnd": 54658,
+      "bytes": 4352
+    },
+    {
+      "kind": "direct",
+      "name": "cook",
+      "flag": "cook",
+      "condition": "e.cook",
+      "file": "preview-branches/39-cook.js",
+      "sourceStart": 54658,
+      "sourceEnd": 55218,
+      "bytes": 560
+    },
+    {
+      "kind": "direct",
+      "name": "solo",
+      "flag": "solo",
+      "condition": "e.solo",
+      "file": "preview-branches/40-solo.js",
+      "sourceStart": 55218,
+      "sourceEnd": 55841,
+      "bytes": 623
+    },
+    {
+      "kind": "direct",
+      "name": "noCaption",
+      "flag": "noCaption",
+      "condition": "e.noCaption",
+      "file": "preview-branches/41-no-caption.js",
+      "sourceStart": 55841,
+      "sourceEnd": 56496,
+      "bytes": 655
+    },
+    {
+      "kind": "direct",
+      "name": "hind",
+      "flag": "hind",
+      "condition": "e.hind",
+      "file": "preview-branches/42-hind.js",
+      "sourceStart": 56496,
+      "sourceEnd": 57327,
+      "bytes": 831
+    },
+    {
+      "kind": "direct",
+      "name": "girly",
+      "flag": "girly",
+      "condition": "e.girly",
+      "file": "preview-branches/43-girly.js",
+      "sourceStart": 57327,
+      "sourceEnd": 57568,
+      "bytes": 241
+    },
+    {
+      "kind": "direct",
+      "name": "master",
+      "flag": "master",
+      "condition": "e.master",
+      "file": "preview-branches/44-master.js",
+      "sourceStart": 57568,
+      "sourceEnd": 57748,
+      "bytes": 180
+    },
+    {
+      "kind": "direct",
+      "name": "scatter",
+      "flag": "scatter",
+      "condition": "e.scatter",
+      "file": "preview-branches/45-scatter.js",
+      "sourceStart": 57748,
+      "sourceEnd": 58117,
+      "bytes": 369
+    },
+    {
+      "kind": "direct",
+      "name": "spotlight",
+      "flag": "spotlight",
+      "condition": "e.spotlight",
+      "file": "preview-branches/46-spotlight.js",
+      "sourceStart": 58117,
+      "sourceEnd": 58797,
+      "bytes": 680
+    },
+    {
+      "kind": "direct",
+      "name": "sticker",
+      "flag": "sticker",
+      "condition": "e.sticker",
+      "file": "preview-branches/47-sticker.js",
+      "sourceStart": 58797,
+      "sourceEnd": 59096,
+      "bytes": 299
+    },
+    {
+      "kind": "direct",
+      "name": "ransom",
+      "flag": "ransom",
+      "condition": "e.ransom",
+      "file": "preview-branches/48-ransom.js",
+      "sourceStart": 59096,
+      "sourceEnd": 59250,
+      "bytes": 154
+    },
+    {
+      "kind": "direct",
+      "name": "tornPaper",
+      "flag": "tornPaper",
+      "condition": "e.tornPaper",
+      "file": "preview-branches/49-torn-paper.js",
+      "sourceStart": 59250,
+      "sourceEnd": 59529,
+      "bytes": 279
+    },
+    {
+      "kind": "direct",
+      "name": "bubble",
+      "flag": "bubble",
+      "condition": "e.bubble",
+      "file": "preview-branches/50-bubble.js",
+      "sourceStart": 59529,
+      "sourceEnd": 59729,
+      "bytes": 200
+    },
+    {
+      "kind": "direct",
+      "name": "karaoke",
+      "flag": "karaoke",
+      "condition": "e.karaoke",
+      "file": "preview-branches/51-karaoke.js",
+      "sourceStart": 59729,
+      "sourceEnd": 60120,
+      "bytes": 391
+    },
+    {
+      "kind": "direct",
+      "name": "focus",
+      "flag": "focus",
+      "condition": "e.focus",
+      "file": "preview-branches/52-focus.js",
+      "sourceStart": 60120,
+      "sourceEnd": 60717,
+      "bytes": 597
+    },
+    {
+      "kind": "direct",
+      "name": "open",
+      "flag": "open",
+      "condition": "e.open",
+      "file": "preview-branches/53-open.js",
+      "sourceStart": 60717,
+      "sourceEnd": 61345,
+      "bytes": 628
+    },
+    {
+      "kind": "direct",
+      "name": "popular",
+      "flag": "popular",
+      "condition": "e.popular",
+      "file": "preview-branches/54-popular.js",
+      "sourceStart": 61345,
+      "sourceEnd": 61942,
+      "bytes": 597
+    },
+    {
+      "kind": "direct",
+      "name": "perfect",
+      "flag": "perfect",
+      "condition": "e.perfect",
+      "file": "preview-branches/55-perfect.js",
+      "sourceStart": 61942,
+      "sourceEnd": 62340,
+      "bytes": 398
+    },
+    {
+      "kind": "direct",
+      "name": "boxed",
+      "flag": "boxed",
+      "condition": "e.boxed",
+      "file": "preview-branches/56-boxed.js",
+      "sourceStart": 62340,
+      "sourceEnd": 64703,
+      "bytes": 2363
+    },
+    {
+      "kind": "direct",
+      "name": "handwritten",
+      "flag": "handwritten",
+      "condition": "e.handwritten",
+      "file": "preview-branches/57-handwritten.js",
+      "sourceStart": 64703,
+      "sourceEnd": 65096,
+      "bytes": 393
+    },
+    {
+      "kind": "direct",
+      "name": "cursive",
+      "flag": "cursive",
+      "condition": "e.cursive",
+      "file": "preview-branches/58-cursive.js",
+      "sourceStart": 65096,
+      "sourceEnd": 65455,
+      "bytes": 359
+    },
+    {
+      "kind": "direct",
+      "name": "smoothFusion",
+      "flag": "smoothFusion",
+      "condition": "e.smoothFusion",
+      "file": "preview-branches/59-smooth-fusion.js",
+      "sourceStart": 65455,
+      "sourceEnd": 66765,
+      "bytes": 1310
+    },
+    {
+      "kind": "direct",
+      "name": "hookStack",
+      "flag": "hookStack",
+      "condition": "e.hookStack",
+      "file": "preview-branches/60-hook-stack.js",
+      "sourceStart": 66765,
+      "sourceEnd": 67537,
+      "bytes": 772
+    },
+    {
+      "kind": "direct",
+      "name": "smooth",
+      "flag": "smooth",
+      "condition": "e.smooth",
+      "file": "preview-branches/61-smooth.js",
+      "sourceStart": 67537,
+      "sourceEnd": 68761,
+      "bytes": 1224
+    },
+    {
+      "kind": "direct",
+      "name": "tripleColors",
+      "flag": "tripleColors",
+      "condition": "e.tripleColors",
+      "file": "preview-branches/62-triple-colors.js",
+      "sourceStart": 68761,
+      "sourceEnd": 69201,
+      "bytes": 440
+    },
+    {
+      "kind": "direct",
+      "name": "notificationBanner",
+      "flag": "notificationBanner",
+      "condition": "e.notificationBanner",
+      "file": "preview-branches/63-notification-banner.js",
+      "sourceStart": 69201,
+      "sourceEnd": 70864,
+      "bytes": 1663
+    },
+    {
+      "kind": "direct",
+      "name": "slidingHighlight",
+      "flag": "slidingHighlight",
+      "condition": "e.slidingHighlight",
+      "file": "preview-branches/64-sliding-highlight.js",
+      "sourceStart": 70864,
+      "sourceEnd": 71397,
+      "bytes": 533
+    },
+    {
+      "kind": "direct",
+      "name": "popupChat",
+      "flag": "popupChat",
+      "condition": "e.popupChat",
+      "file": "preview-branches/65-popup-chat.js",
+      "sourceStart": 71397,
+      "sourceEnd": 71813,
+      "bytes": 416
+    },
+    {
+      "kind": "direct",
+      "name": "shineColors",
+      "flag": "shineColors",
+      "condition": "e.shineColors",
+      "file": "preview-branches/66-shine-colors.js",
+      "sourceStart": 71813,
+      "sourceEnd": 72555,
+      "bytes": 742
+    },
+    {
+      "kind": "direct",
+      "name": "fusionColors",
+      "flag": "fusionColors",
+      "condition": "e.fusionColors",
+      "file": "preview-branches/67-fusion-colors.js",
+      "sourceStart": 72555,
+      "sourceEnd": 73258,
+      "bytes": 703
+    },
+    {
+      "kind": "compound",
+      "name": "line2Shadow",
+      "flag": null,
+      "condition": "e.linesPerBlock>1&&e.line2Style&&/textShadow/i.test(Object.keys(e.line2Style).join(\",\"))",
+      "file": "preview-branches/68-line2-shadow.js",
+      "sourceStart": 73258,
+      "sourceEnd": 73739,
+      "bytes": 481
+    },
+    {
+      "kind": "compound",
+      "name": "customTextShadow",
+      "flag": null,
+      "condition": "e.customCSS&&e.customCSS.textShadow&&!e.shineColors&&!e.fusionColors",
+      "file": "preview-branches/69-custom-text-shadow.js",
+      "sourceStart": 73739,
+      "sourceEnd": 74047,
+      "bytes": 308
+    },
+    {
+      "kind": "compound",
+      "name": "gradientColors",
+      "flag": null,
+      "condition": "Array.isArray(e.gradientColors)&&e.gradientColors.length>=2",
+      "file": "preview-branches/70-gradient-colors.js",
+      "sourceStart": 74047,
+      "sourceEnd": 74578,
+      "bytes": 531
+    },
+    {
+      "kind": "compound",
+      "name": "multiLine",
+      "flag": null,
+      "condition": "e.linesPerBlock>1",
+      "file": "preview-branches/71-multi-line.js",
+      "sourceStart": 74578,
+      "sourceEnd": 75147,
+      "bytes": 569
+    }
+  ],
+  "transitions": [
+    {
+      "id": "default",
+      "name": "Default",
+      "cssClass": "",
+      "delayBase": 0
+    },
+    {
+      "id": "none",
+      "name": "None",
+      "cssClass": "",
+      "delayBase": 0,
+      "noAnimation": 0
+    },
+    {
+      "id": "pop-in",
+      "name": "Pop In",
+      "cssClass": "anim-pop",
+      "delayBase": 0.1
+    },
+    {
+      "id": "spring",
+      "name": "Hormozi Spring",
+      "cssClass": "anim-spring",
+      "delayBase": 0.15,
+      "isDynamic": 0
+    },
+    {
+      "id": "slam",
+      "name": "Slam",
+      "cssClass": "anim-slam",
+      "delayBase": 0.1
+    },
+    {
+      "id": "appear-zoom",
+      "name": "Appear + Zoom",
+      "cssClass": "anim-appear-zoom",
+      "delayBase": 0.12,
+      "realTimings": 0,
+      "lineByLine": 0,
+      "zoomAfterAll": 0
+    },
+    {
+      "id": "slide-up",
+      "name": "Slide Up Fade",
+      "cssClass": "anim-slide-up",
+      "delayBase": 0.1
+    },
+    {
+      "id": "slide-down-fade",
+      "name": "Slide Down Fade",
+      "cssClass": "anim-slide-down-fade",
+      "delayBase": 0.1
+    },
+    {
+      "id": "slide-left",
+      "name": "Slide From Left",
+      "cssClass": "anim-slide-left",
+      "delayBase": 0.1
+    },
+    {
+      "id": "slide-right",
+      "name": "Slide From Right",
+      "cssClass": "anim-slide-right",
+      "delayBase": 0.1
+    },
+    {
+      "id": "bounce-drop",
+      "name": "Bounce Drop",
+      "cssClass": "anim-bounce-drop",
+      "delayBase": 0.12
+    },
+    {
+      "id": "rotate-3d",
+      "name": "Rotate 3D",
+      "cssClass": "anim-rotate-3d",
+      "delayBase": 0.1
+    },
+    {
+      "id": "blur-reveal",
+      "name": "Blur Reveal",
+      "cssClass": "anim-blur",
+      "delayBase": 0.1
+    },
+    {
+      "id": "flicker",
+      "name": "Flicker",
+      "cssClass": "anim-flicker",
+      "delayBase": 0.15
+    },
+    {
+      "id": "typewriter",
+      "name": "Typewriter",
+      "type": "char",
+      "cssClass": "anim-typewriter",
+      "delayBase": 0.03
+    },
+    {
+      "id": "char-snap",
+      "name": "Character Snap",
+      "type": "char",
+      "cssClass": "anim-char-snap",
+      "delayBase": 0.04
+    },
+    {
+      "id": "drawn-path",
+      "name": "Draw Path",
+      "type": "word",
+      "cssClass": "",
+      "delayBase": 0,
+      "drawnPath": 0
+    },
+    {
+      "id": "curve-arc",
+      "name": "Simple Arc",
+      "type": "word",
+      "cssClass": "",
+      "delayBase": 0,
+      "curvePath": "arc"
+    },
+    {
+      "id": "curve-wave",
+      "name": "Smooth Wave",
+      "type": "word",
+      "cssClass": "",
+      "delayBase": 0,
+      "curvePath": "wave"
+    },
+    {
+      "id": "notif-slide-down",
+      "name": "Slide Down",
+      "cssClass": "anim-notif-slide-down",
+      "delayBase": 0,
+      "notifOnly": 0
+    },
+    {
+      "id": "notif-pop",
+      "name": "Pop",
+      "cssClass": "anim-notif-pop",
+      "delayBase": 0,
+      "notifOnly": 0
+    },
+    {
+      "id": "notif-slide-left",
+      "name": "Slide From Left",
+      "cssClass": "anim-notif-slide-left",
+      "delayBase": 0,
+      "notifOnly": 0
+    }
+  ],
+  "transitionDurations": {
+    "anim-pop": 0.4,
+    "anim-appear-zoom": 0.3,
+    "anim-slam": 0.25,
+    "anim-spring": 0.4,
+    "anim-slide-up": 0.4,
+    "anim-slide-down-fade": 0.4,
+    "anim-slide-left": 0.4,
+    "anim-slide-right": 0.4,
+    "anim-bounce-drop": 0.6,
+    "anim-rotate-3d": 0.5,
+    "anim-blur": 0.5,
+    "anim-flicker": 0.7,
+    "anim-typewriter": 0.05,
+    "anim-char-snap": 0.3,
+    "anim-notif-slide-down": 0.7,
+    "anim-notif-pop": 0.45,
+    "anim-notif-slide-left": 0.5
+  },
+  "templates": [
+    {
+      "index": 1,
+      "name": "Classic",
+      "id": "mrbeast-classic",
+      "description": "white text",
+      "tags": [
+        "Single-line"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": true,
+      "production": {
+        "primary": {
+          "kind": "genericStyled",
+          "branch": "genericStyled",
+          "condition": "!f&&null!==s&&void 0!==s&&s.blockId&&yc(b)&&!b.disableTransitions",
+          "file": "branches/03-generic-styled.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "default",
+          "condition": null,
+          "file": "readable/main-preview-default-renderer.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/03-generic-styled.js",
+        "readable/main-preview-default-renderer.js"
+      ],
+      "themeFile": "themes/01-classic.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 2,
+      "name": "Crazy",
+      "id": "crazy",
+      "description": "",
+      "tags": [
+        "Three-word",
+        "Crazy"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "crazy",
+          "condition": "b.crazy",
+          "file": "branches/19-crazy.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "crazy",
+          "condition": "e.crazy",
+          "file": "preview-branches/17-crazy.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/19-crazy.js",
+        "preview-branches/17-crazy.js"
+      ],
+      "themeFile": "themes/02-crazy.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 3,
+      "name": "Discipline",
+      "id": "discipline",
+      "description": "Editorial 3-4 line captions — a big dominant word with a cursive accent word, in three rotating layouts",
+      "tags": [],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "discipline",
+          "condition": "b.discipline",
+          "file": "branches/25-discipline.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "discipline",
+          "condition": "e.discipline",
+          "file": "preview-branches/20-discipline.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/25-discipline.js",
+        "preview-branches/20-discipline.js"
+      ],
+      "themeFile": "themes/03-discipline.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 4,
+      "name": "Red Wipe",
+      "id": "red-wipe",
+      "description": "Bold white lines over an italic serif phrase on a red block that wipes in",
+      "tags": [],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "redWipe",
+          "condition": "b.redWipe",
+          "file": "branches/21-red-wipe.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "redWipe",
+          "condition": "e.redWipe",
+          "file": "preview-branches/25-red-wipe.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/21-red-wipe.js",
+        "preview-branches/25-red-wipe.js"
+      ],
+      "themeFile": "themes/04-red-wipe.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 5,
+      "name": "Spark",
+      "id": "spark",
+      "description": "",
+      "tags": [
+        "Three-line",
+        "Shine"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "spark",
+          "condition": "b.spark",
+          "file": "branches/17-spark.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "spark",
+          "condition": "e.spark",
+          "file": "preview-branches/15-spark.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/17-spark.js",
+        "preview-branches/15-spark.js"
+      ],
+      "themeFile": "themes/05-spark.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 6,
+      "name": "Creator 3",
+      "id": "creator-3",
+      "description": "Two-word caption — big glowing green gradient main word with a cursive white subtitle word below",
+      "tags": [
+        "Two-word",
+        "Creator"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "creator3",
+          "condition": "b.creator3",
+          "file": "branches/27-creator3.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "creator3",
+          "condition": "e.creator3",
+          "file": "preview-branches/19-creator3.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/27-creator3.js",
+        "preview-branches/19-creator3.js"
+      ],
+      "themeFile": "themes/06-creator-3.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 7,
+      "name": "Creator 4",
+      "id": "creator-4",
+      "description": "Two-line caption — a warm yellow-to-orange gradient headline with a glowing white script line tucked beneath it",
+      "tags": [
+        "Two-line",
+        "Creator",
+        "Gradient"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "creator4",
+          "condition": "b.creator4",
+          "file": "branches/26-creator4.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "creator4",
+          "condition": "e.creator4",
+          "file": "preview-branches/18-creator4.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/26-creator4.js",
+        "preview-branches/18-creator4.js"
+      ],
+      "themeFile": "themes/07-creator-4.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 8,
+      "name": "Crazy 2",
+      "id": "crazy-2",
+      "description": "Three lines of one word each — white top and bottom around a glowing accent middle line",
+      "tags": [
+        "Three-line",
+        "Crazy"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "crazy2",
+          "condition": "b.crazy2",
+          "file": "branches/18-crazy2.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "crazy2",
+          "condition": "e.crazy2",
+          "file": "preview-branches/16-crazy2.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/18-crazy2.js",
+        "preview-branches/16-crazy2.js"
+      ],
+      "themeFile": "themes/08-crazy-2.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 9,
+      "name": "Perfect",
+      "id": "perfect",
+      "description": "2-line dynamic layout — longest word renders bigger, second line dodges its collisions",
+      "tags": [
+        "Two-line",
+        "Perfect"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "perfect",
+          "condition": "b.perfect",
+          "file": "branches/51-perfect.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "perfect",
+          "condition": "e.perfect",
+          "file": "preview-branches/55-perfect.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/51-perfect.js",
+        "preview-branches/55-perfect.js"
+      ],
+      "themeFile": "themes/09-perfect.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 10,
+      "name": "Editor",
+      "id": "editor",
+      "description": "Two-line caption — a small white line over a big aqua-gloss gradient headline with a cyan glow",
+      "tags": [
+        "Two-line",
+        "Gradient",
+        "Glow"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "editor",
+          "condition": "b.editor",
+          "file": "branches/28-editor.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "editor",
+          "condition": "e.editor",
+          "file": "preview-branches/27-editor.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/28-editor.js",
+        "preview-branches/27-editor.js"
+      ],
+      "themeFile": "themes/10-editor.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 11,
+      "name": "Hind",
+      "id": "hind",
+      "description": "Two-line glow — one word per block pops in a big italic accent serif",
+      "tags": [
+        "Two-line",
+        "Glow"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "hind",
+          "condition": "b.hind",
+          "file": "branches/15-hind.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "hind",
+          "condition": "e.hind",
+          "file": "preview-branches/42-hind.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/15-hind.js",
+        "preview-branches/42-hind.js"
+      ],
+      "themeFile": "themes/11-hind.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 12,
+      "name": "Boxed",
+      "id": "boxed",
+      "description": "Small lead-in word(s) above a large italic word, framed by a neon box whose borders extend across the video",
+      "tags": [
+        "Two-line",
+        "Boxed"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "boxed",
+          "condition": "b.boxed",
+          "file": "branches/52-boxed.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "boxed",
+          "condition": "e.boxed",
+          "file": "preview-branches/56-boxed.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/52-boxed.js",
+        "preview-branches/56-boxed.js"
+      ],
+      "themeFile": "themes/12-boxed.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 13,
+      "name": "Sliding Highlight",
+      "id": "dynamic-sliding-highlight",
+      "description": "Gold highlight sliding over white text",
+      "tags": [
+        "Single-line",
+        "Highlight"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "slidingHighlight",
+          "condition": "b.slidingHighlight",
+          "file": "branches/11-sliding-highlight.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "slidingHighlight",
+          "condition": "e.slidingHighlight",
+          "file": "preview-branches/64-sliding-highlight.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/11-sliding-highlight.js",
+        "preview-branches/64-sliding-highlight.js"
+      ],
+      "themeFile": "themes/13-sliding-highlight.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 14,
+      "name": "Handwritten",
+      "id": "handwritten",
+      "description": "Thin handwriting — double-tap any word to bold, underline, circle or highlight it",
+      "tags": [
+        "Single-line",
+        "Per-word"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": true,
+      "production": {
+        "primary": {
+          "kind": "genericStyled",
+          "branch": "genericStyled",
+          "condition": "!f&&null!==s&&void 0!==s&&s.blockId&&yc(b)&&!b.disableTransitions",
+          "file": "branches/03-generic-styled.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "handwritten",
+          "condition": "e.handwritten",
+          "file": "preview-branches/57-handwritten.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/03-generic-styled.js",
+        "preview-branches/57-handwritten.js"
+      ],
+      "themeFile": "themes/14-handwritten.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 15,
+      "name": "Solo",
+      "id": "solo",
+      "description": "Like Classic, but each word can be moved, sized and coloured on its own",
+      "tags": [
+        "Single-line",
+        "Per-word"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "solo",
+          "condition": "b.solo",
+          "file": "branches/49-solo.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "solo",
+          "condition": "e.solo",
+          "file": "preview-branches/40-solo.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/49-solo.js",
+        "preview-branches/40-solo.js"
+      ],
+      "themeFile": "themes/15-solo.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 16,
+      "name": "No Caption",
+      "id": "no-caption",
+      "description": "Hides the caption for the selected duration — the raw video shows through",
+      "tags": [
+        "Utility"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "noCaption",
+          "branch": "noCaption",
+          "condition": "b.noCaption||\"no-caption\"===C.id||\"no-caption\"===(null===s||void 0===s?void 0:s.themeId)",
+          "file": "branches/01-no-caption.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "noCaption",
+          "condition": "e.noCaption",
+          "file": "preview-branches/41-no-caption.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/01-no-caption.js",
+        "preview-branches/41-no-caption.js"
+      ],
+      "themeFile": "themes/16-no-caption.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 17,
+      "name": "Master",
+      "id": "master",
+      "description": "Dynamic Hormozi-style captions — bold lowercase words, one word per line getting a random curvy cream/blue gradient split, laid out fresh per line",
+      "tags": [
+        "Dynamic"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "master",
+          "condition": "b.master",
+          "file": "branches/53-master.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "master",
+          "condition": "e.master",
+          "file": "preview-branches/44-master.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/53-master.js",
+        "preview-branches/44-master.js"
+      ],
+      "themeFile": "themes/17-master.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 18,
+      "name": "Simple",
+      "id": "typo-simple",
+      "description": "Dynamic typography — every chunk is laid out with a different one of the 8 templates",
+      "tags": [
+        "Typography"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "typographyDynamic",
+          "condition": "b.typographyDynamic",
+          "file": "branches/48-typography-dynamic.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "typographyDynamic",
+          "condition": "e.typographyDynamic",
+          "file": "preview-branches/38-typography-dynamic.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/48-typography-dynamic.js",
+        "preview-branches/38-typography-dynamic.js"
+      ],
+      "themeFile": "themes/18-simple.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 19,
+      "name": "Podcast",
+      "id": "podcast",
+      "description": "Silence-driven captions — words stack bottom-left and brighten from grey to white as they are spoken; pauses cut the block",
+      "tags": [
+        "Dynamic"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "podcast",
+          "condition": "b.podcast",
+          "file": "branches/47-podcast.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "podcast",
+          "condition": "e.podcast",
+          "file": "preview-branches/37-podcast.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/47-podcast.js",
+        "preview-branches/37-podcast.js"
+      ],
+      "themeFile": "themes/19-podcast.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 20,
+      "name": "Kinetic",
+      "id": "kinetic",
+      "description": "Scattered kinetic typography — six slots with a flat red accent word and a 3D metallic hero word",
+      "tags": [],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "kinetic",
+          "condition": "b.kinetic",
+          "file": "branches/24-kinetic.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "kinetic",
+          "condition": "e.kinetic",
+          "file": "preview-branches/26-kinetic.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/24-kinetic.js",
+        "preview-branches/26-kinetic.js"
+      ],
+      "themeFile": "themes/20-kinetic.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 21,
+      "name": "Impact",
+      "id": "impact-glow",
+      "description": "Two-line neon captions — a tall glowing uppercase line over a soft white lowercase line",
+      "tags": [],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "impactGlow",
+          "condition": "b.impactGlow",
+          "file": "branches/23-impact-glow.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "impactGlow",
+          "condition": "e.impactGlow",
+          "file": "preview-branches/24-impact-glow.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/23-impact-glow.js",
+        "preview-branches/24-impact-glow.js"
+      ],
+      "themeFile": "themes/21-impact.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 22,
+      "name": "Impact 2",
+      "id": "impact-2",
+      "description": "Impact with a glowing lime handwritten line over a soft white uppercase line",
+      "tags": [],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "impactGlow",
+          "condition": "b.impactGlow",
+          "file": "branches/23-impact-glow.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "impactGlow",
+          "condition": "e.impactGlow",
+          "file": "preview-branches/24-impact-glow.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/23-impact-glow.js",
+        "preview-branches/24-impact-glow.js"
+      ],
+      "themeFile": "themes/22-impact-2.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 23,
+      "name": "Clean Classic",
+      "id": "clean",
+      "description": "Bold white captions that rotate four big/small word layouts as the reel runs",
+      "tags": [
+        "Minimal"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "impactGlow",
+          "condition": "b.impactGlow",
+          "file": "branches/23-impact-glow.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "impactGlowClean",
+          "condition": "e.impactGlow&&\"clean\"===e.impactVariant",
+          "file": "preview-branches/23-impact-glow-clean.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/23-impact-glow.js",
+        "preview-branches/23-impact-glow-clean.js"
+      ],
+      "themeFile": "themes/23-clean-classic.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 24,
+      "name": "Hook",
+      "id": "hook",
+      "description": "Creator-reel stack — light Poppins lines around one huge ultra-bold word, italic accents, every line slides up as spoken",
+      "tags": [
+        "Three-line",
+        "Kinetic",
+        "New"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "smooth",
+          "condition": "b.smooth",
+          "file": "branches/08-smooth.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "hookStack",
+          "condition": "e.hookStack",
+          "file": "preview-branches/60-hook-stack.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/08-smooth.js",
+        "preview-branches/60-hook-stack.js"
+      ],
+      "themeFile": "themes/24-hook.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 25,
+      "name": "Headline",
+      "id": "headline",
+      "description": "Small tracked top line over a giant glowing, shining condensed headline — words appear, then both lines zoom",
+      "tags": [
+        "Two-line",
+        "Bold",
+        "New"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "genericTransition",
+          "branch": null,
+          "condition": null,
+          "file": "readable/app-generic-transition-renderer.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "headline",
+          "condition": "\"headline\"===e.id",
+          "file": "preview-branches/30-headline.js"
+        }
+      },
+      "implementationFiles": [
+        "readable/app-generic-transition-renderer.js",
+        "preview-branches/30-headline.js"
+      ],
+      "themeFile": "themes/25-headline.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 26,
+      "name": "Headline 2",
+      "id": "headline-2",
+      "description": "Fiery two-line headline — small italic top line over a big blazing condensed line; words ignite one by one, then burn away",
+      "tags": [
+        "Two-line",
+        "Bold",
+        "New"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "genericTransition",
+          "branch": null,
+          "condition": null,
+          "file": "readable/app-generic-transition-renderer.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "headlineFire",
+          "condition": "e.headlineFire",
+          "file": "preview-branches/29-headline-fire.js"
+        }
+      },
+      "implementationFiles": [
+        "readable/app-generic-transition-renderer.js",
+        "preview-branches/29-headline-fire.js"
+      ],
+      "themeFile": "themes/26-headline-2.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 27,
+      "name": "Vogue",
+      "id": "vogue",
+      "description": "Magazine-cover caption — tracked kicker, giant condensed hero word, gold italic serif tail",
+      "tags": [
+        "Three-line",
+        "Editorial",
+        "New"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "vogue",
+          "condition": "b.vogue",
+          "file": "branches/43-vogue.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "vogue",
+          "condition": "e.vogue",
+          "file": "preview-branches/33-vogue.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/43-vogue.js",
+        "preview-branches/33-vogue.js"
+      ],
+      "themeFile": "themes/27-vogue.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 28,
+      "name": "Clean",
+      "id": "clean-2",
+      "description": "Big lowercase main word with small lines tucked above and below it — yellow glow by default",
+      "tags": [
+        "Three-line",
+        "Clean",
+        "New"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "clean",
+          "condition": "b.clean",
+          "file": "branches/42-clean.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "clean",
+          "condition": "e.clean",
+          "file": "preview-branches/32-clean.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/42-clean.js",
+        "preview-branches/32-clean.js"
+      ],
+      "themeFile": "themes/28-clean.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 29,
+      "name": "Clean 2",
+      "id": "clean-plain",
+      "description": "Big lime main word, bold white lines tucked around it — line 3 can carry a coloured word",
+      "tags": [
+        "Three-line",
+        "Clean",
+        "New"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "clean",
+          "condition": "b.clean",
+          "file": "branches/42-clean.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "cleanPlain",
+          "condition": "e.clean&&e.cleanPlain",
+          "file": "preview-branches/31-clean-plain.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/42-clean.js",
+        "preview-branches/31-clean-plain.js"
+      ],
+      "themeFile": "themes/29-clean-2.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 30,
+      "name": "Punch",
+      "id": "punch",
+      "description": "Punchy 2-3 line captions — one loud yellow line against quiet italic serif, each sliding in from its own direction",
+      "tags": [],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "punch",
+          "condition": "b.punch",
+          "file": "branches/20-punch.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "punch",
+          "condition": "e.punch",
+          "file": "preview-branches/22-punch.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/20-punch.js",
+        "preview-branches/22-punch.js"
+      ],
+      "themeFile": "themes/30-punch.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 31,
+      "name": "Slam",
+      "id": "slam",
+      "description": "Up to three words stacked one per line in heavy condensed caps — each one slams in from 2.5x with a blur as it is spoken",
+      "tags": [],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "slam",
+          "condition": "b.slam",
+          "file": "branches/22-slam.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "slam",
+          "condition": "e.slam",
+          "file": "preview-branches/21-slam.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/22-slam.js",
+        "preview-branches/21-slam.js"
+      ],
+      "themeFile": "themes/31-slam.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 32,
+      "name": "Scatter",
+      "id": "scatter",
+      "description": "Kinetic scattered captions in heavy caps — one or two small lines over a huge hero line, each flying in from off-centre as it is spoken; the layout changes chunk to chunk",
+      "tags": [
+        "Dynamic",
+        "Scatter"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "scatter",
+          "condition": "b.scatter",
+          "file": "branches/54-scatter.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "scatter",
+          "condition": "e.scatter",
+          "file": "preview-branches/45-scatter.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/54-scatter.js",
+        "preview-branches/45-scatter.js"
+      ],
+      "themeFile": "themes/32-scatter.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 33,
+      "name": "Creator",
+      "id": "creator",
+      "description": "Two-line content-creator caption — solid white line 1 over a bigger colour-white-colour gradient line 2",
+      "tags": [
+        "Two-line",
+        "Creator",
+        "New"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "creator",
+          "condition": "b.creator",
+          "file": "branches/45-creator.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "creator",
+          "condition": "e.creator",
+          "file": "preview-branches/36-creator.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/45-creator.js",
+        "preview-branches/36-creator.js"
+      ],
+      "themeFile": "themes/33-creator.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 34,
+      "name": "Creator 2",
+      "id": "creator-2",
+      "description": "Two-line caption — big colour title (gradient + diagonal shine + glow, editable colour) over a small white subtitle",
+      "tags": [
+        "Two-line",
+        "Creator"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "creator2",
+          "condition": "b.creator2",
+          "file": "branches/44-creator2.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "creator2",
+          "condition": "e.creator2",
+          "file": "preview-branches/35-creator2.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/44-creator2.js",
+        "preview-branches/35-creator2.js"
+      ],
+      "themeFile": "themes/34-creator-2.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 35,
+      "name": "Story",
+      "id": "story",
+      "description": "Two-line editorial caption — line 1 ends on an italic accent word, line 2 steps in beneath it",
+      "tags": [
+        "Two-line",
+        "Story"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "story",
+          "condition": "b.story",
+          "file": "branches/41-story.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "story",
+          "condition": "e.story",
+          "file": "preview-branches/34-story.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/41-story.js",
+        "preview-branches/34-story.js"
+      ],
+      "themeFile": "themes/35-story.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 36,
+      "name": "Gamer",
+      "id": "gamer",
+      "description": "",
+      "tags": [
+        "Gamer",
+        "Word-by-word"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "gamer",
+          "condition": "b.gamer",
+          "file": "branches/16-gamer.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "gamer",
+          "condition": "e.gamer",
+          "file": "preview-branches/14-gamer.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/16-gamer.js",
+        "preview-branches/14-gamer.js"
+      ],
+      "themeFile": "themes/36-gamer.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 37,
+      "name": "Cursive",
+      "id": "cursive-highlight",
+      "description": "Minimal lowercase captions with one word in a cursive script",
+      "tags": [
+        "Cursive",
+        "Minimal"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "cursive",
+          "condition": "b.cursive",
+          "file": "branches/04-cursive.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "cursive",
+          "condition": "e.cursive",
+          "file": "preview-branches/58-cursive.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/04-cursive.js",
+        "preview-branches/58-cursive.js"
+      ],
+      "themeFile": "themes/37-cursive.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 38,
+      "name": "Popular",
+      "id": "popular",
+      "description": "White words light up in a cycling accent colour as each is spoken",
+      "tags": [
+        "Single-line",
+        "Popular"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "popular",
+          "condition": "b.popular",
+          "file": "branches/13-popular.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "popular",
+          "condition": "e.popular",
+          "file": "preview-branches/54-popular.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/13-popular.js",
+        "preview-branches/54-popular.js"
+      ],
+      "themeFile": "themes/38-popular.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 39,
+      "name": "Highlight",
+      "id": "word-highlight",
+      "description": "Clean white line — each word pops in a bold accent colour (and scales up) as it is spoken",
+      "tags": [
+        "Single-line",
+        "Highlight"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "popular",
+          "condition": "b.popular",
+          "file": "branches/13-popular.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "popular",
+          "condition": "e.popular",
+          "file": "preview-branches/54-popular.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/13-popular.js",
+        "preview-branches/54-popular.js"
+      ],
+      "themeFile": "themes/39-highlight.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 40,
+      "name": "Focus",
+      "id": "focus",
+      "description": "Bold uppercase line — currently-spoken word sits inside a coloured box",
+      "tags": [
+        "Single-line",
+        "Focus"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "focus",
+          "condition": "b.focus",
+          "file": "branches/50-focus.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "focus",
+          "condition": "e.focus",
+          "file": "preview-branches/52-focus.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/50-focus.js",
+        "preview-branches/52-focus.js"
+      ],
+      "themeFile": "themes/40-focus.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 41,
+      "name": "Open",
+      "id": "open",
+      "description": "Bold uppercase outline — words are transparent with a stroke, filling in as spoken",
+      "tags": [
+        "Single-line",
+        "Outline"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "open",
+          "condition": "b.open",
+          "file": "branches/14-open.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "open",
+          "condition": "e.open",
+          "file": "preview-branches/53-open.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/14-open.js",
+        "preview-branches/53-open.js"
+      ],
+      "themeFile": "themes/41-open.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 42,
+      "name": "Karaoke",
+      "id": "karaoke-classic",
+      "description": "Single line with a pill background — words fade in as they are spoken",
+      "tags": [
+        "Single-line",
+        "Karaoke"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "karaoke",
+          "condition": "b.karaoke",
+          "file": "branches/12-karaoke.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "karaoke",
+          "condition": "e.karaoke",
+          "file": "preview-branches/51-karaoke.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/12-karaoke.js",
+        "preview-branches/51-karaoke.js"
+      ],
+      "themeFile": "themes/42-karaoke.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 43,
+      "name": "Notification",
+      "id": "notification",
+      "description": "iOS-style notification banner — pick any social/app icon (Instagram, WhatsApp, Snapchat, Phone, Email, LinkedIn, Facebook, Messages)",
+      "tags": [
+        "Notification",
+        "Social"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "notificationBanner",
+          "condition": "b.notificationBanner",
+          "file": "branches/62-notification-banner.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "notificationBanner",
+          "condition": "e.notificationBanner",
+          "file": "preview-branches/63-notification-banner.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/62-notification-banner.js",
+        "preview-branches/63-notification-banner.js"
+      ],
+      "themeFile": "themes/43-notification.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 44,
+      "name": "Mint Punch",
+      "id": "mint-punch",
+      "description": "Neon mint uppercase text with a fast punch-in pop animation",
+      "tags": [
+        "Single-line",
+        "Bold"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": true,
+      "production": {
+        "primary": {
+          "kind": "genericStyled",
+          "branch": "genericStyled",
+          "condition": "!f&&null!==s&&void 0!==s&&s.blockId&&yc(b)&&!b.disableTransitions",
+          "file": "branches/03-generic-styled.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "customTextShadow",
+          "condition": "e.customCSS&&e.customCSS.textShadow&&!e.shineColors&&!e.fusionColors",
+          "file": "preview-branches/69-custom-text-shadow.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/03-generic-styled.js",
+        "preview-branches/69-custom-text-shadow.js"
+      ],
+      "themeFile": "themes/44-mint-punch.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 45,
+      "name": "Pop-up Chat",
+      "id": "popup-chat-bubble",
+      "description": "Mint green speech bubble with pop animation",
+      "tags": [
+        "Single-line",
+        "Chat"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "popupChat",
+          "condition": "b.popupChat",
+          "file": "branches/61-popup-chat.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "popupChat",
+          "condition": "e.popupChat",
+          "file": "preview-branches/65-popup-chat.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/61-popup-chat.js",
+        "preview-branches/65-popup-chat.js"
+      ],
+      "themeFile": "themes/45-pop-up-chat.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 46,
+      "name": "Pop-up Chat Left",
+      "id": "popup-chat-bubble-left",
+      "description": "Mint green speech bubble popping from the left",
+      "tags": [
+        "Single-line",
+        "Chat"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "popupChat",
+          "condition": "b.popupChat",
+          "file": "branches/61-popup-chat.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "popupChat",
+          "condition": "e.popupChat",
+          "file": "preview-branches/65-popup-chat.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/61-popup-chat.js",
+        "preview-branches/65-popup-chat.js"
+      ],
+      "themeFile": "themes/46-pop-up-chat-left.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 47,
+      "name": "Glowly",
+      "id": "glowly-1",
+      "description": "Soft ethereal glow — layered text-shadow bloom, single line",
+      "tags": [
+        "Single-line",
+        "Glow"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": true,
+      "production": {
+        "primary": {
+          "kind": "genericStyled",
+          "branch": "genericStyled",
+          "condition": "!f&&null!==s&&void 0!==s&&s.blockId&&yc(b)&&!b.disableTransitions",
+          "file": "branches/03-generic-styled.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "customTextShadow",
+          "condition": "e.customCSS&&e.customCSS.textShadow&&!e.shineColors&&!e.fusionColors",
+          "file": "preview-branches/69-custom-text-shadow.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/03-generic-styled.js",
+        "preview-branches/69-custom-text-shadow.js"
+      ],
+      "themeFile": "themes/47-glowly.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 48,
+      "name": "Shine",
+      "id": "shine-1",
+      "description": "Slanted dual-shine gradient text with a color-matched glow — single line",
+      "tags": [
+        "Single-line",
+        "Shine"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": true,
+      "production": {
+        "primary": {
+          "kind": "genericStyled",
+          "branch": "genericStyled",
+          "condition": "!f&&null!==s&&void 0!==s&&s.blockId&&yc(b)&&!b.disableTransitions",
+          "file": "branches/03-generic-styled.js"
+        },
+        "alternates": [
+          {
+            "kind": "direct",
+            "branch": "shineColors",
+            "condition": "b.shineColors",
+            "file": "branches/06-shine-colors.js"
+          }
+        ]
+      },
+      "preview": {
+        "primary": {
+          "branch": "shineColors",
+          "condition": "e.shineColors",
+          "file": "preview-branches/66-shine-colors.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/03-generic-styled.js",
+        "branches/06-shine-colors.js",
+        "preview-branches/66-shine-colors.js"
+      ],
+      "themeFile": "themes/48-shine.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 49,
+      "name": "Fusion",
+      "id": "fusion-1",
+      "description": "Bold dual-tone gradient text with a bright center peak — single line",
+      "tags": [
+        "Single-line",
+        "Fusion"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": true,
+      "production": {
+        "primary": {
+          "kind": "genericStyled",
+          "branch": "genericStyled",
+          "condition": "!f&&null!==s&&void 0!==s&&s.blockId&&yc(b)&&!b.disableTransitions",
+          "file": "branches/03-generic-styled.js"
+        },
+        "alternates": [
+          {
+            "kind": "direct",
+            "branch": "fusionColors",
+            "condition": "b.fusionColors",
+            "file": "branches/07-fusion-colors.js"
+          }
+        ]
+      },
+      "preview": {
+        "primary": {
+          "branch": "fusionColors",
+          "condition": "e.fusionColors",
+          "file": "preview-branches/67-fusion-colors.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/03-generic-styled.js",
+        "branches/07-fusion-colors.js",
+        "preview-branches/67-fusion-colors.js"
+      ],
+      "themeFile": "themes/49-fusion.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 50,
+      "name": "Triple",
+      "id": "triple",
+      "description": "Three-line: small white top, highlighted middle block, small white bottom",
+      "tags": [
+        "Three-line",
+        "Triple"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "tripleColors",
+          "condition": "b.tripleColors",
+          "file": "branches/09-triple-colors.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "tripleColors",
+          "condition": "e.tripleColors",
+          "file": "preview-branches/62-triple-colors.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/09-triple-colors.js",
+        "preview-branches/62-triple-colors.js"
+      ],
+      "themeFile": "themes/50-triple.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 51,
+      "name": "Smooth",
+      "id": "smooth",
+      "description": "Three-line kinetic: small prefix slides in, big glowing main word pops up, small suffix slides in",
+      "tags": [
+        "Three-line",
+        "Kinetic"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "smooth",
+          "condition": "b.smooth",
+          "file": "branches/08-smooth.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "smooth",
+          "condition": "e.smooth",
+          "file": "preview-branches/61-smooth.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/08-smooth.js",
+        "preview-branches/61-smooth.js"
+      ],
+      "themeFile": "themes/51-smooth.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 52,
+      "name": "Smooth Fusion",
+      "id": "smooth-fusion",
+      "description": "Smooth 3-line layout — big middle word in a Fusion gradient; every word types in (transition changeable, default Typewriter)",
+      "tags": [
+        "Three-line",
+        "Fusion"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "smoothFusion",
+          "condition": "b.smoothFusion",
+          "file": "branches/05-smooth-fusion.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "smoothFusion",
+          "condition": "e.smoothFusion",
+          "file": "preview-branches/59-smooth-fusion.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/05-smooth-fusion.js",
+        "preview-branches/59-smooth-fusion.js"
+      ],
+      "themeFile": "themes/52-smooth-fusion.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 53,
+      "name": "Girly",
+      "id": "girly-sparkle",
+      "description": "Soft two-line girly caption — small serif lead-in over a big flowing script word, every \"i\" dotted with a sparkle",
+      "tags": [
+        "Two-line",
+        "Girly"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "girly",
+          "condition": "b.girly",
+          "file": "branches/59-girly.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "girly",
+          "condition": "e.girly",
+          "file": "preview-branches/43-girly.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/59-girly.js",
+        "preview-branches/43-girly.js"
+      ],
+      "themeFile": "themes/53-girly.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 54,
+      "name": "Girly Serif",
+      "id": "girly-serif",
+      "description": "Cream fat serif, one word at a time (small words ride along) — the aesthetic girly caption",
+      "tags": [
+        "Girly",
+        "New"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "genericTransition",
+          "branch": null,
+          "condition": null,
+          "file": "readable/app-generic-transition-renderer.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "default",
+          "condition": null,
+          "file": "readable/main-preview-default-renderer.js"
+        }
+      },
+      "implementationFiles": [
+        "readable/app-generic-transition-renderer.js",
+        "readable/main-preview-default-renderer.js"
+      ],
+      "themeFile": "themes/54-girly-serif.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 55,
+      "name": "Girly Pop",
+      "id": "girly-pop",
+      "description": "Bubbly pink word with a white edge — one big cute word at a time",
+      "tags": [
+        "Girly",
+        "New"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "genericTransition",
+          "branch": null,
+          "condition": null,
+          "file": "readable/app-generic-transition-renderer.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "default",
+          "condition": null,
+          "file": "readable/main-preview-default-renderer.js"
+        }
+      },
+      "implementationFiles": [
+        "readable/app-generic-transition-renderer.js",
+        "readable/main-preview-default-renderer.js"
+      ],
+      "themeFile": "themes/55-girly-pop.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 56,
+      "name": "Girly Combo",
+      "id": "girly-combo",
+      "description": "Cream serif lead-in over a bigger bubbly pink word",
+      "tags": [
+        "Two-line",
+        "Girly",
+        "New"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "genericTransition",
+          "branch": null,
+          "condition": null,
+          "file": "readable/app-generic-transition-renderer.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "multiLine",
+          "condition": "e.linesPerBlock>1",
+          "file": "preview-branches/71-multi-line.js"
+        }
+      },
+      "implementationFiles": [
+        "readable/app-generic-transition-renderer.js",
+        "preview-branches/71-multi-line.js"
+      ],
+      "themeFile": "themes/56-girly-combo.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 57,
+      "name": "Editor Duo",
+      "id": "editor-duo",
+      "description": "Small geometric lowercase lead-in over a short line of tall, squeezed white caps",
+      "tags": [
+        "Two-line",
+        "New"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "genericTransition",
+          "branch": null,
+          "condition": null,
+          "file": "readable/app-generic-transition-renderer.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "multiLine",
+          "condition": "e.linesPerBlock>1",
+          "file": "preview-branches/71-multi-line.js"
+        }
+      },
+      "implementationFiles": [
+        "readable/app-generic-transition-renderer.js",
+        "preview-branches/71-multi-line.js"
+      ],
+      "themeFile": "themes/57-editor-duo.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 58,
+      "name": "Bubble",
+      "id": "bubble-pop",
+      "description": "Thick rounded bubble font with a dark outline + hard drop-shadow — soft pastel two-line caption",
+      "tags": [
+        "Two-line",
+        "Bubble"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": true,
+      "production": {
+        "primary": {
+          "kind": "genericStyled",
+          "branch": "genericStyled",
+          "condition": "!f&&null!==s&&void 0!==s&&s.blockId&&yc(b)&&!b.disableTransitions",
+          "file": "branches/03-generic-styled.js"
+        },
+        "alternates": [
+          {
+            "kind": "direct",
+            "branch": "bubble",
+            "condition": "b.bubble",
+            "file": "branches/60-bubble.js"
+          }
+        ]
+      },
+      "preview": {
+        "primary": {
+          "branch": "bubble",
+          "condition": "e.bubble",
+          "file": "preview-branches/50-bubble.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/03-generic-styled.js",
+        "branches/60-bubble.js",
+        "preview-branches/50-bubble.js"
+      ],
+      "themeFile": "themes/58-bubble.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 59,
+      "name": "Spotlight",
+      "id": "spotlight",
+      "description": "Kinetic SaaS-reel layout — one giant hero word with the other words scattered around it (top/bottom rows + vertical side accents)",
+      "tags": [
+        "Dynamic",
+        "Spotlight"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "spotlight",
+          "condition": "b.spotlight",
+          "file": "branches/55-spotlight.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "spotlight",
+          "condition": "e.spotlight",
+          "file": "preview-branches/46-spotlight.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/55-spotlight.js",
+        "preview-branches/46-spotlight.js"
+      ],
+      "themeFile": "themes/59-spotlight.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 60,
+      "name": "Sticker",
+      "id": "sticker",
+      "description": "Contoured sticker — a giant hand-drawn marker word on a thick die-cut paper border with a black outline + hard shadow, smaller words tucked above/below",
+      "tags": [
+        "Dynamic",
+        "Sticker"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "sticker",
+          "condition": "b.sticker",
+          "file": "branches/56-sticker.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "sticker",
+          "condition": "e.sticker",
+          "file": "preview-branches/47-sticker.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/56-sticker.js",
+        "preview-branches/47-sticker.js"
+      ],
+      "themeFile": "themes/60-sticker.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 61,
+      "name": "Ransom Note",
+      "id": "ransom",
+      "description": "Magazine cut-out letters — every glyph a different font + colour on torn paper, assembled with a quick pop-in",
+      "tags": [
+        "Cut-out",
+        "Ransom"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "ransom",
+          "condition": "b.ransom",
+          "file": "branches/57-ransom.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "ransom",
+          "condition": "e.ransom",
+          "file": "preview-branches/48-ransom.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/57-ransom.js",
+        "preview-branches/48-ransom.js"
+      ],
+      "themeFile": "themes/61-ransom-note.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 62,
+      "name": "Ransom Live",
+      "id": "ransom-animate",
+      "description": "Ransom-note cut-outs in stop-motion — every letter keeps re-randomising its font, colour and tilt",
+      "tags": [
+        "Cut-out",
+        "Ransom",
+        "Animated"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "ransom",
+          "condition": "b.ransom",
+          "file": "branches/57-ransom.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "ransom",
+          "condition": "e.ransom",
+          "file": "preview-branches/48-ransom.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/57-ransom.js",
+        "preview-branches/48-ransom.js"
+      ],
+      "themeFile": "themes/62-ransom-live.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 63,
+      "name": "Torn Paper",
+      "id": "torn-paper",
+      "description": "Torn-paper sticker caption — heavy plum text on a thick torn warm-paper cutout with a soft shadow",
+      "tags": [
+        "Sticker",
+        "Paper"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": true,
+      "production": {
+        "primary": {
+          "kind": "genericStyled",
+          "branch": "genericStyled",
+          "condition": "!f&&null!==s&&void 0!==s&&s.blockId&&yc(b)&&!b.disableTransitions",
+          "file": "branches/03-generic-styled.js"
+        },
+        "alternates": [
+          {
+            "kind": "direct",
+            "branch": "tornPaper",
+            "condition": "b.tornPaper",
+            "file": "branches/58-torn-paper.js"
+          }
+        ]
+      },
+      "preview": {
+        "primary": {
+          "branch": "tornPaper",
+          "condition": "e.tornPaper",
+          "file": "preview-branches/49-torn-paper.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/03-generic-styled.js",
+        "branches/58-torn-paper.js",
+        "preview-branches/49-torn-paper.js"
+      ],
+      "themeFile": "themes/63-torn-paper.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 64,
+      "name": "Glow",
+      "id": "glow-word",
+      "description": "One clean line that arrives together, with an italic highlight word that glows the moment it is spoken",
+      "tags": [
+        "Glow",
+        "Minimal"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "cursive",
+          "condition": "b.cursive",
+          "file": "branches/04-cursive.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "cursive",
+          "condition": "e.cursive",
+          "file": "preview-branches/58-cursive.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/04-cursive.js",
+        "preview-branches/58-cursive.js"
+      ],
+      "themeFile": "themes/64-glow.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 65,
+      "name": "Shadow 3D",
+      "id": "shadow-3d",
+      "description": "One huge yellow word with a solid 3D shadow, and two handwritten words tucked under its corner",
+      "tags": [
+        "3D",
+        "Bold"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "scriptMix",
+          "condition": "b.scriptMix",
+          "file": "branches/30-script-mix.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "scriptMix",
+          "condition": "e.scriptMix",
+          "file": "preview-branches/05-script-mix.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/30-script-mix.js",
+        "preview-branches/05-script-mix.js"
+      ],
+      "themeFile": "themes/65-shadow-3-d.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 66,
+      "name": "Gilded",
+      "id": "gilded",
+      "description": "A huge serif headline word up top that rises in as it is spoken, with the rest of the line building word by word near the bottom",
+      "tags": [
+        "Serif",
+        "Elegant"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "gilded",
+          "condition": "b.gilded",
+          "file": "branches/31-gilded.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "gilded",
+          "condition": "e.gilded",
+          "file": "preview-branches/04-gilded.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/31-gilded.js",
+        "preview-branches/04-gilded.js"
+      ],
+      "themeFile": "themes/66-gilded.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 67,
+      "name": "Pill",
+      "id": "oneword-pill",
+      "description": "Bold word inside a rounded pill badge with soft text glow",
+      "tags": [
+        "One-word",
+        "Pill"
+      ],
+      "mode": "oneWord",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "pillBg",
+          "condition": "b.pillBg",
+          "file": "branches/10-pill-bg.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "customTextShadow",
+          "condition": "e.customCSS&&e.customCSS.textShadow&&!e.shineColors&&!e.fusionColors",
+          "file": "preview-branches/69-custom-text-shadow.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/10-pill-bg.js",
+        "preview-branches/69-custom-text-shadow.js"
+      ],
+      "themeFile": "themes/67-pill.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 68,
+      "name": "Cook",
+      "id": "cook",
+      "description": "Knockout captions — the whole frame goes black and the words are punched out, so the video shows only inside the letters",
+      "tags": [
+        "Knockout",
+        "Bold"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "cook",
+          "condition": "b.cook",
+          "file": "branches/46-cook.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "cook",
+          "condition": "e.cook",
+          "file": "preview-branches/39-cook.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/46-cook.js",
+        "preview-branches/39-cook.js"
+      ],
+      "themeFile": "themes/68-cook.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 69,
+      "name": "Estate",
+      "id": "estate-1",
+      "description": "Classic single-line captions with the word BLENDED into the video — light over dark areas, dark over bright",
+      "tags": [
+        "Single-line",
+        "Blend"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "estate",
+          "condition": "b.estate",
+          "file": "branches/40-estate.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "estate",
+          "condition": "e.estate",
+          "file": "preview-branches/13-estate.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/40-estate.js",
+        "preview-branches/13-estate.js"
+      ],
+      "themeFile": "themes/69-estate.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 70,
+      "name": "Estate 2",
+      "id": "estate",
+      "description": "Big MAIN word blended INTO the video (light over dark areas, dark over bright) + a second line of up to 3 words that slide in one by one",
+      "tags": [
+        "Blend",
+        "Real-estate"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "estate",
+          "condition": "b.estate",
+          "file": "branches/40-estate.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "estate",
+          "condition": "e.estate",
+          "file": "preview-branches/13-estate.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/40-estate.js",
+        "preview-branches/13-estate.js"
+      ],
+      "themeFile": "themes/70-estate-2.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 71,
+      "name": "Estate 3",
+      "id": "estate-2",
+      "description": "Estate's blended main word, with the following words sliding ACROSS its face instead of on a second line",
+      "tags": [
+        "Blend",
+        "Real-estate"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "estate",
+          "condition": "b.estate",
+          "file": "branches/40-estate.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "estate",
+          "condition": "e.estate",
+          "file": "preview-branches/13-estate.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/40-estate.js",
+        "preview-branches/13-estate.js"
+      ],
+      "themeFile": "themes/71-estate-3.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 72,
+      "name": "Estate 4",
+      "id": "estate-3",
+      "description": "Three lines — a white headline, a bold+thin second line, and ONE big main word blended INTO the video beneath them",
+      "tags": [
+        "Three-line",
+        "Blend",
+        "Real-estate"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "estateTri",
+          "condition": "b.estateTri",
+          "file": "branches/39-estate-tri.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "estateTri",
+          "condition": "e.estateTri",
+          "file": "preview-branches/12-estate-tri.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/39-estate-tri.js",
+        "preview-branches/12-estate-tri.js"
+      ],
+      "themeFile": "themes/72-estate-4.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    },
+    {
+      "index": 73,
+      "name": "Estate Flash",
+      "id": "estate-flash",
+      "description": "Huge blended yellow word with small words tucked in, then an outline word — words slide in from the left, heroes flicker, numbers flash with a glow",
+      "tags": [
+        "Three-line",
+        "Blend",
+        "Real-estate",
+        "Flicker",
+        "New"
+      ],
+      "mode": "normal",
+      "legacyGenericRenderer": false,
+      "production": {
+        "primary": {
+          "kind": "direct",
+          "branch": "estateTri",
+          "condition": "b.estateTri",
+          "file": "branches/39-estate-tri.js"
+        },
+        "alternates": []
+      },
+      "preview": {
+        "primary": {
+          "branch": "estateFlash",
+          "condition": "e.estateFlash",
+          "file": "preview-branches/11-estate-flash.js"
+        }
+      },
+      "implementationFiles": [
+        "branches/39-estate-tri.js",
+        "preview-branches/11-estate-flash.js"
+      ],
+      "themeFile": "themes/73-estate-flash.js",
+      "productionRenderer": "readable/app-caption-renderer.js",
+      "genericRenderer": "readable/app-generic-transition-renderer.js",
+      "previewDispatcher": "readable/main-preview-dispatcher.js",
+      "previewTransitionCss": "styles/caption-transitions-preview.css",
+      "productionTransitionCss": "styles/caption-transitions-production.css"
+    }
+  ]
+}

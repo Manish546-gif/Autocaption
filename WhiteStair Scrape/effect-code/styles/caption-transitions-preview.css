@@ -1,0 +1,537 @@
+
+/* === Caption Transition Animations === */
+
+/* Appear + Zoom — words pop in quickly; the wrapper (.appear-zoom-wrap, delayed to the last
+   word's start) then pushes both lines in together. */
+/* Each word ZOOMS in at its spoken time (small → full size, smooth ease-out, no bounce). */
+@keyframes captionAppearIn {
+  0% { opacity: 0; transform: scale(0.5); }
+  100% { opacity: 1; transform: scale(1); }
+}
+/* Line-by-line: the LINE wrapper (.az-line) zooms in; its words just sit inside it. */
+.az-line {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 50% 60%;
+  /* Fade in fast, but keep GROWING until --az-dur — every line's grow ends at the SAME moment
+     the whole-chunk zoom ends, so all motion stops together. One delay drives both animations. */
+  animation: azLineFade 0.25s ease-out forwards, azLineGrow var(--az-dur, 0.8s) cubic-bezier(0.25, 0.6, 0.4, 1) forwards;
+}
+@keyframes azLineFade { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes azLineGrow { 0% { transform: scale(0.7); } 100% { transform: scale(1); } }
+.anim-appear-zoom.az-lines .word-span {
+  opacity: 1;
+  animation: none;
+  display: inline-block;
+  white-space: pre;
+}
+.anim-appear-zoom:not(.az-lines) .word-span {
+  opacity: 0;
+  display: inline-block;
+  white-space: pre;
+  transform-origin: 50% 60%;
+  animation: captionAppearIn calc(0.3s * var(--entrance-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+/* Words appear at 0.86 size (fill-mode both holds it during the delay), then the whole block
+   punches in to full size with a small overshoot — zooming IN to rest, so nothing grows past
+   the frame and gets clipped. */
+@keyframes captionZoomBoth {
+  0%   { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+/* Headline: a much stronger zoom that keeps growing at a steady pace for the whole chunk, so it
+   stays visible while the second line's words are still coming in. */
+@keyframes captionZoomHeadline {
+  0%   { transform: scale(0.78); }
+  100% { transform: scale(1.04); }
+}
+.appear-zoom-wrap.az-headline-zoom {
+  animation-name: captionZoomHeadline;
+  animation-timing-function: linear;
+}
+/* Headline 2 (fire): a gentler push-in than Headline's, same steady pace for the whole chunk. */
+@keyframes captionZoomHeadline2 {
+  0%   { transform: scale(0.9); }
+  100% { transform: scale(1.03); }
+}
+.appear-zoom-wrap.az-headline2-zoom {
+  animation-name: captionZoomHeadline2;
+  animation-timing-function: linear;
+}
+/* Headline 2: each word IGNITES at its spoken time — it shows up as a dim ember, slightly small,
+   then flares to full brightness while it grows to size. */
+@keyframes h2WordIgnite {
+  0%   { opacity: 0; transform: scale(0.82); filter: brightness(0.3); }
+  30%  { opacity: 0.55; filter: brightness(0.45); }
+  100% { opacity: 1; transform: scale(1); filter: brightness(1); }
+}
+.anim-appear-zoom.h2-fire:not(.az-lines) .word-span {
+  animation-name: h2WordIgnite;
+  animation-duration: calc(0.45s * var(--entrance-scale, 1));
+  animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1);
+}
+/* Headline 2: orange flame flecks drift up through the letters. Two fleck layers at different
+   tile sizes and speeds; each moves by whole tiles per loop so the loop is seamless. The DOWNLOAD
+   writes the same background-position inline per frame (h2FirePosition) instead of running this. */
+@keyframes h2FireDrift {
+  0%   { background-position: 0 0, 0 0, 0 0; }
+  100% { background-position: 0 -2.2em, 0.9em -1.4em, 0 0; }
+}
+.h2-fire-fill {
+  animation: h2FireDrift 1.6s linear infinite;
+}
+/* The burn-out exit's progress (0 → 1), animated by WAAPI; registered so it interpolates. */
+@property --burn {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+.appear-zoom-wrap {
+  display: inline-block;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation: captionZoomBoth 0.8s cubic-bezier(0.25, 0.6, 0.4, 1) both;
+}
+
+/* 1. Pop In */
+@keyframes captionPopIn {
+  0% { transform: scale(0); opacity: 0; }
+  70% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.anim-pop .word-span {
+  opacity: 0;
+  animation: captionPopIn calc(0.4s * var(--entrance-scale, 1)) cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Slam — arrives at 2.5x, blurred, and collapses onto its resting size. The lengths are in em
+   so they scale with the caption rather than being pinned to one font size.
+
+   IT ANIMATES THE FILTER PROPERTY, AND FILTER IS ONE PROPERTY, so a plain blur(0) end state
+   would wipe out the glow a template paints with its own filter — permanently, since the
+   entrance runs forwards. That is what left Impact, Crazy, Spark and Kinetic glow-less the
+   moment their Transition was set to Slam. Those renderers now publish their glow in the
+   --word-glow custom property on the word (withGlowVar in MainPage) and the keyframe composes
+   with it: blurred AND glowing on the way in, glowing once it lands. A word that sets no
+   --word-glow falls back to a plain blur, so every other template is unchanged. */
+@keyframes captionSlamIn {
+  0%   { opacity: 0; transform: scale(2.5) translateY(-0.57em); filter: blur(0.14em) var(--word-glow, ); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: var(--word-glow, blur(0)); }
+}
+.anim-slam .word-span {
+  opacity: 0;
+  animation: captionSlamIn calc(0.25s * var(--entrance-scale, 1)) ease-in forwards;
+}
+
+/* 2. Slide Up Fade */
+@keyframes captionSlideUpFade {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.anim-slide-up .word-span {
+  opacity: 0;
+  animation: captionSlideUpFade calc(0.4s * var(--entrance-scale, 1)) ease-out forwards;
+}
+
+/* Slide Down Fade — the reverse of Slide Up Fade: enters from ABOVE and settles
+   downward while fading in (top → bottom). */
+@keyframes captionSlideDownFade {
+  0% { transform: translateY(-30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.anim-slide-down-fade .word-span {
+  opacity: 0;
+  animation: captionSlideDownFade calc(0.4s * var(--entrance-scale, 1)) ease-out forwards;
+}
+
+/* Hind intrinsic entrance — slide-up + fade + de-blur (mirrors the reference
+   @keyframes show).  Applied PER WORD: each word stays hidden (opacity:0) until its
+   own spoken time, then slides up + fades in.  The inline animation-delay is set to
+   the word's (start - blockStart) offset; during export the capture-freeze rule
+   overrides it with --cap-delay so each frame seeks to the right point. */
+/* No animated filter: blur(). An animating blur can never be composited — WebKit re-runs the
+   gaussian pass on every frame on the main thread — and on a 4K project that is what made Hind's
+   per-word reveal stutter in Safari (Chrome absorbed the cost). Same call, and the same reason, as
+   .anim-gamer-door, which dropped the reference's blur for exactly this. The slide-up + fade is
+   what reads as the reveal; over 0.2s the de-blur was barely visible anyway. */
+@keyframes hindShow {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hind-word {
+  opacity: 0;
+  animation: hindShow calc(0.2s * var(--entrance-scale, 1)) ease forwards;
+}
+
+/* Smooth — 3-line kinetic caption. Each line runs its OWN entrance:
+   line 1 (prefix) slides in from the LEFT, the MAIN word pops UP from the bottom,
+   line 3 (suffix) slides in from the RIGHT. Delays stagger them (0 / 0.2s / 0.4s).
+   During export the capture-freeze rule seeks each via --cap-delay so the download
+   animates identically. Keep durations in sync with THEME_ENTRANCE_SEC.smooth. */
+@keyframes smoothSlideLeft {
+  0%   { opacity: 0; transform: translateX(-30px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes smoothSlideRight {
+  0%   { opacity: 0; transform: translateX(30px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes smoothPopUp {
+  0%   { opacity: 0; transform: translateY(26px) scale(0.8); }
+  70%  { opacity: 1; transform: translateY(0) scale(1.08); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+/* Hook (Smooth variant) — every line rises a short way into place as it is spoken. */
+@keyframes hookSlideUp {
+  0%   { opacity: 0; transform: translateY(0.45em); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.hook-line {
+  opacity: 0;
+  animation: hookSlideUp calc(0.3s * var(--entrance-scale, 1)) ease-out forwards;
+}
+/* Hook highlight box — wipes in left → right behind its words (Red Wipe's motion). */
+@keyframes hookWipe {
+  0%   { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+.hook-wipe {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  animation: hookWipe calc(0.35s * var(--entrance-scale, 1)) cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.smooth-line-1 {
+  opacity: 0;
+  animation: smoothSlideLeft calc(0.4s * var(--entrance-scale, 1)) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+.smooth-line-2 {
+  opacity: 0;
+  animation: smoothPopUp calc(0.5s * var(--entrance-scale, 1)) cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.2s forwards;
+}
+.smooth-line-3 {
+  opacity: 0;
+  animation: smoothSlideRight calc(0.4s * var(--entrance-scale, 1)) cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.4s forwards;
+}
+
+/* Crazy 2 — the template's OWN fixed entrance (the Transitions tab is locked for it).
+   Ported from the reference GSAP timeline: each element comes in from scale 1.25 and a
+   directional offset with a back.out(2.2) overshoot. One class per LINE — line 1 drops
+   down, line 2 slides in from the left, line 3 rises — and each animates whichever unit
+   the renderer produced: a .word-span (word-by-word, the default) or a run of staggered
+   .char-span children (the Edit tab's "Letter by letter" checkbox).
+
+   SHAPE — glide PAST the spot, then settle back. Two moves, not three: the word travels in
+   from its offset and carries a little beyond its resting place, then eases back onto it.
+   Pure translation — nothing changes size at any point.
+
+   The overshoot is deliberately part of the ARRIVAL rather than something that happens after
+   it. An earlier version landed on the spot first and only then hopped away and back, which
+   is three separate moves and reads as the word being nudged after it has already settled.
+   Carrying through and easing back is one continuous gesture.
+
+   The motion is HORIZONTAL only — there is no vertical variant. Two keyframe sets cover every
+   case: crazy2InRight travels left-to-right (starting off to the left) and crazy2InLeft travels
+   right-to-left. Which one a word gets is decided per WORD, not per line, in the renderer:
+   a line holding one word follows its line's direction (lines 1 and 3 left-to-right, line 2
+   right-to-left), and a line holding two words sends them in OPPOSITE directions so they close
+   on their places from either side.
+
+   Note the overshoot sign is always OPPOSITE the starting offset — the word keeps going the
+   way it was already travelling, then eases back.
+
+   Each interval carries its OWN animation-timing-function:
+     • glide  — cubic-bezier(0.18, 0.72, 0.35, 1): quick off the mark, decelerating the whole
+                way, coming to a standstill at the far point of the overshoot;
+     • return — cubic-bezier(0.4, 0.02, 0.3, 1): barely moves as it leaves the overshoot and
+                eases the whole way into place. Both ends gentle is what keeps this from
+                reading as a jolt — an earlier hard ease-in here slammed the word onto the
+                spot and stopped it dead.
+   The 'linear' in the shorthand below is only a formality — every interval overrides it.
+
+   DISTANCE. The approach is 1.25em for every word, now that all of them travel on the same
+   axis — well over three times the reference's 20-22px. Coming from that far out gives the eye
+   a real path to follow rather than the word seeming to materialise near its place. The
+   overshoot is 0.15em / 0.16em past the spot — small on purpose. It only has to read as
+   momentum carrying through; any further and the word visibly travels somewhere it does not
+   belong before correcting itself, which looks like a mistake rather than a bounce.
+
+   DURATION. 0.90s: the glide owns the first 68% (0.61s) and the settle back takes the
+   remaining 0.29s. The turnaround sits earlier than it used to precisely so the return has
+   more room — a shorter distance covered over a longer time is what makes it read smoothly. Note the AUTHORED length is only half the story — see
+   CRAZY2_MIN_ENTRANCE_SCALE in Crazy2Text.js, which stops the shared --entrance-scale squeeze
+   compressing all of this down to the last word's duration.
+
+   To retune: 68% moves the turnaround (earlier = a longer, gentler return), 1.25em is how far
+   it travels in from, and 0.16em is how far past the spot it runs. Letter-by-letter overrides only the DURATION (see the .char-span rule
+   below the classes); the shape and distances are shared by both modes.
+
+   It all rides on ONE keyframe set rather than a second stacked animation because
+   .capture-freeze seeks exactly one --cap-delay per element, so two animations on the same
+   span could not be seeked independently for the export (the same constraint that gave
+   Punch's exit its own wrapper). */
+@keyframes crazy2InRight {
+  0%   { opacity: 0; transform: translateX(-1.25em);
+         animation-timing-function: cubic-bezier(0.18, 0.72, 0.35, 1); }
+  68%  { opacity: 1; transform: translateX(0.16em);
+         animation-timing-function: cubic-bezier(0.4, 0.02, 0.3, 1); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes crazy2InLeft {
+  0%   { opacity: 0; transform: translateX(1.25em);
+         animation-timing-function: cubic-bezier(0.18, 0.72, 0.35, 1); }
+  68%  { opacity: 1; transform: translateX(-0.16em);
+         animation-timing-function: cubic-bezier(0.4, 0.02, 0.3, 1); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+.anim-crazy2-right .word-span,
+.anim-crazy2-right .char-span {
+  opacity: 0;
+  /* Promoted to its own layer: these spans carry a blurred text-shadow, and repainting that
+     glow every frame while the span slides is what made the motion stutter. */
+  will-change: transform, opacity;
+  animation: crazy2InRight calc(0.90s * var(--entrance-scale, 1)) linear forwards;
+}
+.anim-crazy2-left .word-span,
+.anim-crazy2-left .char-span {
+  opacity: 0;
+  /* Promoted to its own layer: these spans carry a blurred text-shadow, and repainting that
+     glow every frame while the span slides is what made the motion stutter. */
+  will-change: transform, opacity;
+  animation: crazy2InLeft calc(0.90s * var(--entrance-scale, 1)) linear forwards;
+}
+
+/* Letter by letter runs a little quicker per CHARACTER than word-by-word does. The stagger
+   already spreads a word out across the run — a long word finishes a whole letter-step after
+   its first character starts — so at the full word duration the tail of a long word arrived
+   noticeably late. Shortening only the per-character animation tightens that up without
+   touching the word-by-word feel. Keep in sync with CRAZY2_CHAR_SEC in Crazy2Text.js, which
+   is what the exporter tiles against. */
+.anim-crazy2-right .char-span,
+.anim-crazy2-left .char-span {
+  animation-duration: calc(0.78s * var(--entrance-scale, 1));
+}
+
+/* Solo — each word fades in at its own spoken time. Opacity-only (no transform in the
+   keyframe) because Solo words carry their own translate/scale/rotate inline transform,
+   which an animated transform would clobber. */
+@keyframes soloFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.solo-word {
+  opacity: 0;
+  animation: soloFadeIn calc(0.25s * var(--entrance-scale, 1)) ease forwards;
+}
+
+/* 3. Slide From Left */
+@keyframes captionSlideFromLeft {
+  0% { transform: translateX(-50px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+.anim-slide-left .word-span {
+  opacity: 0;
+  animation: captionSlideFromLeft calc(0.4s * var(--entrance-scale, 1)) ease-out forwards;
+}
+
+/* 3b. Slide From Right — mirror of Slide From Left */
+@keyframes captionSlideFromRight {
+  0% { transform: translateX(50px); opacity: 0; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+.anim-slide-right .word-span {
+  opacity: 0;
+  animation: captionSlideFromRight calc(0.4s * var(--entrance-scale, 1)) ease-out forwards;
+}
+
+/* 4. Bounce Drop */
+@keyframes captionBounceDrop {
+  0% { transform: translateY(-50px); opacity: 0; }
+  40% { transform: translateY(0); opacity: 1; }
+  60% { transform: translateY(-15px); }
+  80% { transform: translateY(0); }
+  90% { transform: translateY(-5px); }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.anim-bounce-drop .word-span {
+  opacity: 0;
+  animation: captionBounceDrop calc(0.6s * var(--entrance-scale, 1)) ease-out forwards;
+}
+
+/* 5. Typewriter (Character based) */
+@keyframes captionTypeWriter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.anim-typewriter .char-span {
+  opacity: 0;
+  animation: captionTypeWriter calc(0.05s * var(--entrance-scale, 1)) linear forwards;
+}
+
+/* 6. Flicker/Glitch */
+@keyframes captionFlicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; transform: scale(1); }
+  20%, 24%, 55% { opacity: 0; transform: scale(0.95); }
+}
+.anim-flicker .word-span {
+  opacity: 0;
+  animation: captionPopIn calc(0.2s * var(--entrance-scale, 1)) forwards, captionFlicker calc(0.5s * var(--entrance-scale, 1)) ease-in-out forwards calc(0.2s * var(--entrance-scale, 1));
+}
+
+/* 7. Character Snap/Scale */
+@keyframes captionCharSnap {
+  0% { transform: scale(2) rotate(15deg); opacity: 0; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.anim-char-snap .char-span {
+  opacity: 0;
+  animation: captionCharSnap calc(0.3s * var(--entrance-scale, 1)) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* 8. Rotate In 3D */
+@keyframes captionRotateIn3D {
+  0% { transform: perspective(400px) rotateX(90deg); opacity: 0; }
+  100% { transform: perspective(400px) rotateX(0deg); opacity: 1; }
+}
+.anim-rotate-3d .word-span {
+  opacity: 0;
+  transform-origin: bottom;
+  animation: captionRotateIn3D calc(0.5s * var(--entrance-scale, 1)) ease-out forwards;
+}
+
+/* 9. Blur Reveal — composes with --word-glow for the same reason captionSlamIn does: it animates
+   the filter property, so a bare blur(0) end state would erase a template's own glow for good. */
+@keyframes captionBlurReveal {
+  0% { filter: blur(10px) var(--word-glow, ); opacity: 0; transform: scale(1.1); }
+  100% { filter: var(--word-glow, blur(0px)); opacity: 1; transform: scale(1); }
+}
+.anim-blur .word-span {
+  opacity: 0;
+  animation: captionBlurReveal calc(0.5s * var(--entrance-scale, 1)) ease-out forwards;
+}
+
+/* 10. Word Spring (Hormozi style) */
+@keyframes captionSpringWord {
+  0% { transform: scale(0.5); opacity: 0; color: #fff; }
+  50% { transform: scale(1.2); opacity: 1; color: #fff; }
+  100% { transform: scale(1); opacity: 1; color: #fff; }
+}
+.anim-spring .word-span {
+  opacity: 0;
+  animation: captionSpringWord calc(0.4s * var(--entrance-scale, 1)) cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.anim-spring.playing .word-span.past {
+  color: #94a3b8;
+  transform: scale(0.9);
+  transition: all 0.3s ease;
+}
+
+/* Common helper classes */
+.word-span {
+  display: inline-block;
+  white-space: pre;
+}
+.char-span {
+  display: inline-block;
+  white-space: pre;
+}
+
+/* ─── Block-level transitions for themes that can't use per-word .word-span ───
+ * Shine, Fusion, Triple, Pill, Sliding-Highlight, Popup-Chat, Notification themes
+ * render their text inside a single visual element (background-clip:text gradient,
+ * pill badge, highlight box, etc.) where wrapping individual words in spans would
+ * break the rendering. For these themes the transition CSS class lands on a
+ * .block-anim-target wrapper, and these rules animate the whole wrapper instead
+ * of per-word. Same animations, same feel — just applied at block granularity.
+ * Note: anim-blur is intentionally omitted because filter:blur breaks
+ * background-clip:text gradient rendering in WebKit.
+ */
+.anim-pop > .block-anim-target {
+  opacity: 0;
+  animation: captionPopIn calc(0.4s * var(--entrance-scale, 1)) cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.anim-slide-up > .block-anim-target {
+  opacity: 0;
+  animation: captionSlideUpFade calc(0.4s * var(--entrance-scale, 1)) ease-out forwards;
+}
+.anim-slide-down-fade > .block-anim-target {
+  opacity: 0;
+  animation: captionSlideDownFade calc(0.4s * var(--entrance-scale, 1)) ease-out forwards;
+}
+.anim-slide-left > .block-anim-target {
+  opacity: 0;
+  animation: captionSlideFromLeft calc(0.4s * var(--entrance-scale, 1)) ease-out forwards;
+}
+.anim-slide-right > .block-anim-target {
+  opacity: 0;
+  animation: captionSlideFromRight calc(0.4s * var(--entrance-scale, 1)) ease-out forwards;
+}
+.anim-bounce-drop > .block-anim-target {
+  opacity: 0;
+  animation: captionBounceDrop calc(0.6s * var(--entrance-scale, 1)) ease-out forwards;
+}
+.anim-typewriter > .block-anim-target {
+  opacity: 0;
+  animation: captionTypeWriter calc(0.3s * var(--entrance-scale, 1)) linear forwards;
+}
+.anim-flicker > .block-anim-target {
+  opacity: 0;
+  animation: captionPopIn calc(0.2s * var(--entrance-scale, 1)) forwards, captionFlicker calc(0.5s * var(--entrance-scale, 1)) ease-in-out forwards calc(0.2s * var(--entrance-scale, 1));
+}
+.anim-char-snap > .block-anim-target {
+  opacity: 0;
+  animation: captionCharSnap calc(0.3s * var(--entrance-scale, 1)) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+.anim-rotate-3d > .block-anim-target {
+  opacity: 0;
+  transform-origin: bottom;
+  animation: captionRotateIn3D calc(0.5s * var(--entrance-scale, 1)) ease-out forwards;
+}
+.anim-blur > .block-anim-target {
+  opacity: 0;
+  /* Use scale-only fade instead of blur — filter:blur breaks background-clip:text */
+  animation: captionPopIn calc(0.5s * var(--entrance-scale, 1)) ease-out forwards;
+}
+.anim-spring > .block-anim-target {
+  opacity: 0;
+  animation: captionSpringWord calc(0.4s * var(--entrance-scale, 1)) cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* ─── Notification-only entrance animations ───
+ * Applied directly to .notif-wrapper. The wrapper's own default animation is
+ * removed (replaced) by these so the per-block transition controls the entrance.
+ */
+@keyframes notifSlideDown {
+  0%   { opacity: 0; transform: translateY(-60px) scale(0.92); }
+  60%  { opacity: 1; transform: translateY(4px) scale(1); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.anim-notif-slide-down.notif-wrapper {
+  opacity: 0;
+  transform: translateY(-60px) scale(0.92);
+  animation: notifSlideDown calc(0.7s * var(--entrance-scale, 1)) cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: 0.05s;
+}
+
+@keyframes notifPop {
+  0%   { opacity: 0; transform: scale(0); }
+  70%  { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.anim-notif-pop.notif-wrapper {
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: center;
+  animation: notifPop calc(0.45s * var(--entrance-scale, 1)) cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  animation-delay: 0.05s;
+}
+
+@keyframes notifSlideLeft {
+  0%   { opacity: 0; transform: translateX(-120%); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+.anim-notif-slide-left.notif-wrapper {
+  opacity: 0;
+  transform: translateX(-120%);
+  animation: notifSlideLeft calc(0.5s * var(--entrance-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 0.05s;
+}

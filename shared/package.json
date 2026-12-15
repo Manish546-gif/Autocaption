@@ -1,0 +1,39 @@
+{
+  "name": "@subscript/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.js",
+    "./models": "./src/models/index.js",
+    "./db": "./src/db.js",
+    "./backend/config": "./src/backend/config.js",
+    "./backend/storage": "./src/backend/storage.js",
+    "./backend/stt": "./src/backend/stt.js",
+    "./backend/ledger": "./src/backend/ledger.js",
+    "./backend/email": "./src/backend/email.js",
+    "./backend/notify": "./src/backend/notify.js",
+    "./backend/queue": "./src/backend/queue.js",
+    "./effects/components": "./src/effects/components.jsx",
+    "./*": "./src/*.js"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "mongoose": "^9.13.4",
+    "remotion-captions-kit": "^1.0.0",
+    "remotion-captions-themes": "^1.0.8",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.0.0",
+    "react": "^19.3.1",
+    "remotion": "4.0.549",
+    "vitest": "^5.1.2"
+  }
+}

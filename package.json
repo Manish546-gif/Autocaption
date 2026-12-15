@@ -1,0 +1,56 @@
+{
+  "name": "subscript",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SUBSCRIPT — AI captions for video editors",
+  "workspaces": [
+    "client",
+    "server",
+    "worker",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n mongo,api,worker,web -c yellow,blue,magenta,green \"npm:dev:mongo\" \"npm:dev:server\" \"npm:dev:worker\" \"npm:dev:client\"",
+    "dev:mongo": "node scripts/local-mongo.js",
+    "dev:server": "npm run dev -w @subscript/server",
+    "dev:worker": "npm run dev -w @subscript/worker",
+    "dev:client": "npm run dev -w @subscript/client",
+    "build": "npm run build -w @subscript/client",
+    "start": "npm run start -w @subscript/server",
+    "lint": "eslint client server worker shared e2e scripts eslint.config.js playwright.config.js",
+    "test": "npm run test -w @subscript/shared && npm run test -w @subscript/server && npm run test -w @subscript/worker && npm run test -w @subscript/client",
+    "test:server": "npm run test -w @subscript/server",
+    "test:shared": "npm run test -w @subscript/shared",
+    "test:client": "npm run test -w @subscript/client",
+    "test:e2e": "playwright test",
+    "seed": "npm run seed -w @subscript/server",
+    "sync-indexes": "npm run sync-indexes -w @subscript/server",
+    "render:test-effects": "npm run render:test-effects -w @subscript/worker"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "jsdom": "^31.3.0",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "allowScripts": {
+    "ffmpeg-static@5.3.0": true,
+    "mongodb-memory-server@12.0.0": true,
+    "esbuild@0.28.1": true,
+    "msgpackr-extract@3.0.7": true
+  }
+}

@@ -1,0 +1,55 @@
+/*
+ * Caption preview fonts. Mirrors worker/src/renderer/font-manifest.js so the
+ * Remotion Player preview loads the exact same subset files and weights as the
+ * rendered export. Fonts are OFL (see LICENSES.md) and bundled locally.
+ */
+@import "@fontsource/inter-tight/latin-300.css";
+@import "@fontsource/inter-tight/latin-400.css";
+@import "@fontsource/inter-tight/latin-500.css";
+@import "@fontsource/inter-tight/latin-600.css";
+@import "@fontsource/inter-tight/latin-700.css";
+@import "@fontsource/inter-tight/latin-800.css";
+@import "@fontsource/inter-tight/latin-300-italic.css";
+@import "@fontsource/inter-tight/latin-400-italic.css";
+@import "@fontsource/inter-tight/latin-500-italic.css";
+@import "@fontsource/inter-tight/latin-600-italic.css";
+@import "@fontsource/inter-tight/latin-700-italic.css";
+
+@import "@fontsource/playfair-display/latin-400.css";
+@import "@fontsource/playfair-display/latin-500.css";
+@import "@fontsource/playfair-display/latin-600.css";
+@import "@fontsource/playfair-display/latin-700.css";
+@import "@fontsource/playfair-display/latin-400-italic.css";
+@import "@fontsource/playfair-display/latin-500-italic.css";
+@import "@fontsource/playfair-display/latin-600-italic.css";
+@import "@fontsource/playfair-display/latin-700-italic.css";
+
+@import "@fontsource/space-grotesk/latin-400.css";
+@import "@fontsource/space-grotesk/latin-500.css";
+@import "@fontsource/space-grotesk/latin-600.css";
+@import "@fontsource/space-grotesk/latin-700.css";
+
+@import "@fontsource/noto-sans-devanagari/devanagari-400.css";
+@import "@fontsource/noto-sans-devanagari/devanagari-600.css";
+@import "@fontsource/noto-sans-devanagari/devanagari-700.css";
+@import "@fontsource/noto-sans-tamil/tamil-400.css";
+@import "@fontsource/noto-sans-tamil/tamil-600.css";
+@import "@fontsource/noto-sans-tamil/tamil-700.css";
+@import "@fontsource/noto-sans-telugu/telugu-400.css";
+@import "@fontsource/noto-sans-telugu/telugu-600.css";
+@import "@fontsource/noto-sans-telugu/telugu-700.css";
+@import "@fontsource/noto-sans-bengali/bengali-400.css";
+@import "@fontsource/noto-sans-bengali/bengali-600.css";
+@import "@fontsource/noto-sans-bengali/bengali-700.css";
+@import "@fontsource/noto-sans-gujarati/gujarati-400.css";
+@import "@fontsource/noto-sans-gujarati/gujarati-600.css";
+@import "@fontsource/noto-sans-gujarati/gujarati-700.css";
+@import "@fontsource/noto-sans-kannada/kannada-400.css";
+@import "@fontsource/noto-sans-kannada/kannada-600.css";
+@import "@fontsource/noto-sans-kannada/kannada-700.css";
+@import "@fontsource/noto-sans-malayalam/malayalam-400.css";
+@import "@fontsource/noto-sans-malayalam/malayalam-600.css";
+@import "@fontsource/noto-sans-malayalam/malayalam-700.css";
+@import "@fontsource/noto-sans-gurmukhi/gurmukhi-400.css";
+@import "@fontsource/noto-sans-gurmukhi/gurmukhi-600.css";
+@import "@fontsource/noto-sans-gurmukhi/gurmukhi-700.css";

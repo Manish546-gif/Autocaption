@@ -1,0 +1,169 @@
+.mixPanel {
+  container-type: inline-size;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: 2px 2px 20px;
+}
+.mixTop,
+.mixControls,
+.mixKeys,
+.mixName,
+.mixBehind,
+.mixTop button,
+.mixWords button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+.mixTop strong {
+  font-size: 19px;
+  letter-spacing: -0.05em;
+}
+.mixPanel small,
+.mixPanel p {
+  display: block;
+  color: #b4adbf;
+  font-size: 11px;
+  margin: 2px 0;
+}
+.mixTop .primary {
+  padding: 11px 16px;
+  font-size: 13px;
+  border-radius: 11px;
+  background: linear-gradient(115deg, #844be4, #6736c2);
+  box-shadow: inset 0 1px 0 #ffffff38;
+}
+.mixControls {
+  flex-wrap: wrap;
+}
+.mixIntensity {
+  display: flex;
+  background: #0e0d12;
+  border: 1px solid #302d3c;
+  padding: 3px;
+  border-radius: 10px;
+  flex: 1;
+}
+.mixIntensity button,
+.mixBehind {
+  font-size: 12px;
+  border-radius: 7px;
+  padding: 7px 10px;
+  color: #c6bfd2;
+}
+.mixIntensity button {
+  flex: 1;
+  justify-content: center;
+}
+.mixBehind {
+  border: 1px solid #413b4b;
+  padding: 9px 13px;
+}
+.mixControls [aria-pressed="true"] {
+  background: #392758;
+  color: #e3cbff;
+}
+.mixGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+.editor .mixTile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  gap: 0;
+  min-width: 0;
+  border-radius: 12px;
+  padding: 4px;
+  background: #201f26;
+  border: 1px solid #34313c;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.editor .mixTile:hover {
+  background: #302a38;
+  border-color: #77638d;
+}
+.editor .mixTile[aria-pressed="true"] {
+  border-color: #bd91ff;
+  background: #3a285c;
+}
+.mixArt {
+  background-color: #0a0a0f;
+  min-height: 83px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  font-size: clamp(13px, 2.7cqw, 21px);
+  line-height: 1.12;
+  overflow: hidden;
+  gap: 2px;
+}
+.mixName {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  padding: 8px 5px 4px;
+}
+.mixKeys {
+  font-size: 13px;
+}
+.mixWords {
+  display: flex;
+  gap: 6px;
+  overflow: auto;
+  min-width: 0;
+  padding-bottom: 5px;
+  scrollbar-width: thin;
+}
+.mixWords button {
+  flex: none;
+  background: #25232d;
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+.mixWords button small {
+  color: #c19efb;
+}
+.mixPanel > * {
+  min-width: 0;
+}
+@container (max-width:560px) {
+  .mixGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mixArt {
+    font-size: 16px;
+  }
+  .mixTop .primary {
+    font-size: 11px;
+    padding: 9px;
+  }
+  .mixTop strong {
+    font-size: 16px;
+  }
+  .mixTop small {
+    font-size: 10px;
+  }
+  .mixBehind {
+    flex: 1;
+    justify-content: center;
+  }
+}
+@media (max-width: 520px) {
+  .editor .mode {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .editor .mode button {
+    justify-content: center;
+    font-size: 11px;
+  }
+}

@@ -1,0 +1,73 @@
+.filmFx {
+  padding: 12px 0 30px;
+}
+.filmFx section {
+  margin-top: 20px;
+}
+.filmFx h4 {
+  margin: 0 0 9px;
+  font-size: 13px;
+  color: #d5c9ed;
+}
+.filmFx button {
+  background: #202027;
+  border: 1px solid #34343e;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.filmFx button:hover {
+  background: #30283e;
+}
+.filmFx button[aria-pressed="true"] {
+  background: #39275b;
+  border-color: #a170eb;
+}
+.filmFx small {
+  display: block;
+  color: #bdb9ca;
+  font-size: 12px;
+}
+.fxToolbar,
+.appliedFx,
+.fxToolbar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.fxToolbar label {
+  font-size: 12px;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.fxToolbar input {
+  max-width: 106px;
+  accent-color: #9961ff;
+}
+.filmButtons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.appliedFx {
+  margin: 6px 0;
+}
+.appliedFx button:last-child {
+  margin-left: auto;
+  font-size: 18px;
+  padding: 5px 12px;
+}
+.editor .mode:has(.videoFxTab) {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  overflow-x: auto;
+}
+@media (max-width: 840px) {
+  .editor .mode:has(.videoFxTab) {
+    display: flex;
+  }
+  .editor .mode:has(.videoFxTab) button {
+    min-width: max-content;
+  }
+}

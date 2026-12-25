@@ -1,0 +1,960 @@
+[
+  {
+    "id": "read-along",
+    "name": "Read Along",
+    "category": "Karaoke",
+    "version": 1,
+    "font": {
+      "family": "Inter",
+      "weight": 700,
+      "size": 64,
+      "uppercase": false
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#FFE054",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#101014"
+    },
+    "layout": {
+      "position": 78,
+      "wordsPerLine": 4,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 4,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "karaoke",
+    "emphasisScale": 1,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    }
+  },
+  {
+    "id": "beat",
+    "name": "Beat",
+    "category": "Pop",
+    "version": 1,
+    "font": {
+      "family": "Anton",
+      "weight": 400,
+      "size": 148,
+      "uppercase": true
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#BCFF52",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#101014"
+    },
+    "layout": {
+      "position": 62,
+      "wordsPerLine": 1,
+      "maxLines": 1,
+      "align": "center"
+    },
+    "stroke": 6,
+    "shadow": "hard",
+    "background": "none",
+    "animation": {
+      "in": "pop",
+      "out": "cut",
+      "enterMs": 140,
+      "exitMs": 0,
+      "easing": "ease-out"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1,
+    "grouping": "word",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    }
+  },
+  {
+    "id": "lead-line",
+    "name": "Lead Line",
+    "category": "Emphasis",
+    "version": 1,
+    "font": {
+      "family": "Montserrat",
+      "weight": 800,
+      "size": 76,
+      "uppercase": false
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#57E7FF",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#101014"
+    },
+    "layout": {
+      "position": 72,
+      "wordsPerLine": 3,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 3,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "rise",
+      "out": "fade",
+      "enterMs": 160,
+      "exitMs": 90,
+      "easing": "ease-out"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.3,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    }
+  },
+  {
+    "id": "listing",
+    "name": "Listing",
+    "category": "Real estate",
+    "version": 1,
+    "font": {
+      "family": "Poppins",
+      "weight": 800,
+      "size": 110,
+      "uppercase": true
+    },
+    "colors": {
+      "text": "#FFE054",
+      "highlight": "#FFFFFF",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#101014"
+    },
+    "layout": {
+      "position": 65,
+      "wordsPerLine": 2,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 5,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "rise",
+      "out": "fade",
+      "enterMs": 167,
+      "exitMs": 100,
+      "easing": "ease-out"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1,
+    "grouping": "fact",
+    "maxDurationMs": 1000,
+    "depthEffect": {
+      "enabled": false
+    }
+  },
+  {
+    "id": "quiet-box",
+    "name": "Quiet Box",
+    "category": "Minimal",
+    "version": 1,
+    "font": {
+      "family": "Inter",
+      "weight": 700,
+      "size": 56,
+      "uppercase": false
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#FFE054",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#101014"
+    },
+    "layout": {
+      "position": 82,
+      "wordsPerLine": 5,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 0,
+    "shadow": "none",
+    "background": "box",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 100,
+      "exitMs": 100,
+      "easing": "linear"
+    },
+    "highlight": "none",
+    "emphasisScale": 1,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    }
+  },
+  {
+    "id": "ember-stack",
+    "name": "Ember Stack",
+    "category": "Effects",
+    "version": 1,
+    "font": {
+      "family": "Montserrat",
+      "weight": 800,
+      "size": 78,
+      "uppercase": false
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#ffae29",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#101014"
+    },
+    "layout": {
+      "position": 57,
+      "wordsPerLine": 1,
+      "maxLines": 3,
+      "align": "center"
+    },
+    "stroke": 2,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.95,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 1,
+      "look": "none",
+      "entry": "pop"
+    }
+  },
+  {
+    "id": "blue-stack",
+    "name": "Sky Stack",
+    "category": "Effects",
+    "version": 1,
+    "font": {
+      "family": "Montserrat",
+      "weight": 800,
+      "size": 83,
+      "uppercase": false
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#12cfff",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#101014"
+    },
+    "layout": {
+      "position": 57,
+      "wordsPerLine": 1,
+      "maxLines": 3,
+      "align": "center"
+    },
+    "stroke": 2,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.95,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 1,
+      "look": "neon",
+      "entry": "bounce"
+    }
+  },
+  {
+    "id": "impact-red",
+    "name": "Signal Red",
+    "category": "Effects",
+    "version": 1,
+    "font": {
+      "family": "Anton",
+      "weight": 400,
+      "size": 95,
+      "uppercase": true
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#ff3127",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#101014"
+    },
+    "layout": {
+      "position": 57,
+      "wordsPerLine": 3,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 2,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.35,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 0,
+      "look": "extruded",
+      "entry": "drop-in"
+    }
+  },
+  {
+    "id": "mint-label",
+    "name": "Mint Label",
+    "category": "Effects",
+    "version": 1,
+    "font": {
+      "family": "Inter",
+      "weight": 800,
+      "size": 79,
+      "uppercase": false
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#a7ff50",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#206343"
+    },
+    "layout": {
+      "position": 57,
+      "wordsPerLine": 2,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 2,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.35,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 1,
+      "look": "sticker",
+      "entry": "slide-up"
+    }
+  },
+  {
+    "id": "studio-ink",
+    "name": "Studio Ink",
+    "category": "Effects",
+    "version": 1,
+    "font": {
+      "family": "Poppins",
+      "weight": 800,
+      "size": 74,
+      "uppercase": false
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#ffc2e8",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#101014"
+    },
+    "layout": {
+      "position": 57,
+      "wordsPerLine": 2,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 2,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.35,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 1,
+      "look": "handwritten",
+      "entry": "typewriter"
+    }
+  },
+  {
+    "id": "light-trail",
+    "name": "Light Trail",
+    "category": "Effects",
+    "version": 1,
+    "font": {
+      "family": "Inter",
+      "weight": 800,
+      "size": 86,
+      "uppercase": false
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#49eaff",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#101014"
+    },
+    "layout": {
+      "position": 57,
+      "wordsPerLine": 2,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 2,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.35,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 0,
+      "look": "gradient",
+      "entry": "blur-in"
+    }
+  },
+  {
+    "id": "lemon-cut",
+    "name": "Lemon Cut",
+    "category": "Effects",
+    "version": 1,
+    "font": {
+      "family": "Anton",
+      "weight": 400,
+      "size": 120,
+      "uppercase": true
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#f9dc45",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#101014"
+    },
+    "layout": {
+      "position": 57,
+      "wordsPerLine": 1,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 2,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.35,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 0,
+      "look": "underline",
+      "entry": "zoom-burst"
+    }
+  },
+  {
+    "id": "overhead",
+    "name": "Overhead",
+    "category": "Depth",
+    "version": 1,
+    "font": {
+      "family": "Anton",
+      "weight": 400,
+      "size": 162,
+      "uppercase": true
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#FF5042",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#101014"
+    },
+    "layout": {
+      "position": 26,
+      "wordsPerLine": 1,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 0,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "rise",
+      "out": "fade",
+      "enterMs": 140,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": true,
+      "behindWords": "auto"
+    }
+  },
+  {
+    "id": "citrus-rush",
+    "name": "Citrus Rush",
+    "category": "Mix",
+    "version": 1,
+    "font": {
+      "family": "Inter",
+      "weight": 700,
+      "size": 81,
+      "uppercase": true
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#D5FF42",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#20300E"
+    },
+    "layout": {
+      "position": 66,
+      "wordsPerLine": 2,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 0,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.23,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 0,
+      "look": "extruded",
+      "entry": "pop"
+    }
+  },
+  {
+    "id": "velvet-ink",
+    "name": "Velvet Ink",
+    "category": "Mix",
+    "version": 1,
+    "font": {
+      "family": "Montserrat",
+      "weight": 800,
+      "size": 85,
+      "uppercase": false
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#FFB9E5",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#46203B"
+    },
+    "layout": {
+      "position": 71,
+      "wordsPerLine": 3,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 0,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.23,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 1,
+      "look": "handwritten",
+      "entry": "slide-up"
+    }
+  },
+  {
+    "id": "night-swim",
+    "name": "Night Swim",
+    "category": "Mix",
+    "version": 1,
+    "font": {
+      "family": "Inter",
+      "weight": 700,
+      "size": 79,
+      "uppercase": true
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#67F7FF",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#122F4E"
+    },
+    "layout": {
+      "position": 62,
+      "wordsPerLine": 2,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 0,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.23,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 0,
+      "look": "neon",
+      "entry": "blur-in"
+    }
+  },
+  {
+    "id": "cherry-cut",
+    "name": "Cherry Cut",
+    "category": "Mix",
+    "version": 1,
+    "font": {
+      "family": "Poppins",
+      "weight": 800,
+      "size": 94,
+      "uppercase": true
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#FF584D",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#460F17"
+    },
+    "layout": {
+      "position": 65,
+      "wordsPerLine": 2,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 0,
+    "shadow": "hard",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.23,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 1,
+      "look": "outline",
+      "entry": "zoom-burst"
+    }
+  },
+  {
+    "id": "day-pass",
+    "name": "Day Pass",
+    "category": "Mix",
+    "version": 1,
+    "font": {
+      "family": "Inter",
+      "weight": 700,
+      "size": 78,
+      "uppercase": true
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#17121C",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#FFCB4D"
+    },
+    "layout": {
+      "position": 68,
+      "wordsPerLine": 3,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 0,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.23,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 0,
+      "look": "sticker",
+      "entry": "bounce"
+    }
+  },
+  {
+    "id": "after-hours",
+    "name": "After Hours",
+    "category": "Mix",
+    "version": 1,
+    "font": {
+      "family": "Montserrat",
+      "weight": 800,
+      "size": 80,
+      "uppercase": true
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#FFA9FF",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#351A51"
+    },
+    "layout": {
+      "position": 57,
+      "wordsPerLine": 2,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 0,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.23,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 1,
+      "look": "gradient",
+      "entry": "flip"
+    }
+  },
+  {
+    "id": "field-notes",
+    "name": "Field Notes",
+    "category": "Mix",
+    "version": 1,
+    "font": {
+      "family": "Montserrat",
+      "weight": 800,
+      "size": 76,
+      "uppercase": false
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#FFFFFF",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#287152"
+    },
+    "layout": {
+      "position": 72,
+      "wordsPerLine": 3,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 0,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.23,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 0,
+      "look": "highlighter",
+      "entry": "slide-side"
+    }
+  },
+  {
+    "id": "blue-hour",
+    "name": "Blue Hour",
+    "category": "Mix",
+    "version": 1,
+    "font": {
+      "family": "Inter",
+      "weight": 700,
+      "size": 82,
+      "uppercase": false
+    },
+    "colors": {
+      "text": "#FFFFFF",
+      "highlight": "#9CBEFF",
+      "stroke": "#101014",
+      "shadow": "#000000",
+      "background": "#132953"
+    },
+    "layout": {
+      "position": 67,
+      "wordsPerLine": 2,
+      "maxLines": 2,
+      "align": "center"
+    },
+    "stroke": 0,
+    "shadow": "soft",
+    "background": "none",
+    "animation": {
+      "in": "fade",
+      "out": "fade",
+      "enterMs": 90,
+      "exitMs": 80,
+      "easing": "linear"
+    },
+    "highlight": "emphasis",
+    "emphasisScale": 1.23,
+    "grouping": "phrase",
+    "maxDurationMs": 0,
+    "depthEffect": {
+      "enabled": false
+    },
+    "treatment": {
+      "focus": 1,
+      "look": "underline",
+      "entry": "scale-in"
+    }
+  }
+]

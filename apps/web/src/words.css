@@ -1,0 +1,235 @@
+.interactive [data-word] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.interactive [data-word]:hover {
+  outline: 3px dashed var(--lime);
+  outline-offset: 4px;
+}
+.editor .mode button {
+  gap: 6px;
+  font-size: 13px;
+}
+.editor .multi {
+  border-radius: 22px;
+  border: 1px solid #394035;
+  padding: 5px 11px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.multi[aria-pressed="true"] {
+  background: var(--lime);
+  color: #0a1007;
+}
+.tokens button[data-styled] {
+  text-decoration: underline;
+  text-decoration-color: #b195ff;
+  text-underline-offset: 5px;
+}
+.tokens .picked:not(.spoken) {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+.wordLab .labTitle h3 {
+  margin-right: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 23px;
+}
+.labTitle button {
+  border-radius: 50%;
+  background: #202421;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  color: #cbd4ca;
+}
+.labTitle button:hover {
+  color: var(--lime);
+}
+.wordLab .tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin: 14px 0;
+}
+.tiles button {
+  height: 48px;
+  background: linear-gradient(145deg, #282c2b, #191b1a);
+  border: 1px solid #333735;
+  border-radius: 11px;
+  color: white;
+}
+.tiles button[aria-pressed="true"],
+.tiles button:hover {
+  border-color: var(--lime);
+  background: #20281b;
+}
+.tiles .sample {
+  font: 800 17px/1.14 "Montserrat Variable";
+  letter-spacing: -0.045em;
+}
+.tiles .fx-neon {
+  text-shadow:
+    0 0 4px #ff38bd,
+    0 0 13px #ff38bd;
+}
+.tiles .fx-gradient {
+  background: linear-gradient(120deg, #53fff9, #bd60ff);
+  background-clip: text;
+  color: transparent;
+}
+.tiles .fx-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px #caff63;
+}
+.tiles .fx-extruded {
+  color: #ffc264;
+  text-shadow:
+    1px 1px #a64729,
+    2px 2px #a64729,
+    3px 3px #a64729;
+}
+.tiles .fx-handwritten {
+  font: 700 27px "Caveat Variable";
+  color: #ffc5d6;
+  transform: rotate(-6deg);
+}
+.tiles .fx-highlighter {
+  background: linear-gradient(
+    transparent 10%,
+    var(--lime) 10% 92%,
+    transparent 92%
+  );
+  padding: 0 3px;
+  color: #10140e;
+}
+.tiles .fx-underline {
+  text-decoration: underline 3px #ffc565;
+  text-underline-offset: 3px;
+}
+.tiles .fx-sticker {
+  background: #6341f4;
+  padding: 3px 7px;
+  border-radius: 6px;
+  transform: rotate(-4deg);
+}
+.labNav,
+.toggles {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.labNav {
+  border-bottom: 1px solid var(--line);
+}
+.labNav button {
+  flex: 1;
+  color: #a9b0a9;
+  font-size: 13px;
+  white-space: nowrap;
+  padding: 9px 0;
+  border-bottom: 2px solid transparent;
+}
+.labNav button[aria-pressed="true"] {
+  color: var(--lime);
+  border-color: var(--lime);
+}
+.wordLab .labBody {
+  display: grid;
+  gap: 11px;
+  padding: 13px 0;
+}
+.labBody label,
+.labBody select,
+.labBody button,
+.wordLab .toEmphasis {
+  font-size: 12px;
+}
+.wordLab .labBody .colors {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.wordLab .labBody .colors label {
+  min-width: 0;
+  font-size: 11px;
+  gap: 3px;
+}
+.wordLab .labBody input[type="color"] {
+  height: 26px;
+  padding: 1px 4px;
+}
+.labBody .row {
+  justify-content: space-between;
+}
+.labBody select {
+  text-transform: capitalize;
+}
+.toggles > * {
+  flex: 1;
+}
+.toggles button,
+.pack,
+.toEmphasis {
+  border: 1px solid #353d35;
+  border-radius: 10px;
+  padding: 10px 6px;
+  color: #d1d6ce;
+}
+.toggles button[aria-pressed="true"],
+.pack:hover,
+.toEmphasis:hover {
+  background: #1c2818;
+  color: var(--lime);
+}
+.toEmphasis {
+  width: 100%;
+}
+.wordLab small {
+  display: block;
+  color: #abb5aa;
+  font-size: 12px;
+}
+@media (max-width: 1000px) {
+  .editor .mode button svg {
+    display: none;
+  }
+  .editor .mode button {
+    font-size: 12px;
+  }
+  .tiles .sample {
+    font-size: 14px;
+  }
+  .tiles .fx-handwritten {
+    font-size: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .editor .script:has(.multi) {
+    padding: 12px;
+  }
+  .script h3 {
+    font-size: 16px;
+  }
+  .editor .script .row:has(.multi) {
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .editor:has(.wordLab) .preview {
+    max-height: 45vh;
+  }
+  .editor:has(.wordLab) .screen {
+    max-height: 32vh;
+  }
+  .tiles button {
+    height: 40px;
+  }
+  .editor:has(.wordLab) .script {
+    order: 1;
+  }
+  .editor:has(.wordLab) .looks {
+    order: 2;
+  }
+}

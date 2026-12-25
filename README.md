@@ -1,205 +1,94 @@
-# SUBSCRIPT
+# Auto Caption Studio · Phase 11
 
-AI captions for video editors: upload a cut, get word-timed captions (live
-AssemblyAI in this environment), edit and style them with layered effect
-presets, preview and export through one Remotion composition, and share a
-private review link with clients. Built with JavaScript/JSX, React 19, Vite 8,
-Express 5, Mongoose 9 on MongoDB, and a separate Node worker that renders with
-Remotion. No Supabase.
+MERN workspace with a React and TypeScript frontend, Node.js and Express API, and MongoDB transactions. [Cloudflare R2 setup](docs/phase-11.md) covers private video links and the pnpm check:r2 probe. [Depth providers](docs/phase-10.md) include the direct VEED API and free local MODNet. Set VEED_API_KEY and configure private S3/R2 or an HTTPS media origin for VEED. [Auto Mix](docs/phase-9.md) adds eight one-click Style Packs, bringing the gallery to 21 templates. [Depth](docs/phase-8.md) adds person segmentation, depth captions and a shared preview/export mask to the [multi-track caption timeline](docs/phase-7.md) with waveform, thumbnails, overlays and keyframes. See [implementation decisions](docs/decisions.md).
 
-## Quick start
+## Run on this machine
 
-## Requirements
-
-Node.js 22 or newer (Node 24 is what this environment runs). Optional: system
-Chrome for Remotion rendering (otherwise Remotion downloads its own).
+Use Node 24 and pnpm 9.15.1. From the repository root run
 
 ```powershell
-copy .env.example .env
-npm install
-npm run dev
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-`npm run dev` starts:
+Open [the local studio](http://127.0.0.1:3000). Create an account with a test email and a unique password of at least ten characters. Local development builds React once, starts a single-node MongoDB replica set on loopback port 27431, serves Express on port 3000 and forks a separate worker for inspection, transcription and rendering. Restart after changes. MongoDB may download a binary on first use. Local files and database state persist in the ignored .local directory. Do not expose the local database or use this mode on a shared host. Local mode skips malware scanning unless VIRUS_SCAN_PATH is set.
 
-| Process | Address | Notes |
-| --- | --- | --- |
-| MongoDB | internal | `mongodb-memory-server` single-node replica set (`scripts/local-mongo.js`); real MongoDB, not a mock |
-| API server | http://localhost:3001 | Express 5, seeds demo accounts |
-| Worker | — | Local DB queue polling; STT, probing, exports |
-| Client | http://localhost:5173 | Vite dev server proxying `/api` |
-
-Local demo accounts (development only):
-
-- Editor: `demo@subscript.local` / `DemoEditor123!` — 20 welcome minutes on first seed
-- Admin: `admin@subscript.local` / `SubscriptAdmin123!`
-
-### Live transcription
-
-The local `.env` in this environment sets `STT_PROVIDER=assemblyai` with a real
-`ASSEMBLYAI_API_KEY` (never committed; `.env` is gitignored). The worker
-extracts mono MP3 with `ffmpeg-static` and uploads it to AssemblyAI, then polls
-for word-level timings.
-
-- If `STT_PROVIDER=assemblyai` but the key is blank: development logs a warning
-  and falls back to the deterministic mock; **production refuses to start**.
-- `STT_PROVIDER=mock` is local-dev only.
-
-### Other local defaults
-
-| Area | Development default | Production |
-| --- | --- | --- |
-| Database | ephemeral memory replica set | `MONGODB_URI` required |
-| Queue | MongoDB-backed local queue | `QUEUE_DRIVER=bullmq` + `REDIS_URL` required |
-| Storage | private disk + HMAC signed expiring URLs | Cloudflare R2 presigned URLs |
-| Payments | mock Razorpay-compatible order/webhook/ledger path | Razorpay keys + webhook secret |
-| Email | JSON files in `server/.mail` + log | Resend |
-| Google sign-in | guarded mock | Google OAuth client |
-
-All production guards live in `shared/src/backend/config.js`; the server and
-worker fail fast on missing credentials or mock providers under
-`NODE_ENV=production`.
-
-## Commands
+To try administration, sign in once, then run in a second terminal with your actual local test account
 
 ```powershell
-npm run dev           # mongo + api + worker + client
-npm run lint          # ESLint flat config (ignores generated .github/modernize tooling)
-npm test              # Vitest: shared, server, worker, client
-npm run build         # client SPA + SSR prerender build
-npm run test:e2e      # Playwright happy path (needs `npm run dev` running)
-npm run seed          # seed demo data against the configured database
-npm run sync-indexes  # ensure Mongo indexes on the configured database
-npm run render:test-effects -w @subscript/worker -- --presets --language-mp4 --overlay-preset
+pnpm admin local your-email@example.com
 ```
 
-The last command renders one PNG per preset in English, Hinglish and Hindi to
-`server/.data/render-tests/preset-frames/` (gitignored), writes
-`preset-results.json`, renders synthetic Slam MP4s in the three languages and a
-Paint Brush ProRes 4444 overlay. `EFFECTS.md` records the results.
+Refresh to see Admin. Find the user by email, enter a positive coin amount and a reason, then confirm. Server mode uses `pnpm admin server ACCOUNT_UUID` with MONGO_URI set. Verify identity independently before assigning a role. No default administrator or shared password exists.
 
-### Dev restarts
+## Transcribe a video
 
-`npm run dev` restarts the API and the worker through `scripts/dev-watch.js`,
-which watches only `server/src`, `worker/src` and `shared/src`. Node's own
-`--watch` follows every imported module, which on Windows pulls `node_modules`
-into the watch set — the watcher then fires on unrelated package writes and
-restarts a process in the middle of a transcription or an export.
+1. Wait for the project to show Ready. Select **Transcribe**. The studio shows the provider, language selector and cost before starting.
+2. Choose automatic detection or select a language explicitly. Press **Start transcription**. The worker extracts the first audio stream. You can close the dialog during processing and reopen it from the project card.
+3. Choose **Text** to read or copy the transcript, or **Word timing** for millisecond start and end values. Confidence is shown only when the provider returns it. An asterisk marks boundaries inferred when a provider collapses multiple words to one instant.
+4. A new run creates a separate transcript. A failed attempt leaves the previous result available. Use Open editor to change captions without rewriting the source transcript.
 
-### Testing against the production build
+With no environment override, TRANSCRIPTION_PROVIDER defaults to local, using multilingual [Whisper Tiny](https://huggingface.co/Xenova/whisper-tiny) via [Transformers.js](https://huggingface.co/docs/transformers.js/api/pipelines). The first run needs internet access to cache roughly 42 MB of model files. WHISPER_CACHE overrides the cache path. The worker runs recognition on the CPU without sending your recording to a third party. Language identification uses the first 30 seconds. Supply a language manually for long introductions. Model accuracy varies, especially for mixed languages, continuous speech, background music and proper nouns.
 
-The E2E suite can run against the built app instead of the dev server, which
-is the configuration that actually ships:
+For [AssemblyAI](https://www.assemblyai.com/docs/api-reference/transcripts/submit), set TRANSCRIPTION_PROVIDER=assemblyai, ASSEMBLYAI_API_KEY and an explicit CAPTION_BILLING in the root .env. The worker uploads a mono WAV, submits one transcription and records the external ID so polling can resume. Starting a transcription sends audio to AssemblyAI and may incur provider charges. Keep keys out of browser environment variables. Restart after changing settings.
+
+For the optional [Deepgram pre-recorded API](https://developers.deepgram.com/reference/speech-to-text/listen-pre-recorded), set TRANSCRIPTION_PROVIDER=deepgram, DEEPGRAM_API_KEY and an explicit CAPTION_BILLING. Restart both API and worker. This sends raw mono audio to Deepgram, never the video. Hosted calls can incur provider fees even when the studio charges zero coins. No automatic fallback sends data to a different provider.
+
+CAPTION_BILLING accepts free, video or minute. The latter two require a positive integer CAPTION_COINS per video or per started minute. Rate changes require a restart. The server rechecks cost and provider on submission and saves the quote with the job. Charges apply at claim, with one refund on terminal failure. Ambiguous hosted timeouts require a deliberate retry to avoid a duplicate external charge.
+
+## Style your captions
+
+Open the editor and try Ember Stack or Sky Stack. Click a word on the player or transcript to open Edit. Select Word, Line or Phrase, use Shift for a range, or use Multi-select for individual words. Drag selected text or its lower-right handle. The Pose panel exposes precise transforms. Highlight chips toggle emphasis. Use Line and Same line in every phrase to repeat styling. Transitions previews entry, exit and loop treatments. Motion exposes timing, easing and intensity. The Style tab edits the global template.
+
+Under Edit → My Style, save the selected pattern or export it as JSON. Applying a pack replaces the global template and repeats its style sequence over the selection. Transcript text and times stay intact. The account library is private. Undo reverses a project edit.
+
+To add an effect, create a pure Effect or Look in packages/composition/effects, import it into index.ts and register its key. The registry drives validation and motion menus. For a new look also add its sample tile and default colors in Words.tsx. Run pnpm test and pnpm check. For browser coverage use TEST_WORDS=1 and optionally TEST_EXPORT=1 with the editor fixtures described in docs/decisions.md. See [reference observations](docs/mixed-style-analysis.md).
+
+## Export a video
+
+After editing, open **Export** and check the center crop in the preview. Choose 9:16, 1:1 or 16:9 and a 720 or 1080 pixel short edge. Use the playhead and **Set in** and **Set out** to include both marked frames. **Full video** restores the entire timeline. Apply any pending word edits and wait for Saved. Choose **Render MP4**, or download SRT or VTT directly. The range applies to all three formats. Subtitle times start relative to the selected range. Only MP4 includes visual styling.
+
+You can leave the editor while an export runs. Return to the same project and open Export for progress and the ten most recent jobs. A failed job lets you restore its settings and render the current saved revision again. Rendering adds no studio charge. Keep the worker running. The first export bundles the composition and can take longer than playback.
+
+Set JWT_SECRET to a unique random secret of at least 32 bytes for server mode. Set RENDER_BROWSER to a Chrome or Chromium executable if needed. The Windows launcher detects the standard Chrome installation. Configure REMOTION_LICENSE_KEY when applicable. Keep all three in the root server environment. Server and worker must run matching builds.
+
+## Preview and edit
+
+On a transcribed project, select **Open editor**. The player starts inside the first word so the selected treatment is visible. Scrub back to zero to hear the complete opening. Click the video to toggle playback or use the controls. The preview uses the source aspect ratio and a 30 fps timeline. Choose a video codec that your browser can decode, preferably H.264 with AAC in MP4. Object storage remains private. The API streams authenticated byte ranges.
+
+- **Templates** applies Read Along, Beat, Lead Line, Listing or Quiet Box immediately. Hover or focus to preview motion. Changing presets resets global styles and retains word edits.
+- **Style** sets font, size, vertical position, colors, outline, shadow, entrance and case. Select a transcript word to seek, then edit its text, timing, emphasis or line boundary and press **Apply**. Word times cannot overlap neighboring words. Beat always shows one word. A join cannot bridge a long silence.
+- Applied changes autosave after 800 ms. Undo and redo are session-local. If another tab changes the revision, save is rejected. Keep any unsaved changes before reopening. A new successful transcription starts a fresh revision series.
+
+### Adding a template
+
+Add a new ID and version to packages/templates/catalog.json. Use the allowlisted options in packages/templates/index.ts, update the gallery example in apps/web/src/Editor.tsx and add timing and validation tests. The renderer reads data only. Use packages/composition/timeline.ts for deterministic frame math and Scene.tsx for drawing. Review [Remotion's terms](https://www.remotion.dev/docs/terms) for the client before deployment. Font license notices ship at /font-licenses.txt.
+
+## Configuration and behavior
+
+- Copy .env.example to .env for overrides. Keep credentials server-side. Defaults are 10 signup coins, 250 MiB per file and 600 seconds. Uploads are free. The job ledger has balance checks, idempotent charges and terminal refunds. Caption billing defaults to free locally. No commercial rate has been selected. VEED defaults to one coin per newly computed mask. MODNet and all reuse are free.
+- Drop an MP4, MOV or WebM. The browser reports transfer progress. The worker checks actual bytes, container, video dimensions, duration and first-frame decode. It stores an immutable private copy and thumbnail. Invalid files remain unavailable. Pending attempts expire after an hour. Original downloads require ownership.
+- Google is shown only when GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are present. Register the exact APP_ORIGIN plus /api/auth/callback as a Google web redirect. Use http://127.0.0.1:3000/api/auth/callback locally. Google users sign in through their verified provider subject. Existing password accounts are never silently linked. Native email signup does not verify mailbox ownership or provide password reset. Add verification and recovery before a public launch.
+- The browser uses a 15-minute access JWT and seven-day refresh JWT in HTTP-only cookies backed by revocable MongoDB sessions and same-origin API mutations. Use HTTPS outside loopback. Configure TRUST_PROXY_HOPS only for the actual trusted proxy path. In-memory rate limits are per Express process. Add a shared limiter before scaling the web tier.
+- Local storage is private and session-protected. Server mode uses a private S3 or R2 bucket with the AWS environment credentials or a workload identity. Set S3_BUCKET and region. For R2 set S3_REGION to auto and S3_ENDPOINT to the account endpoint. Optional S3_PUBLIC_ENDPOINT is the external signing origin. Configure bucket CORS for PUT from the exact app origin and Content-Type. Keep public access off. Expire stage/ objects automatically after one day. Leave private/ objects out of that rule. Signed upload and download links last 15 minutes and two minutes respectively. Treat them as secrets.
+
+## Integration environment
+
+Docker Compose requires a populated .env and an external test bucket. Stop the standalone launcher first. Run `docker compose up --build`. The local topology contains a web container, private single-node replica set, Redis, scanner signature service and BullMQ worker with Chromium. Wait for signatures to download. The loopback web port is 3000. Keep database and queue ports private. This topology is for integration testing. Use authenticated infrastructure, TLS, restricted database roles, CPU and disk quotas, backup and deletion policies before deployment.
+
+Without Compose, configure MONGO_URI with a database name and replica set, REDIS_URL, APP_ORIGIN, private storage and a worker-side VIRUS_SCAN_PATH executable that exits zero only for a clean file. Set FFMPEG_PATH and FFPROBE_PATH to patched system binaries. Run `pnpm build`, `pnpm start` and `pnpm worker` in separate processes as appropriate. Restrict worker access to only the necessary storage and queue services. Inspection fails closed when scanner checks fail in server mode.
+
+## Verification
 
 ```powershell
-npm run build
-npm run start -w @subscript/server      # no file watching
-npm run start -w @subscript/worker
-npx vite preview --port 5173 --host     # serves dist/ and proxies /api
-npm run test:e2e
+pnpm check
+pnpm test
+pnpm test:browser
+pnpm test:editor
 ```
 
-## What works (and what does not)
+Tests use separate ephemeral replica sets, generated videos and temporary media folders. The browser smoke test uses installed Chrome and port 31543, and writes desktop and mobile screenshots under .local. It checks signup, upload, inspection, mobile width, the missing-audio failure, grants, ledger and sign-out. To run real local recognition instead, set SPEECH_FIXTURE to a local WAV containing a few seconds of clear speech before starting the browser test. Hosted unit tests use an isolated simulated response.
 
-### Working and verified here
+See the [architecture](docs/architecture.md), [MongoDB model](docs/mongodb.md), [folder map](docs/folder-structure.md) and [approved research](docs/research.md).
 
-- **Auth and workspace**: email/password, mock Google in dev, password reset,
-  rotating refresh sessions, rate limits, same-origin CSRF checks, audit log.
-- **Upload to captions**: Uppy + tus resumable upload, server-side magic
-  byte and 1 GB size validation (video length is not capped — a long edit is
-  billed by its actual length, and the editor saves and exports transcripts
-  that run past the 5-minute mark), live AssemblyAI word timings,
-  low-confidence flags, transcript editing (split, merge, delete, timing,
-  find/replace), autosave with conflict detection, undo/redo.
-- **Editor**: layer-preset rebuilding with 35 presets (34 available), scope
-  selection (word / line / selected lines / all), inspector for typography,
-  colours, strokes, position, transform, motion layers, safe areas and
-  multi-track timeline. Custom fonts upload (≤ 2 MB WOFF2/WOFF/TTF/OTF) are
-  stored with the project style and used in preview and export.
-- **Preview and export**: one `CaptionComposition` powers the editor Player,
-  review page, export page preview and worker renders. Exports: MP4 (H.264),
-  transparent overlay (ProRes 4444, rejected when a video-dependent effect is
-  active) and SRT. Local renders serve the single source video over an
-  ephemeral loopback HTTP server with Range support.
-- **Export screen**: real project preview/title/size estimate; polls the real
-  export record and shows actual size when ready; history with signed download.
-- **Tokens and billing**: append-only `token_ledger` with reserve/charge/release,
-  packs, server-priced orders, verified/idempotent webhook handling, coupons
-  with atomic redemption, gifts with atomic single redemption, referrals,
-  invoices, admin panel with audited mutations.
-- **Clients and review**: client records with custom word lists and brand
-  styles (`/app/clients`), saved styles editable from the editor's Brand tab,
-  private review links with timestamped comments, approve and request-changes
-  flows.
-- **Billing surface**: token packs, order history and signed invoices from the
-  API; a referral panel with the user's own code, share link, reward counters
-  and a field to apply a friend's code.
-- **Admin console**: thirteen tabs — overview (users, revenue, job failure
-  rate, processing cost, charts, recent audit), users (search, detail,
-  suspend/restore, token adjustment with a reason), jobs, orders (invoice and
-  refund), catalogue, coupons, gifts, referrals (reward/reject), templates,
-  tickets, announcements, feature flags and the immutable audit log. Support
-  admins can read but cannot change prices or roles.
-- **In-app notifications**: a bell with an unread badge, a notification panel
-  and read receipts, backed by the notifications API.
-- **Tests**: shared (presets, graphemes, captions, transliteration), server
-  (auth, tenant isolation, ledger integrity, gift/coupon atomicity, idle-token
-  denial, export validation, admin role boundaries, review rate limiting,
-  exactly-once referral payout), worker (STT adapters, render pipeline units),
-  client component tests (login, dashboard, clients, billing, gifts, export,
-  review, editor, admin, app shell), Playwright happy path.
-
-### Deliberately unavailable (not faked)
-
-- **Sound effects**: no licence-verified audio assets bundled; the tab is
-  disabled with a reason.
-- **Text behind speaker**: no commercially licensed segmentation model;
-  `behind-speaker-giant` is marked unavailable.
-- **Real 3D / WebGL**: 3D presets use CSS 3D transforms and layered shadows
-  (`@remotion/three`, `@remotion/skia`, `three` are not installed).
-- **Full video transform manipulation**: inspector fields work; canvas
-  drag/resize/rotate handles are not implemented. Timeline clip drag/trim is
-  limited to captions; no waveform.
-- **Source-specific caption adapters**: the seven reference projects were
-  reviewed and licence-checked (see `LICENSES.md`) but no code was imported.
-  All presets are original recipes; see `EFFECTS.md`.
-- **All-preset MP4/overlay parity**: every available preset has three-language
-  PNG frames; MP4 is verified for Slam and overlay for Paint Brush. Per-preset
-  MP4 renders are tracked in `EFFECTS.md` and `BLOCKERS.md`.
-
-## Project layout
-
-```
-client/   React 19 + Vite 8 SPA (player, editor, export, review, admin)
-server/   Express 5 API, services, models via shared, seed and tests
-worker/   STT + media + Remotion renderer + queue loop
-shared/   Zod schemas, models, caption utils, templates, effects, backend config
-scripts/  local MongoDB launcher
-e2e/      Playwright happy path
-code/     Original design reference — never modified
-```
-
-## Documentation
-
-- `EFFECTS.md` — all 35 presets, sources, licences, per-language test results, limitations.
-- `LICENSES.md` — dependency and reference-project licence review.
-- `EDITOR_PROGRESS.md`, `EDITOR_AUDIT.md` — editor rebuild phases and audit.
-- `PROGRESS.md` — overall phase checklist.
-- `DECISIONS.md` — architecture and behaviour decisions.
-- `BLOCKERS.md` — real external blockers and unavailable features.
-- `DEPLOYMENT.md` — production topology, provider setup, index sync, backups and the restore drill.
-- `MONITORING.md` — health checks, log format, queue and ledger-integrity queries, alerts and incident runbooks.
-- `.env.example` — every environment variable with production notes.
-- `AGENTS.md` — project rules.
-
-## Production checklist (not yet done in this environment)
-
-- Provide real credentials: MongoDB Atlas URI, Cloudflare R2, Redis (BullMQ),
-  Razorpay, Resend, Google OAuth, and an AssemblyAI key.
-- Purchase a Remotion company licence if the deploying company exceeds
-  Remotion's free threshold (see `LICENSES.md`).
-- Run `npm run build`, serve the SPA + API same-origin behind HTTPS, and run
-  the worker as a separate process — the full procedure is in `DEPLOYMENT.md`.
-- Run `npm run sync-indexes` against the production database and perform the
-  restore drill described in `DEPLOYMENT.md` §7.
-- Turn on the alerts listed in `MONITORING.md` §5 before taking real traffic.
+The editor test uses a portrait fixture and an isolated account on port 31545. To replay a real clip without another provider request, set EDITOR_VIDEO to its local path and EDITOR_TRANSCRIPT to matching normalized JSON containing words. The clip must start with a short caption-free interval for the opening-silence assertion.

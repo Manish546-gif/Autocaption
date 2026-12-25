@@ -1,0 +1,71 @@
+# Local integration topology only. Mongo and Redis have no published ports.
+services:
+  mongo:
+    image: mongo:7
+    command: ["mongod", "--replSet", "studio", "--bind_ip_all"]
+    volumes: ["mongo:/data/db"]
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'mongosh --quiet --eval ''try { if (!rs.isMaster().ismaster) quit(1) } catch(e) { quit(1) }'' || mongosh --quiet --eval ''rs.initiate({_id:"studio",members:[{_id:0,host:"mongo:27017"}]})''',
+        ]
+      interval: 5s
+      retries: 24
+  redis:
+    image: redis:7-alpine
+    command:
+      [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--maxmemory-policy",
+        "noeviction",
+      ]
+    volumes: ["queue:/data"]
+  signatures:
+    image: clamav/clamav:stable
+    environment:
+      CLAMAV_NO_CLAMD: "true"
+    volumes: ["definitions:/var/lib/clamav"]
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "ls /var/lib/clamav/main.c* /var/lib/clamav/daily.c* >/dev/null",
+        ]
+      interval: 20s
+      retries: 45
+  web:
+    build: { context: ., target: web }
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      MONGO_URI: mongodb://mongo:27017/studio?replicaSet=studio
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      mongo: { condition: service_healthy }
+  worker:
+    build: { context: ., target: worker }
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      MONGO_URI: mongodb://mongo:27017/studio?replicaSet=studio
+      REDIS_URL: redis://redis:6379
+      VIRUS_SCAN_PATH: /usr/bin/clamscan
+      FFMPEG_PATH: /usr/bin/ffmpeg
+      FFPROBE_PATH: /usr/bin/ffprobe
+    mem_limit: 4g
+    cpus: 2
+    volumes: ["definitions:/var/lib/clamav:ro", "models:/studio/.local/models"]
+    shm_size: 512m
+    depends_on:
+      mongo: { condition: service_healthy }
+      redis: { condition: service_started }
+      signatures: { condition: service_healthy }
+volumes:
+  mongo:
+  queue:
+  definitions:
+  models:

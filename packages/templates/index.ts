@@ -283,11 +283,32 @@ export const documentSchema = z
     template: templateSchema,
     mix: mixOptions.optional(),
     maskProvider: z.enum(["veed", "modnet"]).optional(),
+    mediaCues: z
+      .array(
+        z
+          .strictObject({
+            file: z
+              .string()
+              .max(180)
+              .regex(/^(bg|motion|tile)-[a-z0-9-]+\.(mp4|jpg|webp)$/),
+            label: z.string().trim().min(1).max(120),
+            frames: z.number().int().min(1).max(180000),
+            startMs: z.number().int().nonnegative(),
+            endMs: z.number().int().positive(),
+            size: num(5, 100),
+            y: num(0, 100),
+          })
+          .refine((v) => v.endMs > v.startMs),
+      )
+      .max(100)
+      .optional(),
     videoCues: z
       .array(
         z
           .strictObject({
             name: z.enum(effectNames),
+            reference: z.boolean().optional(),
+            copy: z.array(z.string().max(60)).max(8).optional(),
             startMs: z.number().int().nonnegative(),
             endMs: z.number().int().positive(),
             strength: num(1, 100),
@@ -297,6 +318,7 @@ export const documentSchema = z
       .max(100)
       .optional(),
     protectWords: z.boolean().optional(),
+    depthMode: z.enum(["overlap", "clear"]).optional(),
     followHead: z.boolean().optional(),
     depthCaptionY: num(10, 90).optional(),
     backdrop: z.enum(backgrounds).optional(),

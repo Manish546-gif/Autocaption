@@ -1,3 +1,4 @@
+import { depthPreview } from "./depthPreview";
 import { veed } from "./veed";
 import { computeMask } from "./matte";
 import { mkdtemp, rm } from "node:fs/promises";
@@ -93,14 +94,31 @@ export async function processSegment(id: string, transport = fetch) {
       },
       remote,
     );
+    const preview = join(folder, "preview.mp4");
+    stage = "Synchronizing preview";
+    await update(stage);
+    const previewBytes = await depthPreview(
+      file,
+      preview,
+      p.duration,
+      controller.signal,
+    );
     await update("Saving mask");
     uploaded = true;
     await save(key, out, "application/octet-stream");
+    await save(key + "-preview", preview, "video/mp4");
     committed = await finish(j, {
       publish: async (session) => {
         await db.jobs.updateOne(
           filter,
-          { $set: { asset: key, matte, progress: 100, stage: "Ready" } },
+          {
+            $set: {
+              asset: key,
+              matte: { ...matte, previewBytes },
+              progress: 100,
+              stage: "Ready",
+            },
+          },
           { session },
         );
       },
@@ -133,7 +151,7 @@ export async function processSegment(id: string, transport = fetch) {
       !committed &&
       !(await db.jobs.findOne({ _id: id, asset: key }))
     )
-      await remove(key).catch(() => {});
+      await Promise.allSettled([remove(key), remove(key + "-preview")]);
   }
 }
 let busy = false;

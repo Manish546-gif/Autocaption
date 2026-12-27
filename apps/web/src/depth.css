@@ -106,3 +106,38 @@
     padding-inline: 0;
   }
 }
+.screen.interactive {
+  position: relative;
+}
+.interactive [data-matte] [data-picked]:after {
+  content: none;
+}
+.screen [data-depth-grip] {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  transform: translate(-50%, -50%);
+  z-index: 9;
+  touch-action: none;
+  cursor: nwse-resize;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff 32%,
+    #8150dd 35% 50%,
+    transparent 54%
+  );
+  box-shadow: 0 2px 6px #11091e44;
+}
+.screen .depthNotice {
+  position: absolute;
+  bottom: 10px;
+  z-index: 10;
+  background: #160f28e8;
+  color: #efeafb;
+  border: 1px solid #a784eb66;
+  border-radius: 12px;
+  padding: 7px 11px;
+  font-size: 12px;
+  pointer-events: none;
+}

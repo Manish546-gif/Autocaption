@@ -1,5 +1,8 @@
 import { tracks } from "./placement";
+import { depthProfiles } from "./depthProfiles";
 import { weight } from "./fonts";
+import { capitalNames } from "./captionStyles";
+import { titleSettings } from "./motionTitles";
 import { studies, type Study } from "./studies";
 import type { Template } from "./index";
 
@@ -50,8 +53,12 @@ export const referenceTemplates: Template[] = studies.map((row) => {
     duo = r.format === "duo",
     depth = r.format === "depth";
   const active = ["box", "follow", "pulse", "wipe"].includes(r.format);
-  const family = single || depth ? r.display : r.body;
+  const profile = depthProfiles[r.id];
+  const family = profile?.face ?? (single || depth ? r.display : r.body);
+  const title =
+    r.category === "Promo titles" ? titleSettings.get(r.name) : undefined;
   const uppercase =
+    (r.category === "Caption styles" && capitalNames.has(r.name)) ||
     /^(Anton|Bebas Neue|Archivo Black|Black Han Sans|Bangers|Oswald|Luckiest Guy|Russo One|Press Start 2P)$/.test(
       family,
     ) ||
@@ -76,16 +83,25 @@ export const referenceTemplates: Template[] = studies.map((row) => {
     version: 1,
     name: r.name,
     category: r.category,
-    font: { family, weight: weight[family], size: r.size, uppercase },
+    font: {
+      family,
+      weight: weight[family],
+      size: r.size,
+      uppercase: profile
+        ? profile.casing === "upper"
+        : (title?.uppercase ?? uppercase),
+    },
     colors: {
       text: r.ink,
-      highlight: r.accent,
+      highlight: profile?.color ?? r.accent,
       stroke: "#15141A",
       shadow: "#100E18",
       background: "#111017",
     },
     layout: {
       position:
+        title?.y ??
+        profile?.y ??
         tracks[r.id]?.y ??
         (depth
           ? 25
@@ -94,9 +110,14 @@ export const referenceTemplates: Template[] = studies.map((row) => {
             : r.name === "Discipline"
               ? 51
               : 69),
-      wordsPerLine: single || (stack && !tracks[r.id]) ? 1 : r.words,
+      wordsPerLine:
+        r.id === "moonshot-deep-focus"
+          ? 3
+          : single || (stack && !tracks[r.id])
+            ? 1
+            : r.words,
       maxLines: stack ? 3 : duo ? 2 : 1,
-      align: tracks[r.id]?.align ?? "center",
+      align: title?.left ? "left" : (tracks[r.id]?.align ?? "center"),
     },
     stroke: 0,
     shadow: "soft",
@@ -109,7 +130,14 @@ export const referenceTemplates: Template[] = studies.map((row) => {
       easing: "ease-out",
     },
     highlight: active ? "karaoke" : "emphasis",
-    emphasisScale: stack ? 1.95 : duo ? 1.42 : 1,
+    emphasisScale:
+      title && ["label", "rule", "capsule"].includes(title.panel)
+        ? 1
+        : stack
+          ? 1.95
+          : duo
+            ? 1.42
+            : 1,
     grouping: single ? "word" : "phrase",
     maxDurationMs: 0,
     mode: depth

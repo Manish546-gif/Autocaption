@@ -4,8 +4,10 @@ import { createHash, randomUUID } from "node:crypto";
 import { mkdir, open, readFile, rename, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import sharp from "sharp";
+import { contour } from "./contour";
 import { InferenceSession, Tensor } from "onnxruntime-node";
 import { ensure } from "../../../packages/db";
+import { personModel, refinePerson, personSupport } from "./person";
 
 const digest =
   "07c308cf0fc7e6e8b2065a12ed7fc07e1de8febb7dc7839d7b7f15dd66584df9";
@@ -90,12 +92,18 @@ export async function computeMask(
     [width, height] = [height, width];
   const dim = (n: number) =>
     32 *
-    Math.max(2, Math.round((n * (remote ? 24 : 16)) / Math.max(width, height)));
+    Math.max(2, Math.round((n * (remote ? 24 : 23)) / Math.max(width, height)));
   const w = dim(width),
     h = dim(height),
     pixels = w * h,
     total = Math.ceil(Math.round(duration * 1000) * 0.03);
   const session = remote ? undefined : await model();
+  const guard = session
+    ? await personModel().catch(() => {
+        console.warn("Person refinement unavailable. Using MODNet alone.");
+        return undefined;
+      })
+    : undefined;
   const handle = await open(out, "w");
   const proc = spawn(
     process.env.FFMPEG_PATH || require("@ffmpeg-installer/ffmpeg").path,
@@ -144,29 +152,40 @@ export async function computeMask(
     let alpha: Float32Array | undefined;
     if (session) {
       for (let i = 0; i < pixels; i++) {
-        input[i] = rgb[3 * i] / 127.5 - 1;
-        input[i + pixels] = rgb[3 * i + 1] / 127.5 - 1;
-        input[i + 2 * pixels] = rgb[3 * i + 2] / 127.5 - 1;
+        const j = i + w - 1 - 2 * (i % w);
+        input[j] = rgb[3 * i] / 127.5 - 1;
+        input[j + pixels] = rgb[3 * i + 1] / 127.5 - 1;
+        input[j + 2 * pixels] = rgb[3 * i + 2] / 127.5 - 1;
       }
       const result = await session.run({
         input: new Tensor("float32", input, [1, 3, h, w]),
       });
       alpha = result.output.data as Float32Array;
+      for (let y = 0; y < h; y++) alpha.subarray(y * w, (y + 1) * w).reverse();
+      if (guard)
+        refinePerson(alpha, await personSupport(guard, rgb, w, h), w, h, rgb);
     }
     const base = (frame % 6) * w + Math.floor((frame % 30) / 6) * 6 * pixels;
+    // Keep the history in model space. Color evidence is valid only for this
+    // frame, and must never trail a hand moving against the background.
+    if (alpha && previous) {
+      for (let i = 0; i < pixels; i++) {
+        const value = stabilize(
+          previous[i],
+          Math.max(0, Math.min(1, (alpha[i] - 0.035) / 0.93)),
+          frame,
+        );
+        previous[i] = value;
+        alpha[i] = Math.round(value * 255) / 255;
+      }
+      contour(alpha, rgb, w, h);
+    }
     let area = 0,
       top = -1,
       row = 0;
     for (let y = 0; y < h; y++)
       for (let x = 0; x < w; x++) {
-        let a = alpha
-          ? Math.max(0, Math.min(1, (alpha[y * w + x] - 0.06) / 0.87))
-          : rgb[y * w + x] / 255;
-        if (previous) {
-          const index = y * w + x;
-          a = stabilize(previous[index], a, frame);
-          previous[index] = a;
-        }
+        const a = alpha ? alpha[y * w + x] : rgb[y * w + x] / 255;
         if (frame % 6 === 0 && top < 0) {
           if (!x) row = 0;
           if (a > 0.65 && ++row >= w * 0.065) top = y;
@@ -226,5 +245,6 @@ export async function computeMask(
     proc.kill();
     await handle.close();
     await session?.release();
+    await guard?.release();
   }
 }

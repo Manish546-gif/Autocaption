@@ -1,4 +1,6 @@
 import type { Face } from "./fonts";
+import { captionStyles } from "./captionStyles";
+import {titleStudies} from "./motionTitles";
 import type { entries } from "../composition/effects";
 export type Study = [
   source: "Moonshot" | "Whitestair" | "Captions" | "Reel",
@@ -56,6 +58,8 @@ export type Study = [
 // One editable row per reference. Colors are six-digit RGB and durations use milliseconds.
 // prettier-ignore
 export const studies:Study[]=[
+...captionStyles,
+...titleStudies,
 ["Moonshot","Top 5 countdown","Viral formats","Montserrat","Anton","FFFFFF","FFFA60","count","slam","metallic",3,200,160,"interpretation"],
 ["Moonshot","Blind ranking","Viral formats","Bangers","Bangers","FFFFFF","A5E5FF","cut","flip","tile",3,172,260,"interpretation"],
 ["Moonshot","Tier list","Viral formats","Montserrat","Archivo Black","FFFFFF","A6FA9F","stack","drop-in","tile",3,81,260,"interpretation"],

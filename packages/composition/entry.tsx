@@ -1,4 +1,5 @@
 import { faces } from "../templates/fonts";
+import { depthProfiles } from "../templates/depthProfiles";
 import { references } from "../templates/references";
 import {
   Composition,
@@ -32,8 +33,14 @@ function Movie(props: Props) {
       if (study) {
         used.add(faces[study.body]);
         used.add(faces[study.display]);
+        const profile = depthProfiles[id];
+        if (profile) used.add(faces[profile.face]);
       }
     };
+    if (doc.videoCues?.some((v) => v.name === "Paste Up")) {
+      used.add(faces.Oswald);
+      used.add(faces["DM Serif Display"]);
+    }
     include(doc.template.id);
     for (const word of [...doc.words, ...(doc.overlays ?? [])])
       for (const style of [word.styleOverride, word.mixStyle]) {

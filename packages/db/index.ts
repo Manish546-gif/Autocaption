@@ -84,6 +84,7 @@ export type Job = {
   maskJob?: string;
   matte?: {
     sampling?: "presentation";
+    previewBytes?: number;
     headroom?: number[];
     width: number;
     height: number;

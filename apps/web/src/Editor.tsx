@@ -716,7 +716,7 @@ function Workspace({
     const primary = next.includes(i) ? i : next[next.length - 1];
     select(next);
     pick(primary);
-    if (!open) choose("Words");
+    if (!open && tab !== "Depth") choose("Words");
     const word = words[primary];
     go(
       Math.ceil(
@@ -727,6 +727,8 @@ function Workspace({
     );
   }
   const screen = useRef<HTMLDivElement>(null);
+  const depthGrip = useRef<HTMLDivElement>(null);
+  const depthNotice = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
   useEffect(() => {
     const picked = new Set(ids.map((i) => words[i].id));
@@ -735,10 +737,46 @@ function Workspace({
       .forEach((el) =>
         el.toggleAttribute(
           "data-picked",
-          !open && tab === "Words" && !playing && picked.has(el.dataset.word!),
+          !open &&
+            (tab === "Words" || tab === "Depth") &&
+            !playing &&
+            picked.has(el.dataset.word!),
         ),
       );
-  }, [ids, frame, playing, words, open, tab, t]);
+    const box = screen.current,
+      grip = depthGrip.current,
+      notice = depthNotice.current;
+    if (!box || !grip || !notice) return;
+    const update = () => {
+      const target = box.querySelector<HTMLElement>(
+        '[data-matte] [data-picked][data-plane="behind"]',
+      );
+      const b = target?.getBoundingClientRect(),
+        r = box.getBoundingClientRect();
+      grip.hidden = !target || !b || !b.width || !b.height;
+      notice.hidden = !target?.hasAttribute("data-depth-limited");
+      if (target && b) {
+        grip.dataset.id = target.dataset.word;
+        grip.style.left = Math.min(r.width - 10, b.right - r.left) + "px";
+        grip.style.top = Math.min(r.height - 10, b.bottom - r.top) + "px";
+      }
+    };
+    const observer = new MutationObserver(update);
+    const viewport = new ResizeObserver(update);
+    viewport.observe(box);
+    if (box.firstElementChild)
+      observer.observe(box.firstElementChild, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ["style", "data-depth-limited", "data-fitted"],
+      });
+    update();
+    return () => {
+      observer.disconnect();
+      viewport.disconnect();
+    };
+  }, [ids, frame, playing, words, open, tab, t, draft, mask]);
   function startDrag(e: React.PointerEvent<HTMLDivElement>) {
     moved.current = false;
     const overlay = (e.target as Element).closest<HTMLElement>(
@@ -754,6 +792,10 @@ function Workspace({
       );
       const rect = e.currentTarget.getBoundingClientRect(),
         scale = Math.min(rect.width / width, rect.height / height);
+      const bounds = overlay.getBoundingClientRect();
+      const resizeOverlay =
+        Math.abs(e.clientX - bounds.right) < 14 &&
+        Math.abs(e.clientY - bounds.bottom) < 14;
       const x = e.clientX,
         y = e.clientY;
       let pending: CaptionDocument | undefined;
@@ -767,8 +809,47 @@ function Workspace({
             o.id === item.id
               ? {
                   ...o,
-                  x: clamp(item.x + ((v.clientX - x) * 100) / scale / width),
-                  y: clamp(item.y + ((v.clientY - y) * 100) / scale / height),
+                  ...(resizeOverlay
+                    ? {
+                        size: Math.min(
+                          250,
+                          Math.max(
+                            20,
+                            Math.round(
+                              item.size *
+                                (1 +
+                                  (v.clientX - x + v.clientY - y) /
+                                    Math.max(1, bounds.width + bounds.height)),
+                            ),
+                          ),
+                        ),
+                      }
+                    : {
+                        x: clamp(
+                          50 +
+                            ((bounds.left +
+                              bounds.width / 2 -
+                              rect.left -
+                              rect.width / 2 +
+                              v.clientX -
+                              x) *
+                              100) /
+                              scale /
+                              width,
+                        ),
+                        y: clamp(
+                          50 +
+                            ((bounds.top +
+                              bounds.height / 2 -
+                              rect.top -
+                              rect.height / 2 +
+                              v.clientY -
+                              y) *
+                              100) /
+                              scale /
+                              height,
+                        ),
+                      }),
                 }
               : o,
           ),
@@ -787,7 +868,14 @@ function Workspace({
       window.addEventListener("pointercancel", end);
       return;
     }
-    const node = (e.target as Element).closest<HTMLElement>("[data-word]");
+    const grip = (e.target as Element).closest<HTMLElement>(
+      "[data-depth-grip]",
+    );
+    const node = grip
+      ? screen.current?.querySelector<HTMLElement>(
+          '[data-matte] [data-word="' + grip.dataset.id + '"]',
+        )
+      : (e.target as Element).closest<HTMLElement>("[data-word]");
     if (!node || open || e.button !== 0 || e.shiftKey || e.metaKey || e.ctrlKey)
       return;
     const i = words.findIndex((v) => v.id === node.dataset.word);
@@ -795,10 +883,14 @@ function Workspace({
     player.current?.pause();
     const rect = node.getBoundingClientRect();
     const resize =
-      node.hasAttribute("data-picked") &&
-      Math.abs(e.clientX - rect.right) < 13 &&
-      Math.abs(e.clientY - rect.bottom) < 13;
+      !!grip ||
+      (node.hasAttribute("data-picked") &&
+        Math.abs(e.clientX - rect.right) < 13 &&
+        Math.abs(e.clientY - rect.bottom) < 13);
     const target = ids.includes(i) ? ids : members(i, scope);
+    const applied = node.dataset.appliedPose
+      ? (JSON.parse(node.dataset.appliedPose) as number[])
+      : undefined;
     const box = e.currentTarget.getBoundingClientRect();
     const zoom = Math.min(box.width / width, box.height / height);
     const bound = (n: number, max: number) =>
@@ -813,7 +905,7 @@ function Workspace({
       moved.current = true;
       select(target);
       pick(i);
-      choose("Words");
+      if (tab !== "Depth") choose("Words");
       const split = new Set(target);
       pending = {
         ...doc,
@@ -828,15 +920,25 @@ function Workspace({
                     3,
                     Math.round(
                       100 *
-                        (old?.scale ?? 1) *
+                        ((k === i ? applied?.[2] : undefined) ??
+                          old?.scale ??
+                          1) *
                         (1 + (dx + dy) / (rect.width + rect.height)),
                     ) / 100,
                   ),
                 ),
               }
             : {
-                x: bound((old?.x ?? 0) + dx / zoom, 1200),
-                y: bound((old?.y ?? 0) + dy / zoom, 1200),
+                x: bound(
+                  ((k === i ? applied?.[0] : undefined) ?? old?.x ?? 0) +
+                    dx / zoom,
+                  1200,
+                ),
+                y: bound(
+                  ((k === i ? applied?.[1] : undefined) ?? old?.y ?? 0) +
+                    dy / zoom,
+                  1200,
+                ),
               };
           return {
             ...word,
@@ -1027,6 +1129,10 @@ function Workspace({
             onPointerDownCapture={startDrag}
             className={"screen" + (open ? "" : " interactive")}
             onClickCapture={(e) => {
+              if ((e.target as Element).closest("[data-depth-grip]")) {
+                e.stopPropagation();
+                return;
+              }
               if (moved.current) {
                 e.stopPropagation();
                 moved.current = false;
@@ -1068,6 +1174,15 @@ function Workspace({
                 <p role="alert">Preview unavailable. Try an H.264 MP4.</p>
               )}
             />
+            <div
+              hidden
+              ref={depthGrip}
+              data-depth-grip
+              title="Drag to resize depth text"
+            />
+            <div hidden ref={depthNotice} className="depthNotice" role="status">
+              Auto-fit adjusted the word to keep it visible
+            </div>
           </div>
           <div className="transport">
             <button

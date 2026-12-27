@@ -4,7 +4,7 @@ import {
   type Backdrop,
 } from "../../../packages/templates/graphics";
 import { references } from "../../../packages/templates/references";
-import { defaultTitle } from "../../../packages/composition/depth";
+import { defaultTitle, enableDepth } from "../../../packages/composition/depth";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ScanFace, Layers3 } from "lucide-react";
@@ -102,6 +102,23 @@ export function Depth({
         }),
   );
   const busy = d && ["queued", "running"].includes(d.state);
+  const selectedScale = current.styleOverride?.transform?.scale ?? 1;
+  function scaleWord(value?: number) {
+    const transform = { ...current.styleOverride?.transform };
+    if (value === undefined) {
+      delete transform.x;
+      delete transform.y;
+      delete transform.scale;
+    } else transform.scale = value;
+    change({
+      ...doc,
+      words: doc.words.map((word, i) =>
+        i === selected
+          ? { ...word, styleOverride: { ...word.styleOverride, transform } }
+          : word,
+      ),
+    });
+  }
   function place(layer: "behind" | "front") {
     change({
       ...doc,
@@ -140,21 +157,135 @@ export function Depth({
   }
   return (
     <section className="depthPanel">
+      <div className="depthCard">
+        <header>
+          <ScanFace size={23} /> Behind person
+          <button
+            type="button"
+            role="switch"
+            aria-label="Behind person"
+            aria-checked={!!doc.depth}
+            disabled={!doc.depth && !d?.mask}
+            onClick={() =>
+              change(doc.depth ? { ...doc, depth: false } : enableDepth(doc))
+            }
+          >
+            <span />
+          </button>
+        </header>
+        <label className="depthPosition">
+          Auto-fit depth text
+          <input
+            type="checkbox"
+            checked={doc.protectWords ?? true}
+            onChange={(e) => change({ ...doc, protectWords: e.target.checked })}
+          />
+        </label>
+        {doc.protectWords !== false ? (
+          <>
+            <div className="depthGrid" aria-label="Depth placement">
+              <button
+                aria-pressed={doc.depthMode !== "clear"}
+                onClick={() =>
+                  change({
+                    ...(d?.mask && !doc.depth ? enableDepth(doc) : doc),
+                    depthMode: "overlap",
+                    followHead: true,
+                  })
+                }
+              >
+                Overlap
+              </button>
+              <button
+                aria-pressed={doc.depthMode === "clear"}
+                onClick={() =>
+                  change({
+                    ...(d?.mask && !doc.depth ? enableDepth(doc) : doc),
+                    depthMode: "clear",
+                  })
+                }
+              >
+                Keep clear
+              </button>
+            </div>
+            <small>
+              {doc.depthMode === "clear"
+                ? "Fit the words in open background space."
+                : "The speaker hides the part of each headline they cross."}
+            </small>
+            {d?.mask && (
+              <label className="depthPosition">
+                Anchor to speaker
+                <input
+                  type="checkbox"
+                  checked={doc.followHead ?? true}
+                  onChange={(e) =>
+                    change({ ...doc, followHead: e.target.checked })
+                  }
+                />
+              </label>
+            )}
+
+            {doc.followHead !== false && doc.depthMode !== "clear" && (
+              <label className="depthPosition">
+                Headline overlap <span>{doc.depthOverlap ?? 46}%</span>
+                <input
+                  aria-label="Headline overlap"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value={doc.depthOverlap ?? 46}
+                  onChange={(e) =>
+                    change({ ...doc, depthOverlap: e.target.valueAsNumber })
+                  }
+                />
+              </label>
+            )}
+            {doc.depthOverlap !== undefined && doc.depthMode !== "clear" && (
+              <button
+                onClick={() =>
+                  change({ ...doc, depthOverlap: undefined, followHead: true })
+                }
+              >
+                Reset overlap
+              </button>
+            )}
+          </>
+        ) : (
+          <small>Use saved positions with the moving person mask.</small>
+        )}
+      </div>
+      {d?.mask && doc.depth && (
+        <div className="depthCard">
+          <div className="depthRow">
+            <strong>Selected · {current.text}</strong>
+            <button type="button" onClick={() => scaleWord()}>
+              Reset position &amp; size
+            </button>
+          </div>
+          <label className="depthPosition">
+            Word size <span>{Math.round(selectedScale * 100)}%</span>
+            <input
+              aria-label="Depth word size"
+              type="range"
+              min={25}
+              max={300}
+              step={1}
+              value={Math.round(selectedScale * 100)}
+              onChange={(e) => scaleWord(e.target.valueAsNumber / 100)}
+            />
+          </label>
+          <small>
+            Drag a word or its corner in the preview.{" "}
+            {doc.protectWords !== false && doc.depthMode === "clear"
+              ? "Switch to overlap to move the word behind the speaker."
+              : "The speaker hides any letters underneath."}
+          </small>
+        </div>
+      )}
       {(doc.template.mode === "split" || doc.mix?.behind) && (
         <div className="depthCard">
           <strong>{doc.template.name}</strong>
-          {d?.mask && (
-            <label className="depthPosition">
-              Anchor to speaker
-              <input
-                type="checkbox"
-                checked={doc.followHead ?? true}
-                onChange={(e) =>
-                  change({ ...doc, followHead: e.target.checked })
-                }
-              />
-            </label>
-          )}
           {doc.mix?.behind && (
             <label className="depthPosition">
               Separate headline
@@ -166,35 +297,6 @@ export function Depth({
                 }
               />
             </label>
-          )}
-          {doc.followHead !== false && doc.protectWords !== false && (
-            <label className="depthPosition">
-              Preferred height{" "}
-              <span>
-                {doc.depthOverlap === undefined
-                  ? "Auto"
-                  : doc.depthOverlap + "%"}
-              </span>
-              <input
-                type="range"
-                min="0"
-                max="100"
-                value={
-                  doc.depthOverlap ?? tracks[doc.template.id]?.overlap ?? 60
-                }
-                onChange={(e) =>
-                  change({ ...doc, depthOverlap: Number(e.target.value) })
-                }
-              />
-              <small>
-                Move the headline up or down within the clear background.
-              </small>
-            </label>
-          )}
-          {doc.depthOverlap !== undefined && (
-            <button onClick={() => change({ ...doc, depthOverlap: undefined })}>
-              Reset automatic height
-            </button>
           )}
           {(["Headline", "Captions"] as const).map((label, i) => {
             const y = i
@@ -239,32 +341,6 @@ export function Depth({
         </div>
       )}
       <div className="depthCard">
-        <header>
-          <ScanFace size={23} /> Behind person
-          <button
-            type="button"
-            role="switch"
-            aria-label="Behind person"
-            aria-checked={!!doc.depth}
-            disabled={!doc.depth && !d?.mask}
-            onClick={() => change({ ...doc, depth: !doc.depth })}
-          >
-            <span />
-          </button>
-        </header>
-        <label className="depthPosition">
-          Auto-fit depth text
-          <input
-            type="checkbox"
-            checked={doc.protectWords ?? true}
-            onChange={(e) => change({ ...doc, protectWords: e.target.checked })}
-          />
-        </label>
-        <small>
-          {doc.protectWords === false
-            ? "Use saved positions with the moving person mask."
-            : "Fit each word into clear background space for the entire phrase. The speaker stays in front."}
-        </small>
         {(references.has(doc.template.id) ||
           doc.template.depthEffect.enabled) &&
           doc.overlays?.some(defaultTitle) && (

@@ -32,8 +32,8 @@ test("reference shelves have searchable unique ids, distinct specifications and 
     ]),
   );
   expect(sizes).toEqual({
-    Moonshot: 373,
-    Captions: 14,
+    Moonshot: 411,
+    Captions: 81,
     Whitestair: 73,
     Reel: 3,
   });

@@ -1,4 +1,5 @@
 import { maskFor } from "../../packages/services/masks";
+import { requiresMask } from "../../packages/composition/library";
 import type { Express } from "express";
 import { z } from "zod";
 import { randomUUID } from "node:crypto";
@@ -65,13 +66,13 @@ export function exportRoutes(app: Express) {
         );
       return;
     }
-    const mask = doc.depth
+    const mask = requiresMask(doc)
       ? await maskFor(owner, p.hash!, doc.maskProvider)
       : null;
     ensure(
-      !doc.depth || mask?.state === "succeeded",
+      !requiresMask(doc) || mask?.state === "succeeded",
       409,
-      "Create a person mask or turn off depth before exporting.",
+      "Create a person mask in Depth or remove effects that use the speaker before exporting.",
     );
     const job: Job = {
       maskJob: mask?._id,

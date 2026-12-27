@@ -1,3 +1,4 @@
+import { streamVideo } from "./streamVideo";
 import express, { type Express } from "express";
 import { z } from "zod";
 import { pipeline } from "node:stream/promises";
@@ -92,47 +93,11 @@ export function editorRoutes(app: Express) {
       state: "ready",
     });
     ensure(p?.source, 404, "Source video unavailable");
-    const ranges = req.range(p.size);
-    if (
-      ranges !== undefined &&
-      (typeof ranges === "number" ||
-        ranges.type !== "bytes" ||
-        ranges.length !== 1)
-    ) {
-      res
-        .set("Content-Range", "bytes */" + p.size)
-        .status(416)
-        .end();
-      return;
-    }
-    const range = ranges?.[0];
-    res.type(p.type).set({
-      "Accept-Ranges": "bytes",
-      "Content-Length": String(range ? range.end - range.start + 1 : p.size),
+    await streamVideo(req, res, {
+      source: p.source,
+      size: p.size,
+      type: p.type,
     });
-    if (range)
-      res
-        .status(206)
-        .set(
-          "Content-Range",
-          "bytes " + range.start + "-" + range.end + "/" + p.size,
-        );
-    if (req.method === "HEAD") {
-      res.end();
-      return;
-    }
-    try {
-      await pipeline(await download(p.source, range), res);
-    } catch (e) {
-      // A player cancels outstanding range requests when seeking.
-      if (
-        !res.destroyed ||
-        !["ERR_STREAM_PREMATURE_CLOSE", "ERR_STREAM_UNABLE_TO_PIPE"].includes(
-          (e as NodeJS.ErrnoException).code ?? "",
-        )
-      )
-        throw e;
-    }
   });
   const path = "/api/projects/:id/editor";
   app.get(path, async (req, res) => {

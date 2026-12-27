@@ -10,7 +10,7 @@ export function lookup(owner: string, sourceHash: string, provider: Provider) {
     maskKey:
       (provider === "veed"
         ? "veed-direct-vp9-refined-768-30-v1-"
-        : "modnet-512-30-v1-") + sourceHash,
+        : "modnet-736-30-v7-") + sourceHash,
   };
 }
 export function active(owner: string, hash: string, provider: Provider) {

@@ -46,6 +46,31 @@ export function applyDepthPreset(doc: CaptionDocument): CaptionDocument {
   };
 }
 
+// A switch on a plain caption style must have a visible effect too.
+// Keep any existing layer selection, including explicit front-only edits.
+export function enableDepth(doc: CaptionDocument): CaptionDocument {
+  const enabled = { ...doc, depth: true };
+  if (doc.template.depthEffect.enabled) return applyDepthPreset(enabled);
+  if (
+    doc.words.some(
+      (w) => (w.styleOverride?.layer ?? w.mixStyle?.layer) === "behind",
+    ) ||
+    doc.overlays?.some((o) => o.styleOverride?.layer === "behind")
+  )
+    return enabled;
+  const focus = new Set(
+    cues(doc.words, doc.template).map((g) => g.focus || g.lines[0][0].id),
+  );
+  return {
+    ...enabled,
+    words: doc.words.map((w) =>
+      focus.has(w.id) && !w.styleOverride?.layer
+        ? { ...w, mixStyle: { ...w.mixStyle, layer: "behind" as const } }
+        : w,
+    ),
+  };
+}
+
 // Older projects created depth titles as ordinary centered text overlays.
 // Edited positions and keyframes must continue to follow the user's track.
 export function defaultTitle(o: import("../templates").Overlay) {

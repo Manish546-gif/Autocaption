@@ -1,4 +1,5 @@
 import { bundle } from "@remotion/bundler";
+import { requiresMask } from "../../../packages/composition/library";
 import {
   renderMedia,
   selectComposition,
@@ -50,6 +51,18 @@ export async function movie(
 ) {
   const app = express();
   const route = "/" + randomUUID() + ".mp4";
+  for (const cue of doc.mediaCues ?? []) {
+    const file = cue.file;
+    if (!/^(bg|motion|tile)-[a-z0-9-]+\.(mp4|jpg|webp)$/.test(file))
+      throw Error("Invalid library media");
+    const asset = resolve(".local/studio-library", file);
+    if (!existsSync(asset)) throw Error("Missing local media: " + cue.label);
+    app.get(route + "/library/" + file, (_, res) => {
+      res
+        .set("Access-Control-Allow-Origin", "*")
+        .sendFile(asset, { dotfiles: "allow" });
+    });
+  }
   app.get(route, (_, res) => {
     res
       .set("Access-Control-Allow-Origin", "*")
@@ -82,6 +95,7 @@ export async function movie(
       process.env.RENDER_BROWSER || (existsSync(chrome) ? chrome : undefined);
     const inputProps = {
       src: "http://127.0.0.1:" + addr.port + route,
+      libraryUrl: "http://127.0.0.1:" + addr.port + route + "/library/",
       ...(mask
         ? {
             mask: {
@@ -106,6 +120,8 @@ export async function movie(
       ...options,
       composition,
       codec: "h264",
+      // Avoid ambiguous full-range playback on browsers that assume limited range.
+      colorSpace: "bt709",
       audioCodec: "aac",
       scale: spec.size / 1080,
       frameRange: [spec.start, spec.end - 1],
@@ -159,7 +175,7 @@ export async function processRender(id: string) {
     const doc = await snapshot(j.project, j.owner, j.output, j.baseTemplate);
     await bounded(await download(p.source), file, p.size);
     let mask;
-    if (doc.depth) {
+    if (requiresMask(doc)) {
       const m = await db.jobs.findOne({
         _id: j.maskJob,
         kind: "segment",

@@ -1,3 +1,4 @@
+import { streamVideo } from "./streamVideo";
 import { r2Status } from "../../packages/infrastructure/r2";
 import type { Express } from "express";
 import { pipeline } from "node:stream/promises";
@@ -101,6 +102,13 @@ export function depthRoutes(app: Express) {
         m && result?.state === "succeeded"
           ? {
               url: "/api/projects/" + project + "/depth/" + result._id + "/",
+              previewUrl: m.previewBytes
+                ? "/api/projects/" +
+                  project +
+                  "/depth/" +
+                  result._id +
+                  "/preview"
+                : undefined,
               headroom: m.headroom,
               width: m.width,
               height: m.height,
@@ -113,21 +121,30 @@ export function depthRoutes(app: Express) {
     const owner = res.locals.user._id,
       hash = await source(req.params.id, owner);
     const j = await db.jobs.findOne({
-        _id: z.uuid().parse(req.params.job),
-        owner,
-        sourceHash: hash,
-        kind: "segment",
-      }),
-      i = z.coerce.number().int().nonnegative().parse(req.params.index);
+      _id: z.uuid().parse(req.params.job),
+      owner,
+      sourceHash: hash,
+      kind: "segment",
+    });
     ensure(
       j?.state === "succeeded" &&
         j._id === req.params.job &&
         j.asset &&
-        j.matte &&
-        i < j.matte.offsets.length - 1,
+        j.matte,
       404,
       "Mask unavailable",
     );
+    if (req.params.index === "preview") {
+      ensure(j.matte.previewBytes, 404, "Depth preview unavailable");
+      res.set("Cache-Control", "private, max-age=300");
+      return streamVideo(req, res, {
+        source: j.asset + "-preview",
+        type: "video/mp4",
+        size: j.matte.previewBytes,
+      });
+    }
+    const i = z.coerce.number().int().nonnegative().parse(req.params.index);
+    ensure(i < j.matte.offsets.length - 1, 404, "Mask unavailable");
     const start = j.matte.offsets[i],
       end = j.matte.offsets[i + 1] - 1;
     res.type("png").set({

@@ -1,0 +1,85 @@
+import type { Study } from "./studies";
+// Caption portions of the supplied promo edits. Position is percent of height.
+// Video cuts, actors, brand logos and sample wording are not part of a title.
+type Treatment =
+  "label" | "capsule" | "plain" | "halo" | "rule" | "loop" | "badge" | "line";
+type Sample = [
+  name: string,
+  face: Study[3],
+  size: number,
+  fill: string,
+  accent: string,
+  y: number,
+  count: number,
+  format: Study[7],
+  entry: Study[8],
+  milliseconds: number,
+  panel: Treatment,
+  uppercase: boolean,
+  left?: boolean,
+];
+// prettier-ignore
+const samples:Sample[]=[
+["After Hours","Libre Baskerville",83,"E4DFDC","FFFFFF",49,1,"cut","blur-in",260,"line",true],
+["Social Glow","Montserrat",88,"FFFFFF","FFB3E2",80,3,"build","pop",133,"halo",true],
+["Retro Pop","Poppins",72,"FFC935","FFDC34",74,3,"build","bounce",167,"plain",false],
+["Spring","Montserrat",95,"FFFFFF","FFDC65",59,3,"duo","horizontal-spring",310,"plain",false],
+["Sweep","Poppins",72,"FFFFFF","FFF080",68,4,"wipe","fade",130,"plain",false],
+["Yellow Box","Montserrat",76,"FFFFFF","FFE20F",78,4,"box","scale-in",100,"plain",true],
+["Yellow Word","Poppins",75,"FFFFFF","FDD916",76,4,"follow","fade",67,"plain",false],
+["Align Mix","Inter",64,"161317","FFFFFF",72,3,"build","slide-side",167,"rule",true],
+["Archive Mix","Bebas Neue",104,"FFFFFF","FFFFFF",69,3,"duo","slide-up",167,"plain",true,true],
+["Bloom Mix","Inter Tight",72,"FFFFFF","F4ECDB",76,4,"phrase","fade",167,"plain",false],
+["Blueprint Mix","Oswald",61,"FFFFFF","ADC6FF",13,5,"build","typewriter",233,"line",true],
+["Chalk Mix","Caveat",92,"FFFAE9","FFFFFF",21,3,"phrase","draw",367,"loop",false],
+["Elevate Mix","Great Vibes",155,"FFFEFA","FFFDF6",18,1,"cut","blur-in",300,"loop",false],
+["Paper Mix","Roboto Mono",64,"282014","E9D9B9",16,4,"build","typewriter",233,"label",true],
+["Paste Up Mix","Oswald",79,"16100C","FFF04A",16,4,"build","slide-side",134,"label",true],
+["Sketch Mix","Montserrat",98,"FFFFFF","FFFEFC",55,2,"phrase","scale-in",200,"loop",true],
+["Stack Mix","Poppins",83,"FFFFFF","FE522C",70,3,"phrase","bounce",167,"badge",false],
+["Vinyl Mix","Inter Tight",69,"131211","DD4225",77,4,"follow","slide-up",100,"rule",false],
+["Zine Mix","Archivo Black",104,"271910","25190C",19,1,"cut","slam",133,"plain",true],
+["Education Student Result","Inter",55,"171314","FFD828",73,5,"build","scale-in",167,"label",true],
+["Fitness Challenge Days","Inter",57,"171917","F4D82B",40,4,"phrase","slide-side",167,"capsule",true],
+["Fitness Class Hype","Archivo Black",55,"160F03","FFDA14",50,3,"phrase","pop",134,"capsule",true],
+["Fitness Gym Promo","Archivo Black",61,"121106","FFDA08",51,4,"build","slide-up",133,"label",true],
+["Fitness Pr Reveal","Oswald",66,"171408","FFDC24",51,4,"phrase","slam",133,"label",true],
+["Fitness Trainer Spotlight","Montserrat",54,"130F05","FFD90C",70,4,"build","scale-in",134,"capsule",true],
+["Fitness Transformation","Anton",113,"FFFFFF","FFCB00",80,2,"follow","scale-in",167,"plain",true],
+["Fitness Workout Montage","Montserrat",55,"130F04","FFDA08",51,3,"phrase","bounce",167,"capsule",true],
+["Food Menu Promo","Archivo Black",59,"0D0B01","FFDE12",51,3,"duo","pop",166,"label",true],
+["Meet The Crew","Anton",91,"FFFFFF","F0A477",50,2,"build","slide-side",200,"line",true,true],
+["Mini Lesson","Inter",58,"151104","FFDD22",51,3,"duo","scale-in",167,"label",true],
+["Product Launch Promo","Archivo Black",58,"100D09","FFDA00",50,3,"duo","slide-up",133,"label",true],
+["Quick Answer","Inter",60,"161719","FFFFFF",18,4,"build","typewriter",267,"rule",false],
+["Real Estate Agent Walkthrough","Montserrat",54,"0F1008","FFDA19",72,4,"phrase","fade",166,"capsule",true],
+["Real Estate Listing Tour","Archivo Black",53,"11100A","FFDA08",50,4,"build","slide-side",167,"label",true],
+["Salon Before After","Inter",56,"15110A","FFDD14",50,3,"phrase","scale-in",200,"capsule",true],
+["Step By Step","Bebas Neue",82,"FFFFFF","FFFDF6",51,3,"build","slide-up",134,"plain",true],
+["Travel Itinerary","Montserrat",56,"140E03","FFDC1D",51,3,"phrase","bounce",200,"label",true],
+["What You Get","Archivo Black",58,"FFFFFF","FFFFFF",70,3,"duo","slide-up",167,"plain",true],
+];
+export const titleStudies: Study[] = samples.map(
+  ([name, font, size, ink, accent, , count, format, entry, ms]) => [
+    "Moonshot",
+    name,
+    "Promo titles",
+    font,
+    font,
+    ink,
+    accent,
+    format,
+    entry,
+    "clean",
+    count,
+    size,
+    ms,
+    "study",
+  ],
+);
+export const titleSettings = new Map(
+  samples.map(([name, , , , , y, , , , , panel, uppercase, left]) => [
+    name,
+    { y, panel, uppercase, left },
+  ]),
+);

@@ -1,4 +1,5 @@
 import { stat } from "node:fs/promises";
+import { once } from "node:events";
 import {
   publicVideoOrigin,
   veedPath,
@@ -90,6 +91,25 @@ export function createApp() {
         req.headers["content-type"]?.split(";")[0] === "application/json",
     }),
   );
+  if (local())
+    app.use(
+      "/studio-library",
+      async (req, res, next) => {
+        ensure(await who(req), 401, "Please sign in");
+        ensure(
+          /^\/(index\.json|[a-z0-9-]+\.(mp4|jpg|webp))$/.test(req.path),
+          404,
+          "Unknown asset",
+        );
+        res.set("Cache-Control", "private, max-age=3600");
+        next();
+      },
+      express.static(resolve(".local/studio-library"), {
+        index: false,
+        dotfiles: "deny",
+        fallthrough: false,
+      }),
+    );
   if (local() && publicVideoOrigin())
     app.get("/api/veed-input/:token.mp4", async (req, res) => {
       const file = veedPath(z.uuid().parse(req.params.token));
@@ -378,9 +398,11 @@ export async function start() {
     );
   }
   await connect();
-  return createApp().listen(
+  const server = createApp().listen(
     Number(process.env.PORT || 3000),
     local() ? "127.0.0.1" : "0.0.0.0",
-    () => console.log("Auto Caption Studio", origin()),
   );
+  await once(server, "listening");
+  console.log("Auto Caption Studio", origin());
+  return server;
 }

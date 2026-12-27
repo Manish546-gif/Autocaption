@@ -6,6 +6,8 @@ import { looks } from "./effects";
 import { resolveStyle, wordMotion } from "./resolve";
 import "@fontsource-variable/caveat/index.css";
 import { faces } from "../templates/fonts";
+import { createContext, useContext } from "react";
+export const FittedPlane = createContext(false);
 import "./fontImports";
 export function Word({
   directedInk,
@@ -63,6 +65,8 @@ export function Word({
     delete ink.filter;
     delete ink.translate;
     delete ink.scale;
+    delete ink.rotate;
+    delete ink.clipPath;
   }
   if (w.styleOverride?.colors?.text) {
     delete ink.color;
@@ -89,7 +93,15 @@ export function Word({
           endMs: s.study ? (cueEnd ?? w.endMs) : w.endMs,
         }
       : w;
-  const m = wordMotion(s, timed, ms);
+  // A fitted layer is measured first. Its editable translation and size are
+  // applied in stage coordinates after that fit, once per visible word.
+  const fitted = useContext(FittedPlane);
+  const manual = fitted && !hidden && w.styleOverride?.transform;
+  const m = wordMotion(
+    manual ? { ...s, transform: { ...s.transform, x: 0, y: 0, scale: 1 } } : s,
+    timed,
+    ms,
+  );
   const active = ms >= w.startMs && ms < w.endMs;
   const follow =
     s.mode === "follow" && !w.styleOverride?.look && !w.mixStyle?.look;
@@ -248,6 +260,11 @@ export function Word({
     <span
       data-glyph={w.id}
       data-word={hidden ? undefined : w.id}
+      data-depth-adjust={
+        manual
+          ? JSON.stringify([s.transform.x, s.transform.y, s.transform.scale])
+          : undefined
+      }
       aria-hidden={hidden || undefined}
       data-active={active || undefined}
       data-look={look}
@@ -310,6 +327,15 @@ export function Word({
           ? { scale: s.hero ? 1 : 0.89 }
           : {}),
         ...ink,
+        ...(manual
+          ? {
+              transform:
+                "var(--depth-adjust,translate(0px)) " +
+                (ink.transform && ink.transform !== "none"
+                  ? ink.transform
+                  : keyTransform(key) + m.transform),
+            }
+          : {}),
         ...(ink.opacity !== undefined
           ? {
               opacity: hidden

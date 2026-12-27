@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { expect, test, vi } from "vitest";
 import { maskTimeFilter } from "../apps/workers/src/matte";
 import {
+  cueCrown,
   clearRects,
   safeSlot,
   frameWindow,
@@ -95,6 +96,17 @@ test("a word spanning a sheet boundary includes the rising head but excludes the
   try {
     const available = (from: number, to: number) =>
       freeSpace(sheets, from, to, 1, 1);
+    // The same cue must have a fixed anchor across the 299/300 sheet boundary.
+    // Frame 307 is a new shot and must not affect the title.
+    expect(cueCrown(sheets, 272, 306, 1, 1)).toEqual({
+      x: 0.5,
+      y: 60 / height,
+    });
+    expect(cueCrown(sheets, 300, 306, 1, 1)).toEqual({
+      x: 0.5,
+      y: 18 / height,
+    });
+    expect(cueCrown(sheets, 300, 305, 1, 1)).toBeUndefined();
     const shared = available(272, 306);
     expect(Math.max(...shared.map((box) => box.y + box.h))).toBe(18 / height);
     const slot = safeSlot(shared, 0.8, 0.18, 0.24)!;

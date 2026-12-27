@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import type { Resolved } from "./resolve";
 import type { entries } from "./effects";
 import { references } from "../templates/references";
+import { titleSettings } from "../templates/motionTitles";
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 function contrast(hex: string) {
@@ -36,6 +37,100 @@ export function studyInk(
   const soft = {
     textShadow: "0 .035em .065em #100c1f9e,0 .08em .2em #05000e62",
   };
+  if (r.category === "Promo titles") {
+    const settings = titleSettings.get(r.name)!;
+    switch (settings.panel) {
+      case "rule":
+        return {
+          textShadow: "none",
+          color: r.format === "follow" ? color : s.colors.text,
+        };
+      case "badge":
+      case "label":
+      case "capsule":
+        return {
+          textShadow: "none",
+          color: s.colors.text,
+          letterSpacing: "-.025em",
+          fontWeight: 900,
+        };
+      case "halo":
+        return {
+          color: s.colors.text,
+          textShadow:
+            "0 0 .12em " + a + ",0 0 .35em " + a + ",0 .06em .08em #593452",
+          WebkitTextStroke: ".015em " + a,
+        };
+      case "line":
+        return { ...soft, letterSpacing: ".09em" };
+      case "loop":
+        return { ...soft, color: s.colors.text };
+      case "plain":
+        if (r.name === "Zine Mix")
+          return { color: s.colors.text, rotate: "-3deg", textShadow: "none" };
+    }
+  }
+  if (r.category === "Caption styles") {
+    if (r.name === "Drive")
+      return { ...soft, letterSpacing: ".34em", fontWeight: 600 };
+    if (r.name === "Glow")
+      return {
+        WebkitTextStroke: ".036em #ff9fdf",
+        color: "#240421",
+        textShadow: "0 0 .31em #ff31af",
+      };
+    if (r.name === "Closed Cap")
+      return {
+        fontWeight: 400,
+        letterSpacing: ".03em",
+        background: "#101010",
+        padding: ".05em",
+      };
+    if (r.name === "Minima" || r.name === "Flair")
+      return { ...soft, letterSpacing: "-.065em" };
+    if (r.name === "Daily Mail")
+      return {
+        WebkitTextStroke: ".08em #1600ce",
+        paintOrder: "stroke fill",
+        color,
+      };
+    if (r.name === "Eclipse" || r.name.startsWith("Energy"))
+      return { textShadow: "none", color, letterSpacing: ".01em" };
+    if (r.name === "Doodle")
+      return {
+        color,
+        WebkitTextStroke: ".035em #f37976",
+        paintOrder: "stroke fill",
+      };
+    if (r.name === "Neon" || r.name === "Mizar")
+      return {
+        textShadow:
+          "0 0 .14em currentColor,0 0 .38em " +
+          (r.name === "Mizar" ? "#8926ff" : "#ff48b8"),
+        color,
+      };
+    if (r.format === "box") {
+      const vitamin = r.name.startsWith("Vitamin"),
+        green = ["Sirius", "Alcyone", "Cygnus A", "Pollux"].includes(r.name);
+      return {
+        ...soft,
+        color: active
+          ? "#ffffff"
+          : green && fraction > 0.4 && fraction < 0.8
+            ? "#65ff00"
+            : s.colors.text,
+        background: !active
+          ? "transparent"
+          : vitamin
+            ? "linear-gradient(120deg," + a + ",#ffc848)"
+            : r.name === "Recess"
+              ? "linear-gradient(125deg,#c9fa47,#9988ff)"
+              : "linear-gradient(140deg," + a + ",#210341 50%," + a + ")",
+        padding: ".035em .095em",
+        borderRadius: vitamin ? 0 : ".21em",
+      };
+    }
+  }
   const block: CSSProperties = {
     padding: ".045em .17em",
     borderRadius: ".07em",
@@ -341,6 +436,71 @@ export function animatedGlyphs(
 }
 export function panelInk(id: string): CSSProperties {
   const r = references.get(id);
+  if (r?.category === "Promo titles") {
+    const { panel } = titleSettings.get(r.name)!;
+    if (panel === "loop")
+      return {
+        border: ".016em solid #fff",
+        borderRadius: "50%",
+        padding: ".12em .72em",
+        rotate: "-5deg",
+        boxShadow: "0 .035em 0 #ffffffa3",
+      };
+    if (["rule", "badge", "label", "capsule"].includes(panel))
+      return {
+        background: panel === "rule" ? "#fff" : r.accent,
+        borderRadius:
+          panel === "capsule" ? "4em" : panel === "rule" ? ".22em" : ".09em",
+        padding: panel === "capsule" ? ".3em .94em" : ".18em .42em",
+        boxShadow: "0 .035em .16em #14110a29",
+        rotate:
+          r.name === "Paper Mix"
+            ? "-3deg"
+            : r.name === "Paste Up Mix"
+              ? "-1deg"
+              : undefined,
+      };
+  }
+  if (r?.category === "Caption styles") {
+    const plates: Record<string, string> = {
+      "Cartwheel Black": "#101010",
+      "Cartwheel Purple": "#431e76",
+      Energy: "#eae5e9",
+      "Energy II": "#eae5e9",
+      Eclipse: "#191328",
+      Betelgeuse: "#fff",
+      Freshly: "#324045",
+      Runway: "#000",
+      "Orbitar Black": "#000",
+      Thuban: "#fff400",
+      Linear: "#fff",
+      "Arion Pink": "#de2858",
+      Castor: "#7406ff",
+      Andromeda: "#030303",
+      Zodiac: "#141925",
+    };
+    const tilt = [
+      "Acamar",
+      "Sirius",
+      "Mizar",
+      "Alcyone",
+      "Runway",
+      "Thuban",
+      "Cygnus A",
+    ].includes(r.name);
+    if (plates[r.name] || tilt)
+      return {
+        background: plates[r.name],
+        padding: plates[r.name] ? ".15em .32em" : 0,
+        borderRadius:
+          r.name === "Freshly"
+            ? "2em"
+            : /Cartwheel|Orbitar|Arion/.test(r.name)
+              ? ".3em"
+              : 0,
+        rotate: tilt ? "8deg" : undefined,
+      };
+  }
   if (!r || !["notice", "chat", "reply"].includes(r.finish)) return {};
   const left = r.finish === "reply";
   return {

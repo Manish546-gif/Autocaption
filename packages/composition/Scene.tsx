@@ -1,5 +1,13 @@
-import { frameAt, frameWindow, sheetOf, sheetPosition } from "./safeDepth";
+import {
+  settleVideoSeek,
+  frameAt,
+  frameWindow,
+  sheetOf,
+  sheetPosition,
+} from "./safeDepth";
+import { previewPlate } from "./previewPlate";
 import { tracks } from "../templates/placement";
+import { depthProfiles } from "../templates/depthProfiles";
 import { directCue, type Direction } from "./directed";
 import { Graphic, backdropStyle } from "./Graphic";
 import { faces } from "../templates/fonts";
@@ -15,6 +23,12 @@ import {
   withoutRepeatedTitle,
 } from "./depth";
 import { videoStyle } from "./videoEffects";
+import { StoryLayer, PaperBackground } from "./StoryLayer";
+import { storyDetails, type StoryEvent } from "./story";
+import { MoonLayer } from "./MoonLayer";
+import { LibraryMedia } from "./LibraryMedia";
+import { sourceFrame, requiresMask } from "./library";
+import { Freeze } from "remotion";
 import { sampleKey, keyTransform } from "./keys";
 import {
   memo,
@@ -40,7 +54,7 @@ import "@fontsource/anton/latin-400.css";
 import "@fontsource/poppins/latin-800.css";
 import "@fontsource-variable/noto-sans-devanagari/index.css";
 
-import { Word } from "./Word";
+import { FittedPlane, Word } from "./Word";
 export { weight } from "../templates/fonts";
 export function CaptionLayer(props: {
   plane?: "behind" | "front";
@@ -57,7 +71,7 @@ export function CaptionLayer(props: {
 }) {
   const { template: t, groups, ms } = props;
   const study = references.get(t.id);
-  if (study && tracks[t.id]) {
+  if (study && (tracks[t.id] || depthProfiles[t.id])) {
     const cue = cueAt(groups, ms);
     if (!cue) return null;
     return (
@@ -427,6 +441,8 @@ function TextBlock({
       data-depth-lead={depthLead || undefined}
       data-depth-title={depthTitle || undefined}
       data-layer={direction?.id ?? t.id}
+      data-depth-y={direction?.targetY}
+      data-depth-span={direction?.span}
       data-role={direction?.role}
       style={{
         position: "absolute",
@@ -585,6 +601,7 @@ export type Mask = {
   url: string;
   /** Offline reviews can supply local object URLs for already decoded sheets. */
   sheets?: readonly string[];
+  previewUrl?: string;
   width: number;
   height: number;
   count: number;
@@ -593,11 +610,21 @@ export type Mask = {
 export type SceneProps = {
   /** Omit the media when compositing captions over a shared video plate. */
   src?: string;
+  libraryUrl?: string;
   document: CaptionDocument;
   mask?: Mask;
   onDecoderResume?: (frame: number) => void;
 };
+function paperWindow({ cue, at }: StoryEvent, camera: number) {
+  const time = (n: number) =>
+    cue.startMs +
+    (n * (cue.endMs - cue.startMs)) / storyDetails["Paste Up"].frames;
+  return at < 114
+    ? frameWindow(cue.startMs, time(106), camera)
+    : frameWindow(time(114), time(206), camera);
+}
 function MaskPlane({
+  occlude = false,
   protect = false,
   overlap,
   range,
@@ -607,6 +634,7 @@ function MaskPlane({
   children,
 }: {
   mask: Mask;
+  occlude?: boolean;
   protect?: boolean;
   overlap?: number;
   range?: { from: number; to: number };
@@ -658,14 +686,15 @@ function MaskPlane({
         start,
         end,
         overlap,
+        occlude,
       );
     };
     measure();
     for (const img of images.values()) img.addEventListener("load", measure);
     const observer = new ResizeObserver(measure);
-    el.querySelectorAll("[data-word],[data-overlay]").forEach((node) =>
-      observer.observe(node),
-    );
+    el.querySelectorAll(
+      "[data-word],[data-overlay],[data-track-title]",
+    ).forEach((node) => observer.observe(node));
     return () => {
       observer.disconnect();
       el.style.removeProperty("visibility");
@@ -678,6 +707,7 @@ function MaskPlane({
     start,
     end,
     protect,
+    occlude,
     overlap,
     mask.url,
     mask.sheets,
@@ -726,7 +756,7 @@ function MaskPlane({
           pointerEvents: "none",
         }}
       >
-        {children}
+        <FittedPlane.Provider value={protect}>{children}</FittedPlane.Provider>
       </AbsoluteFill>
     </>
   );
@@ -752,7 +782,12 @@ export function autoHeadroom(
 // Use one frame number for the text, the mask and the placement interval.
 // The player timeline can lead decoded VFR video under load. A callback is
 // emitted for each presented source frame, sometimes twice per mask sample.
-function videoClock(onDecoderResume?: (frame: number) => void) {
+function videoClock(
+  last: number,
+  locked: boolean,
+  onDecoderResume?: (frame: number) => void,
+) {
+  const plate = previewPlate(locked);
   let frame: number | null = null;
   let previous: { now: number; pts: number } | undefined;
   const listeners = new Set<() => void>();
@@ -762,6 +797,8 @@ function videoClock(onDecoderResume?: (frame: number) => void) {
     for (const notify of listeners) notify();
   }
   return {
+    buffers: plate.refs,
+    commit: plate.commit,
     subscribe(notify: () => void) {
       listeners.add(notify);
       return () => {
@@ -771,6 +808,7 @@ function videoClock(onDecoderResume?: (frame: number) => void) {
     sample: () => frame,
     reset: () => {
       previous = undefined;
+      plate.clear();
       set(null);
     },
     sync: (
@@ -784,7 +822,9 @@ function videoClock(onDecoderResume?: (frame: number) => void) {
         !source.paused &&
         !source.seeking
       ) {
-        set(frameAt(meta.mediaTime));
+        set(
+          plate.draw(source, meta.mediaTime, last) ?? frameAt(meta.mediaTime),
+        );
         // A decoder can stall without a "waiting" event even on a fully
         // buffered clip. Only re-anchor after an actual presentation gap.
         if (now !== undefined) {
@@ -803,10 +843,19 @@ function videoClock(onDecoderResume?: (frame: number) => void) {
 export function Scene(props: SceneProps) {
   const timeline = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
-  const track = props.document.depth ? props.mask?.url : undefined;
+  const track = requiresMask(props.document) ? props.mask?.url : undefined;
+  const video =
+    track && props.src && !getRemotionEnvironment().isRendering
+      ? (props.mask?.previewUrl ?? props.src)
+      : props.src;
+  const locked = !!(
+    track &&
+    props.mask?.previewUrl &&
+    video === props.mask.previewUrl
+  );
   const clock = useMemo(
-    () => videoClock(props.onDecoderResume),
-    [props.src, track, props.onDecoderResume],
+    () => videoClock(durationInFrames - 1, locked, props.onDecoderResume),
+    [durationInFrames, video, track, locked, props.onDecoderResume],
   );
   const sample = useSyncExternalStore(
     clock.subscribe,
@@ -817,10 +866,14 @@ export function Scene(props: SceneProps) {
   // the absolute composition frame. Range renders keep their source offset.
   // The last presented camera frame can round up past the final mask tile.
   const frame = Math.min(sample ?? timeline, durationInFrames - 1);
-  return <SceneFrame {...props} clock={clock} frame={frame} />;
+  useLayoutEffect(() => {
+    if (sample !== null) clock.commit(frame);
+  }, [clock, sample, frame]);
+  return <SceneFrame {...props} src={video} clock={clock} frame={frame} />;
 }
 const SceneFrame = memo(function SceneFrame({
   src,
+  libraryUrl,
   document,
   mask,
   clock,
@@ -832,6 +885,16 @@ const SceneFrame = memo(function SceneFrame({
     [document],
   );
   const fx = videoStyle(document.videoCues ?? [], (frame * 1000) / fps);
+  const camera = sourceFrame(fx.moon, frame, fps);
+  const source = useRef<HTMLDivElement>(null);
+  const redraw = useRef<((image: CanvasImageSource) => void) | null>(null);
+  const decoded = useMemo(
+    () => (image: CanvasImageSource) => redraw.current?.(image),
+    [],
+  );
+  const retimed = fx.moon.some((e) =>
+    ["Freeze", "Slow Motion", "Stuck Frame"].includes(e.name),
+  );
   const protectedDepth = !!(
     document.depth &&
     mask &&
@@ -896,6 +959,12 @@ const SceneFrame = memo(function SceneFrame({
       )}
       {titles.map((o) => {
         const automatic = protectedDepth && defaultTitle(o);
+        const placedTitle =
+          protectedDepth &&
+          !automatic &&
+          plane === "behind" &&
+          o.kind === "text" &&
+          !o.graphic;
         if (plane && (o.styleOverride?.layer ?? "front") !== plane) return null;
         const ms = (frame * 1000) / fps;
         if (ms < o.startMs || ms >= o.endMs) return null;
@@ -903,7 +972,8 @@ const SceneFrame = memo(function SceneFrame({
         return (
           <div
             data-overlay={o.id}
-            data-track-title={automatic || undefined}
+            data-track-title={automatic || placedTitle || undefined}
+            data-user-title={placedTitle || undefined}
             key={o.id}
             style={{
               position: "absolute",
@@ -980,8 +1050,12 @@ const SceneFrame = memo(function SceneFrame({
             document.depth && mask && document.followHead !== false
               ? Math.max(
                   12,
-                  autoHeadroom(mask, anchorFrame, width, height) ??
-                    document.template.layout.position,
+                  autoHeadroom(
+                    mask,
+                    retimed ? camera : anchorFrame,
+                    width,
+                    height,
+                  ) ?? document.template.layout.position,
                 )
               : undefined
           }
@@ -996,49 +1070,149 @@ const SceneFrame = memo(function SceneFrame({
     </>
   );
   return (
-    <AbsoluteFill style={{ backgroundColor: src ? "black" : "transparent" }}>
+    <AbsoluteFill
+      style={{ background: fx.backing ?? (src ? "black" : "transparent") }}
+    >
       <AbsoluteFill style={fx.frame}>
         {src && (
-          <AbsoluteFill style={{ filter: fx.filter }}>
-            {getRemotionEnvironment().isRendering ? (
-              <OffthreadVideo
-                src={src}
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
-            ) : (
-              <Html5Video
-                // Let the player tolerate decoder startup jitter. Captions
-                // and the cutout follow the actual video frame together.
-                onVideoFrame={document.depth && mask ? clock.sync : undefined}
-                onPause={clock.reset}
-                onSeeking={clock.reset}
-                src={src}
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                pauseWhenBuffering
-              />
+          <AbsoluteFill ref={source} style={{ filter: fx.filter }}>
+            {retimed && (
+              <Freeze frame={camera}>
+                {getRemotionEnvironment().isRendering ? (
+                  <OffthreadVideo
+                    muted
+                    onVideoFrame={decoded}
+                    src={src}
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                    }}
+                  />
+                ) : (
+                  <Html5Video
+                    onSeeked={settleVideoSeek}
+                    muted
+                    src={src}
+                    pauseWhenBuffering
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                    }}
+                  />
+                )}
+              </Freeze>
             )}
+            <AbsoluteFill style={{ opacity: retimed ? 0 : 1 }}>
+              {getRemotionEnvironment().isRendering ? (
+                <OffthreadVideo
+                  onVideoFrame={retimed ? undefined : decoded}
+                  src={src}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                />
+              ) : (
+                <Html5Video
+                  // Let the player tolerate decoder startup jitter. Captions
+                  // and the cutout follow the actual video frame together.
+                  onVideoFrame={
+                    requiresMask(document) && mask ? clock.sync : undefined
+                  }
+                  onPause={clock.reset}
+                  onSeeking={clock.reset}
+                  onSeeked={settleVideoSeek}
+                  src={src}
+                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  pauseWhenBuffering
+                />
+              )}
+              {!getRemotionEnvironment().isRendering &&
+                mask &&
+                requiresMask(document) &&
+                clock.buffers.map((ref, i) => (
+                  <canvas
+                    ref={ref}
+                    key={i}
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      inset: 0,
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                      pointerEvents: "none",
+                    }}
+                  />
+                ))}
+            </AbsoluteFill>
           </AbsoluteFill>
+        )}
+        {mask && document.mediaCues?.some((v) => v.file.startsWith("bg-")) && (
+          <MaskPlane mask={mask} frame={camera}>
+            <LibraryMedia
+              items={document.mediaCues}
+              url={libraryUrl}
+              background
+            />
+          </MaskPlane>
+        )}
+        {fx.moon.length > 0 && (
+          <MoonLayer
+            events={fx.moon}
+            source={source}
+            redraw={redraw}
+            frame={camera}
+            mask={mask}
+          />
         )}
         {fx.layers.map((style, i) => (
           <AbsoluteFill key={i} style={{ pointerEvents: "none", ...style }} />
         ))}
-        {fx.flash > 0 && mask && document.depth && (
-          <MaskPlane mask={mask} frame={frame} invert>
+        {fx.flash > 0 && mask && (
+          <MaskPlane mask={mask} frame={camera} invert>
             <AbsoluteFill style={{ background: "#fff", opacity: fx.flash }} />
           </MaskPlane>
         )}
+        <LibraryMedia items={document.mediaCues} url={libraryUrl} />
+        {fx.stories.map((event, i) => (
+          <div
+            key={i + event.name}
+            style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
+          >
+            {event.name === "Paste Up" && mask && event.at < 214 && (
+              <MaskPlane
+                frame={camera}
+                mask={mask}
+                protect={document.protectWords !== false}
+                range={
+                  retimed
+                    ? { from: camera, to: camera }
+                    : paperWindow(event, camera)
+                }
+              >
+                <PaperBackground event={event} />
+              </MaskPlane>
+            )}
+            <StoryLayer event={event} src={src} />
+          </div>
+        ))}
         {document.depth && mask ? (
           <>
             <MaskPlane
               mask={mask}
+              occlude={document.depthMode !== "clear"}
               overlap={
                 autoAnchor
                   ? (document.depthOverlap ??
-                    (mixed ? undefined : tracks[document.template.id]?.overlap))
+                    (document.depthMode !== "clear"
+                      ? 46
+                      : mixed
+                        ? undefined
+                        : tracks[document.template.id]?.overlap))
                   : -1
               }
-              frame={frame}
-              range={range}
+              frame={camera}
+              range={retimed ? { from: camera, to: camera } : range}
               protect={document.protectWords !== false}
             >
               {plane("behind")}

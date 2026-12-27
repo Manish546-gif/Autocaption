@@ -55,7 +55,7 @@ import { effectNames, videoStyle } from "../packages/composition/videoEffects";
 import { estateSlots } from "../packages/composition/depth";
 test("all video treatments are bounded to the saved cue", () => {
   const words = [{ id: randomUUID(), text: "Sample", startMs: 0, endMs: 1000 }];
-  expect(new Set(effectNames).size).toBe(25);
+  expect(new Set(effectNames).size).toBe(78);
   for (const name of effectNames) {
     const videoCues = [{ name, startMs: 100, endMs: 500, strength: 80 }];
     expect(

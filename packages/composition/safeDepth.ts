@@ -5,6 +5,27 @@ export const sheetOf = (frame: number, count: number) =>
 export function frameAt(seconds: number) {
   return Math.max(0, Math.round(seconds * maskFps));
 }
+// Chromium stores currentTime in integer microseconds. A seek to 50/30
+// truncates to 1.666666, but the corresponding PTS rounds to 1.666667.
+// Nudge only that sub-microsecond boundary, never advance a whole frame.
+export function correctedSeekTime(seconds: number) {
+  const us = seconds * 1_000_000;
+  const pts = (frameAt(seconds) * 1_000_000) / maskFps;
+  return pts - us > 0.5 && pts - us < 1
+    ? (Math.ceil(pts) + 1) / 1_000_000
+    : undefined;
+}
+
+export function settleVideoSeek({
+  currentTarget: video,
+}: {
+  currentTarget: HTMLVideoElement;
+}) {
+  if (!video.paused || video.seeking) return;
+  const target = correctedSeekTime(video.currentTime);
+  if (target !== undefined && target < video.duration)
+    video.currentTime = target;
+}
 export function sheetPosition(
   frame: number,
   width: number,
@@ -66,12 +87,14 @@ export function safeSlot(
   height: number,
   targetY: number,
   targetX = 0.5,
+  manual = false,
+  authored = false,
 ) {
   let best: Rect | undefined,
     score = -Infinity;
   for (const box of boxes) {
-    const mx = 0.02,
-      my = 0.013;
+    const mx = manual ? 0.01 : 0.02,
+      my = manual ? 0.008 : 0.013;
     const availableW = box.w - 2 * mx,
       availableH = box.h - 2 * my;
     const scale = Math.min(1, availableW / width, availableH / height);
@@ -80,8 +103,16 @@ export function safeSlot(
       h = height * scale;
     const x = clamp(targetX, box.x + mx + w / 2, box.x + box.w - mx - w / 2);
     const y = clamp(targetY, box.y + my + h / 2, box.y + box.h - my - h / 2);
-    const value =
-      scale - 0.48 * Math.abs(targetY - y) - 0.22 * Math.abs(targetX - x);
+    const value = manual
+      ? 0.5 * scale -
+        Math.max(0, 0.5 - scale) * 2 -
+        2.5 * Math.hypot(targetX - x, (targetY - y) * 1.4)
+      : authored
+        ? scale -
+          Math.max(0, 0.6 - scale) * 2 -
+          1.16 * Math.abs(targetY - y) -
+          0.39 * Math.abs(targetX - x)
+        : scale - 0.48 * Math.abs(targetY - y) - 0.22 * Math.abs(targetX - x);
     if (value > score) {
       score = value;
       best = { x, y, w, h };
@@ -128,6 +159,81 @@ function sheetData(img: HTMLImageElement, rx: number, ry: number) {
   const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
   pixels.set(img, { key, data });
   return data;
+}
+// Measure in the same crop as the compositor. A connected run rejects
+// isolated hair noise. Use the median over the cue, never a moving anchor.
+export function crownOf(alpha: Uint8ClampedArray, tile: number) {
+  const offset = (Math.floor(tile / 6) * H * 6 + (tile % 6)) * W * 4 + 3;
+  for (let y = 0; y < H; y++) {
+    let run = 0,
+      longest = 0,
+      center = 0;
+    let p = offset + y * W * 6 * 4;
+    for (let x = 0; x < W; x++, p += 4) {
+      run = alpha[p] < 128 ? run + 1 : 0;
+      if (run > longest) {
+        longest = run;
+        center = x + 1 - run / 2;
+      }
+    }
+    if (longest >= 4) return { x: center / W, y: y / H };
+  }
+}
+export function cueCrown(
+  images: Map<number, HTMLImageElement>,
+  from: number,
+  to: number,
+  rx: number,
+  ry: number,
+) {
+  const xs: number[] = [],
+    ys: number[] = [];
+  for (let i = Math.floor(from / 30); i <= Math.floor(to / 30); i++) {
+    const sheet = images.get(i);
+    if (!sheet?.naturalWidth) continue;
+    const alpha = sheetData(sheet, rx, ry);
+    for (let f = Math.max(from, 30 * i); f <= Math.min(to, 30 * i + 29); f++) {
+      const pt = crownOf(alpha, f % 30);
+      if (pt) {
+        xs.push(pt.x);
+        ys.push(pt.y);
+      }
+    }
+  }
+  const median = (a: number[]) =>
+    a.sort((a, b) => a - b)[Math.floor(a.length / 2)];
+  if (ys.length) return { x: median(xs), y: median(ys) };
+}
+// A vertical title belongs on the flank, not above the head. Sample
+// several rows and timestamps so an outstretched hand cannot steer it.
+export function cueLeftEdge(
+  images: Map<number, HTMLImageElement>,
+  from: number,
+  to: number,
+  rx: number,
+  ry: number,
+  center: number,
+) {
+  const edges: number[] = [];
+  for (let f = from; f <= to; f += 2) {
+    const sheet = images.get(Math.floor(f / 30));
+    if (!sheet?.naturalWidth) continue;
+    const alpha = sheetData(sheet, rx, ry);
+    const tile = f % 30;
+    for (let j = -6; j <= 6; j += 3) {
+      const y = clamp(Math.round(center * H) + j, 0, H - 1);
+      let p = ((Math.floor(tile / 6) * H + y) * W * 6 + (tile % 6) * W) * 4 + 3;
+      let run = 0;
+      for (let x = 0; x < W; x++, p += 4) {
+        run = alpha[p] < 128 ? run + 1 : 0;
+        if (run === 6) {
+          edges.push((x - 5) / W);
+          break;
+        }
+      }
+    }
+  }
+  return edges.sort((a, b) => a - b)[Math.floor(edges.length / 2)];
 }
 const ranges = new Map<string, Rect[]>();
 export function freeSpace(

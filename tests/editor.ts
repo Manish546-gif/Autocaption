@@ -159,9 +159,39 @@ async function main() {
       ).status(),
     ).toBe(404);
 
+    const dragFixture = process.env.TEST_DRAG_FIXTURE;
+    if (dragFixture) {
+      const fixture = JSON.parse(readFileSync(dragFixture, "utf8"));
+      const source = fixture.items.find(
+        (v: { id: string }) =>
+          v.id === (process.env.DRAG_STYLE ?? "whitestair-estate"),
+      );
+      const response = await page.request.put(origin + url + "/editor", {
+        headers: { origin },
+        data: { ...save, document: source.doc },
+      });
+      expect(response.status()).toBe(200);
+      await page.route("**/depth?provider=*", (r) =>
+        r.fulfill({
+          json: {
+            state: "succeeded",
+            mask: { ...fixture.mask, url: "/fixture-mask/" },
+          },
+        }),
+      );
+      await page.route("**/fixture-mask/*", (r) =>
+        r.fulfill({
+          contentType: "image/png",
+          path: join(
+            process.env.TEST_MASK_DIR!,
+            String(Number(r.request().url().split("/").at(-1))),
+          ),
+        }),
+      );
+    }
     await button("Refresh").click();
     await button("Open editor").click();
-    const layer = page.locator(".screen [data-layer]");
+    const layer = page.locator(".screen [data-layer]").first();
     await layer.waitFor();
     await page.waitForFunction(
       () => document.querySelector("video")!.readyState >= 2,
@@ -175,6 +205,144 @@ async function main() {
       path: ".local/editor.png",
       animations: "disabled",
     });
+    if (dragFixture && process.env.TEST_ALL_GESTURES) {
+      const { depthGestures } = await import("./depthGestures");
+      await depthGestures(page, dragFixture, url, origin);
+      await second.close();
+      expect(errors).toEqual([]);
+      return;
+    }
+    if (dragFixture) {
+      await button("Depth").click();
+      await slider.fill("295");
+      const title = page
+        .locator(".screen [data-protected] [data-word]")
+        .first();
+      await title.waitFor({ timeout: 7000 });
+      await page.waitForTimeout(500);
+      const rect = async () => {
+        const r = (await title.boundingBox())!;
+        return {
+          x: r.x + r.width / 2,
+          y: r.y + r.height / 2,
+          w: r.width,
+          h: r.height,
+        };
+      };
+      const drag = async (x: number, y: number, dx: number, dy: number) => {
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        await page.mouse.move(x + dx, y + dy, { steps: 10 });
+        await page.mouse.up();
+        await page.waitForTimeout(420);
+      };
+      const before = await rect();
+      console.log(
+        "Selected",
+        await title.textContent(),
+        before,
+        await title.evaluate((el) => getComputedStyle(el).pointerEvents),
+      );
+      const offset =
+        before.x >
+        (await page.locator(".screen").boundingBox())!.x +
+          (await page.locator(".screen").boundingBox())!.width / 2
+          ? -60
+          : 60;
+      await drag(before.x, before.y, offset, 0);
+      const moved = await rect();
+      console.log("After drag", moved);
+      await drag(
+        moved.x + moved.w / 2 - 2,
+        moved.y + moved.h / 2 - 2,
+        -17,
+        -11,
+      );
+      const smaller = await rect();
+      console.log("After resize", smaller);
+      await button("Saved").waitFor({ timeout: 6000 });
+      const saved = (
+        await (await page.request.get(origin + url + "/editor")).json()
+      ).document;
+      writeFileSync(
+        ".local/drag-" + saved.template.id + ".json",
+        JSON.stringify(saved),
+      );
+      await page
+        .locator(".screen")
+        .screenshot({ path: ".local/drag-" + saved.template.id + ".png" });
+      expect((moved.x - before.x) * Math.sign(offset)).toBeGreaterThan(14);
+      expect(smaller.w).toBeLessThan(0.95 * moved.w);
+      const scaleControl = page.getByRole("slider", {
+        name: "Depth word size",
+      });
+      await expect(scaleControl).toBeVisible();
+      await scaleControl.fill("55");
+      await page.waitForTimeout(300);
+      expect((await rect()).w).toBeLessThan(smaller.w);
+      await button("Reset position & size").click();
+      await page.waitForTimeout(350);
+      const restored = await rect();
+      expect(Math.abs(restored.x - before.x)).toBeLessThan(2);
+      expect(Math.abs(restored.w - before.w)).toBeLessThan(2);
+      console.log("Reset", restored);
+      expect(errors).toEqual([]);
+      await second.close();
+      return;
+    }
+    if (process.env.TEST_LIBRARY) {
+      await button("Video FX").click();
+      await button("Whole video").click();
+      const shelf = page.locator(".archiveFx");
+      await expect(shelf).toBeVisible();
+      const category = page.getByLabel("Reference category"),
+        site = page.getByLabel("Reference site"),
+        search = page.getByLabel("Search references");
+      await site.selectOption("Moonshot");
+      await search.fill("Snow");
+      await button("Apply Moonshot Snow").click();
+      await expect(page.locator(".screen canvas").first()).toBeVisible();
+      await category.selectOption("caption");
+      await site.selectOption("Captions");
+      await search.fill("Medusa");
+      await button("Apply Captions Medusa").click();
+      await category.selectOption("motion");
+      await search.fill("Slide Carousel");
+      await button("Apply Whitestair Slide Carousel").click();
+      await expect(
+        page.locator('.screen video[src*="motion-whitestair-"]').first(),
+      ).toBeVisible();
+      await button("Saved").waitFor();
+      const saved = (
+        await (await page.request.get(origin + url + "/editor")).json()
+      ).document;
+      expect(saved.mediaCues[0].label).toBe("Slide Carousel");
+      expect(saved.videoCues[0].name).toBe("Moonshot · Snow");
+      expect(saved.template.name).toBe("Medusa");
+      await page.screenshot({ path: ".local/depth-review/shelf.png" });
+      await category.selectOption("fx");
+      await site.selectOption("Moonshot");
+      await search.fill("It's On");
+      await button("Apply Moonshot Announcement Its On").click();
+      await page.locator(".editStory summary").click();
+      await page.getByLabel("It's On line 2").fill("WINTER MARKET");
+      await slider.fill("361");
+      await expect(page.locator("[data-story]").first()).toContainText(
+        "WINTER MARKET",
+      );
+      await button("Saved").waitFor();
+      const edited = (
+        await (await page.request.get(origin + url + "/editor")).json()
+      ).document;
+      expect(
+        edited.videoCues.find((v: { name: string }) => v.name === "It's On")
+          .copy[1],
+      ).toBe("WINTER MARKET");
+      await second.close();
+      expect(errors).toEqual([]);
+      console.log("Three reference sites applied and saved");
+      return;
+    }
     async function generateMask() {
       const depth = url + "/depth";
       await button("Depth").click();

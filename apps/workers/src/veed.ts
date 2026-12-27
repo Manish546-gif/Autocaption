@@ -98,7 +98,7 @@ export async function veed(
           "-map_chapters",
           "-1",
           "-vf",
-          "fps=30:start_time=0,scale='min(1280,iw)':'min(1280,ih)':force_original_aspect_ratio=decrease,pad=ceil(iw/2)*2:ceil(ih/2)*2",
+          "fps=30:start_time=0:round=up,scale='min(1280,iw)':'min(1280,ih)':force_original_aspect_ratio=decrease,pad=ceil(iw/2)*2:ceil(ih/2)*2",
           "-c:v",
           "libx264",
           "-threads",

@@ -75,7 +75,7 @@ function client(external = false) {
   return new S3Client({
     region: process.env.S3_REGION || "auto",
     endpoint: endpoint || undefined,
-    forcePathStyle: !!endpoint,
+    forcePathStyle: !!endpoint && process.env.S3_URL_STYLE !== "virtual",
     requestChecksumCalculation: "WHEN_REQUIRED",
   });
 }
@@ -88,7 +88,7 @@ function path(key: string) {
 }
 export const stage = (id: string) => "stage/" + id;
 export async function putURL(id: string, type: string, bytes: number) {
-  if (local()) return "/api/upload/" + id;
+  if (local() || process.env.PROXY_UPLOADS === "1") return "/api/upload/" + id;
   return getSignedUrl(
     client(true),
     new PutObjectCommand({
@@ -132,7 +132,24 @@ export async function bounded(
   );
   ensure(total === size, 422, "Incomplete upload");
 }
-export async function localPut(id: string, input: Readable, size: number) {
+export async function receiveUpload(
+  id: string,
+  input: Readable,
+  size: number,
+  type: string,
+) {
+  if (!local()) {
+    ensure(process.env.PROXY_UPLOADS === "1", 404, "Unavailable");
+    await client().send(
+      new PutObjectCommand({
+        ...params(stage(id)),
+        Body: input,
+        ContentLength: size,
+        ContentType: type,
+      }),
+    );
+    return;
+  }
   const dest = path(stage(id));
   await mkdir(dirname(dest), { recursive: true });
   await bounded(input, dest, size);

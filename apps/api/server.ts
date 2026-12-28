@@ -26,7 +26,7 @@ import {
   putURL,
   readURL,
   download,
-  localPut,
+  receiveUpload,
   remove,
   stage,
 } from "../../packages/infrastructure/storage";
@@ -52,6 +52,18 @@ const types: Record<string, string> = {
 export function createApp() {
   const app = express();
   app.disable("x-powered-by");
+  app.get("/healthz", (_req, res) => res.status(200).json({ ok: true }));
+  const pending = process.env.REVIEW_ONLY === "1" && !process.env.MONGO_URI;
+  app.get("/readyz", (_req, res) =>
+    res.status(pending ? 503 : 200).json({ ready: !pending }),
+  );
+  if (pending)
+    app.use("/api", (req, res, next) => {
+      if (req.method === "GET" && req.path === "/me") return next();
+      res
+        .status(503)
+        .json({ error: "Client review is awaiting database setup." });
+    });
   if (process.env.TRUST_PROXY_HOPS)
     app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS));
   app.use(
@@ -126,7 +138,9 @@ export function createApp() {
   auth(app);
   app.get("/api/me", async (req, res) => {
     res.json({
-      user: await who(req),
+      user: pending ? null : await who(req),
+      reviewOnly: process.env.REVIEW_ONLY === "1",
+      pending,
       google: google(),
       maxBytes: maxBytes(),
       maxSeconds: maxSeconds(),
@@ -226,7 +240,7 @@ export function createApp() {
     },
   );
   app.put("/api/upload/:id", async (req, res) => {
-    ensure(local(), 404, "Unavailable");
+    ensure(local() || process.env.PROXY_UPLOADS === "1", 404, "Unavailable");
     const p = await db.projects.findOne({
       _id: z.uuid().parse(req.params.id),
       owner: res.locals.user._id,
@@ -239,7 +253,7 @@ export function createApp() {
       422,
       "File details changed",
     );
-    await localPut(p._id, req, p.size);
+    await receiveUpload(p._id, req, p.size, p.type);
     res.status(204).end();
   });
   app.post("/api/projects/:id/abort", async (req, res) => {
@@ -397,7 +411,7 @@ export async function start() {
       "APP_ORIGIN must use HTTPS outside local development",
     );
   }
-  await connect();
+  if (process.env.MONGO_URI || process.env.REVIEW_ONLY !== "1") await connect();
   const server = createApp().listen(
     Number(process.env.PORT || 3000),
     local() ? "127.0.0.1" : "0.0.0.0",

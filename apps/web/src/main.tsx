@@ -39,6 +39,8 @@ type User = { _id: string; email: string; coins: number; role: string };
 type Context = {
   user: User | null;
   local: boolean;
+  reviewOnly?: boolean;
+  pending?: boolean;
   google: boolean;
   maxBytes: number;
   maxSeconds: number;
@@ -206,22 +208,29 @@ function Login({ ctx, reload }: { ctx: Context; reload: () => Promise<void> }) {
             />
           </label>
           {message && <p role="alert">{message}</p>}
-          <button className="primary" disabled={busy}>
+          {ctx.pending && (
+            <p role="status">
+              Client review is awaiting database setup. Sign-in is unavailable.
+            </p>
+          )}
+          <button className="primary" disabled={busy || ctx.pending}>
             {busy ? "Please wait…" : signup ? "Create account" : "Sign in"}{" "}
             <ArrowRight size={18} />
           </button>
-          <p className="switch">
-            {signup ? "Already registered?" : "New to the studio?"}{" "}
-            <button
-              type="button"
-              onClick={() => {
-                setSignup(!signup);
-                setMessage("");
-              }}
-            >
-              {signup ? "Sign in" : "Create account"}
-            </button>
-          </p>
+          {!ctx.reviewOnly && (
+            <p className="switch">
+              {signup ? "Already registered?" : "New to the studio?"}{" "}
+              <button
+                type="button"
+                onClick={() => {
+                  setSignup(!signup);
+                  setMessage("");
+                }}
+              >
+                {signup ? "Sign in" : "Create account"}
+              </button>
+            </p>
+          )}
           {ctx.local && (
             <small>
               Local workspace · Use a test email and a unique password.

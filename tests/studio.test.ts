@@ -344,3 +344,29 @@ test("same video across projects has one segmentation charge, failed work refund
   delete process.env.VEED_API_KEY;
   delete process.env.VEED_PUBLIC_ORIGIN;
 });
+
+test("hosted review accepts existing users and rejects new public accounts", async () => {
+  const credentials = {
+    email: "review-signin@example.test",
+    password: "review-pass-test",
+  };
+  assert.equal((await request("auth/signup", "", credentials)).status, 200);
+  const old = process.env.REVIEW_ONLY;
+  process.env.REVIEW_ONLY = "1";
+  try {
+    assert.equal((await fetch(origin + "/healthz")).status, 200);
+    assert.equal(
+      (
+        await request("auth/signup", "", {
+          ...credentials,
+          email: "uninvited@example.test",
+        })
+      ).status,
+      403,
+    );
+    assert.equal((await request("auth/login", "", credentials)).status, 200);
+  } finally {
+    if (old === undefined) delete process.env.REVIEW_ONLY;
+    else process.env.REVIEW_ONLY = old;
+  }
+});

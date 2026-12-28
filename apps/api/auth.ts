@@ -85,6 +85,7 @@ async function validPassword(password: string, stored?: string) {
   return expected.length === key.length && timingSafeEqual(key, expected);
 }
 export const google = () =>
+  process.env.REVIEW_ONLY !== "1" &&
   !!(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
 function oauth() {
   ensure(google(), 503, "Google sign-in is not configured");
@@ -136,6 +137,11 @@ export function auth(app: Express) {
       const existing = await db.users.findOne({ email });
 
       if (action === "signup") {
+        ensure(
+          process.env.REVIEW_ONLY !== "1",
+          403,
+          "This review is invite only. Sign in with your reviewer account.",
+        );
         ensure(!existing, 409, "Email already registered. Sign in instead.");
         const user = await provision({
           email,

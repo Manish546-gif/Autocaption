@@ -4,6 +4,7 @@ import { promisify } from "node:util";
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { db, ensure, Problem, local } from "../../../packages/db";
@@ -138,11 +139,21 @@ export async function processInspection(id: string) {
           ]
         : [source];
       try {
-        await exec(process.env.VIRUS_SCAN_PATH, scanArgs, {
-          ...options,
-          timeout: 90000,
-        });
-      } catch {
+        // Load one signature archive at a time on memory-limited review hosts.
+        const databases = process.env.REVIEW_SPLIT_SCAN === "1"
+          ? ["main", "daily", "bytecode"].map((name) => {
+              const base = "/var/lib/clamav/" + name;
+              return existsSync(base + ".cld") ? base + ".cld" : base + ".cvd";
+            })
+          : [null];
+        for (const database of databases) {
+          await exec(process.env.VIRUS_SCAN_PATH,
+            database ? ["--database=" + database, ...scanArgs] : scanArgs,
+            { ...options, timeout: 90000, killSignal: "SIGKILL" });
+        }
+      } catch (error) {
+        const failure = error as { code?: number; signal?: string };
+        console.error("Upload scan failed", failure.code, failure.signal);
         throw new Problem(422, "File did not pass scanning");
       }
     } else ensure(local(), 503, "Upload scanning unavailable");

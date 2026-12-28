@@ -7,4 +7,4 @@ freshclam --config-file="$config" --stdout
     freshclam --config-file="$config" --stdout || echo 'Signature update failed' >&2
   done
 ) &
-exec pnpm worker
+exec node --import tsx apps/workers/src/main.ts

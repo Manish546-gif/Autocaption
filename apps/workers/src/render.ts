@@ -24,6 +24,7 @@ import {
 } from "../../../packages/infrastructure/storage";
 let bundled: Promise<string> | undefined;
 function build() {
+  if (process.env.RENDER_BUNDLE) return Promise.resolve(process.env.RENDER_BUNDLE);
   return (bundled ??= bundle({
     entryPoint: resolve("packages/composition/entry.tsx"),
     enableCaching: false,
@@ -126,9 +127,9 @@ export async function movie(
       scale: spec.size / 1080,
       frameRange: [spec.start, spec.end - 1],
       outputLocation: out,
-      concurrency: 2,
-      offthreadVideoThreads: 2,
-      offthreadVideoCacheSizeInBytes: 256 * 1024 * 1024,
+      concurrency: process.env.REVIEW_LOW_MEMORY ? 1 : 2,
+      offthreadVideoThreads: process.env.REVIEW_LOW_MEMORY ? 1 : 2,
+      offthreadVideoCacheSizeInBytes: (process.env.REVIEW_LOW_MEMORY ? 32 : 256) * 1024 * 1024,
       cancelSignal: signal,
       onProgress: ({ progress: p }) => progress(5 + Math.floor(90 * p)),
       licenseKey: process.env.REMOTION_LICENSE_KEY || null,

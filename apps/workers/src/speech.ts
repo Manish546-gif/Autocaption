@@ -122,7 +122,9 @@ export async function processSpeech(id: string) {
         : hosted
           ? deepgram
           : whisper;
-    const result = await provider.transcribe(pathToFileURL(audio), language);
+    const result = !hosted && process.env.REVIEW_LOW_MEMORY
+      ? await isolatedSpeech(audio, language)
+      : await provider.transcribe(pathToFileURL(audio), language);
     const words = normalize(result.words, p.duration);
     await finish(j, {
       publish: async (session) => {
@@ -183,4 +185,12 @@ export async function dispatchSpeech(schedule = processSpeech) {
   } finally {
     busy = false;
   }
+}
+
+async function isolatedSpeech(audio: string, language: string): ReturnType<typeof whisper.transcribe> {
+  const output = audio + ".json";
+  await promisify(execFile)(process.execPath,
+    ["--import", "tsx", "apps/workers/src/reviewSpeech.ts", audio, language, output],
+    { timeout: 600000, killSignal: "SIGKILL" });
+  return JSON.parse(await readFile(output, "utf8"));
 }

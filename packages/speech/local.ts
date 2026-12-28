@@ -8,7 +8,9 @@ async function load() {
   const asr = await pipeline(
     "automatic-speech-recognition",
     "Xenova/whisper-tiny",
-    { dtype: "q8" },
+    { dtype: "q8", ...(process.env.REVIEW_LOW_MEMORY ? {
+      session_options: { intraOpNumThreads: 1, interOpNumThreads: 1, enableCpuMemArena: false, enableMemPattern: false }
+    } : {}) },
   );
   return { asr, Tensor };
 }

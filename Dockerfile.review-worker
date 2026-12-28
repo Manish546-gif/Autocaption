@@ -12,6 +12,7 @@ COPY infra ./infra
 COPY tsconfig.json ./
 RUN mkdir -p /studio/.local/models && chown -R node:node /studio/.local /var/lib/clamav
 ENV NODE_ENV=production RENDER_BROWSER=/usr/bin/chromium FFMPEG_PATH=/usr/bin/ffmpeg FFPROBE_PATH=/usr/bin/ffprobe VIRUS_SCAN_PATH=/usr/bin/clamscan
-ENV REVIEW_SPLIT_SCAN=1 MALLOC_ARENA_MAX=2
+RUN node -e "require('@remotion/bundler').bundle({entryPoint:require('path').resolve('packages/composition/entry.tsx'),outDir:'/studio/render-bundle',enableCaching:false,publicDir:null}).catch(e=>{console.error(e);process.exit(1)})"
+ENV REVIEW_SPLIT_SCAN=1 MALLOC_ARENA_MAX=2 REVIEW_LOW_MEMORY=1 RENDER_BUNDLE=/studio/render-bundle OMP_NUM_THREADS=1
 USER node
 CMD ["sh", "infra/review-worker.sh"]

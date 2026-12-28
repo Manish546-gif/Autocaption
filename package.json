@@ -98,6 +98,7 @@
     "google-auth-library": "^11.4.1",
     "helmet": "^9.0.0",
     "immer": "^11.2.15",
+    "ioredis": "5",
     "jose": "^6.3.1",
     "mongodb": "6",
     "mongoose": "8",
